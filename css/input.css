@@ -843,7 +843,7 @@
   }
 
   .hero-sim-cabecalho {
-    @apply flex items-center justify-between gap-3;
+    @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
   }
 
   .hero-sexo {
@@ -1012,9 +1012,14 @@
   }
 
   .hero-mini {
-    @apply rounded-xl border border-line p-3.5;
+    @apply min-w-0 rounded-xl border border-line p-3.5;
     background: var(--t-card-strong);
     box-shadow: inset 0 1px 0 var(--t-top-highlight);
+  }
+
+  .hero-mini .resultado-rotulo {
+    hyphens: manual;
+    letter-spacing: 0.08em;
   }
 
   .hero-sim-usar {
@@ -1206,6 +1211,13 @@
     @apply mb-2 block text-sm font-semibold text-ink-strong;
   }
 
+  /* Itens de grade de formulário (inclusive fieldset): sem largura mínima intrínseca,
+     para selects com opções longas não estourarem o card no mobile */
+  .campo {
+    min-width: 0;
+    min-inline-size: 0;
+  }
+
   .form-unidade {
     @apply font-normal text-muted;
   }
@@ -1389,6 +1401,8 @@
 
   .resultado-rotulo {
     @apply text-xs font-bold uppercase tracking-[0.14em] text-muted;
+    text-align: left;
+    hyphens: manual;
   }
 
   .resultado-texto {

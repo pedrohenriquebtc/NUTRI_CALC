@@ -146,6 +146,9 @@ const SCRIPT_HOME = String.raw`  <script>
       var outPctP = document.getElementById("sim-pct-proteina");
       var outPctC = document.getElementById("sim-pct-carbo");
       var outPctG = document.getElementById("sim-pct-gordura");
+      var outProtG = document.getElementById("sim-proteina-g");
+      var outCarbG = document.getElementById("sim-carbo-g");
+      var outGordG = document.getElementById("sim-gordura-g");
       var barraP = document.getElementById("sim-barra-proteina");
       var barraC = document.getElementById("sim-barra-carbo");
       var barraG = document.getElementById("sim-barra-gordura");
@@ -199,6 +202,9 @@ const SCRIPT_HOME = String.raw`  <script>
         outPctP.textContent = pcts[0] + "%";
         outPctC.textContent = pcts[1] + "%";
         outPctG.textContent = pcts[2] + "%";
+        outProtG.textContent = UI.formatarNumero(Math.round(macros.proteinaG));
+        outCarbG.textContent = UI.formatarNumero(Math.round(macros.carboidratoG));
+        outGordG.textContent = UI.formatarNumero(Math.round(macros.gorduraG));
         barraP.style.width = macros.percentualProteina.toFixed(1) + "%";
         barraC.style.width = macros.percentualCarboidrato.toFixed(1) + "%";
         barraG.style.width = macros.percentualGordura.toFixed(1) + "%";
@@ -276,18 +282,21 @@ function paginaHome() {
               <span class="text-4xl font-extrabold tracking-tight text-ink-strong tabular-nums sm:text-5xl" id="sim-tdee">2.224</span>
               <span class="text-sm font-semibold text-muted">kcal/dia</span>
             </p>
-            <div class="mt-5 space-y-3">
-              <div>
-                <div class="flex items-baseline justify-between text-xs font-medium text-ink-2"><span>Proteína</span><span class="tabular-nums" id="sim-pct-proteina">23%</span></div>
-                <div class="hero-barra mt-1.5"><span id="sim-barra-proteina" style="width: 22.7%; background: var(--chart-1)"></span></div>
-              </div>
-              <div>
-                <div class="flex items-baseline justify-between text-xs font-medium text-ink-2"><span>Carboidratos</span><span class="tabular-nums" id="sim-pct-carbo">55%</span></div>
-                <div class="hero-barra mt-1.5"><span id="sim-barra-carbo" style="width: 54.7%; background: var(--chart-2)"></span></div>
-              </div>
-              <div>
-                <div class="flex items-baseline justify-between text-xs font-medium text-ink-2"><span>Gordura</span><span class="tabular-nums" id="sim-pct-gordura">22%</span></div>
-                <div class="hero-barra mt-1.5"><span id="sim-barra-gordura" style="width: 22.7%; background: var(--chart-3)"></span></div>
+            <div class="mt-5">
+              <div class="text-xs font-semibold text-ink-2">Macronutrientes estimados <span class="font-normal text-muted">· manutenção, proteína 1,8 g/kg</span></div>
+              <div class="mt-2.5 space-y-2.5">
+                <div>
+                  <div class="flex items-baseline justify-between gap-2 text-xs font-medium text-ink-2"><span>Proteína</span><span class="tabular-nums"><span id="sim-proteina-g">126</span> g · <span id="sim-pct-proteina">23%</span></span></div>
+                  <div class="hero-barra mt-1.5"><span id="sim-barra-proteina" style="width: 22.7%; background: var(--chart-1)"></span></div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between gap-2 text-xs font-medium text-ink-2"><span>Carboidratos</span><span class="tabular-nums"><span id="sim-carbo-g">304</span> g · <span id="sim-pct-carbo">55%</span></span></div>
+                  <div class="hero-barra mt-1.5"><span id="sim-barra-carbo" style="width: 54.7%; background: var(--chart-2)"></span></div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between gap-2 text-xs font-medium text-ink-2"><span>Gordura</span><span class="tabular-nums"><span id="sim-gordura-g">56</span> g · <span id="sim-pct-gordura">22%</span></span></div>
+                  <div class="hero-barra mt-1.5"><span id="sim-barra-gordura" style="width: 22.7%; background: var(--chart-3)"></span></div>
+                </div>
               </div>
             </div>
 
@@ -313,7 +322,7 @@ function paginaHome() {
               </div>
             </div>
 
-            <div class="mt-5 grid grid-cols-2 gap-3">
+            <div class="mt-5 grid gap-3 min-[340px]:grid-cols-2">
               <div class="hero-mini">
                 <p class="resultado-rotulo">IMC</p>
                 <p class="mt-1.5 text-xl font-bold text-ink-strong tabular-nums" id="sim-imc">24,2</p>
