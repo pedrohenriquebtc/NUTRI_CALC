@@ -232,7 +232,7 @@ const SCRIPT = String.raw`  <script>
         if (!proteina.ok) primeiroInvalido = primeiroInvalido || campoProteina;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return null;
         }
 
@@ -403,6 +403,7 @@ function paginaMacros() {
             passo: "0.1",
             dica: "Ao escolher o objetivo, sugerimos um valor. Você pode ajustar entre 1,2 e 2,5 g/kg.",
             classe: "sm:col-span-6 sm:max-w-sm",
+            slider: { min: 1.2, max: 2.5, step: 0.1 },
           })}
         </div>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular metas${icone("arrowRight", "icone-seta h-5 w-5")}</button>
@@ -433,21 +434,21 @@ function paginaMacros() {
           ${resultadoGrade({
             itens: [
               resultadoTile({
-                rotulo: '<span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-1)" aria-hidden="true"></span>Proteína',
+                rotulo: '<span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-1)" aria-hidden="true"></span><span>Proteína</span></span>',
                 valor: "0",
                 valorAttrs: 'id="resultado-proteina" data-numero',
                 unidade: "g",
                 descricao: '<span id="kcal-proteina">0 kcal</span>',
               }),
               resultadoTile({
-                rotulo: '<span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-2)" aria-hidden="true"></span>Carboidratos',
+                rotulo: '<span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-2)" aria-hidden="true"></span><span>Carboidratos</span></span>',
                 valor: "0",
                 valorAttrs: 'id="resultado-carbo" data-numero',
                 unidade: "g",
                 descricao: '<span id="kcal-carbo">0 kcal</span>',
               }),
               resultadoTile({
-                rotulo: '<span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-3)" aria-hidden="true"></span>Gordura',
+                rotulo: '<span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-3)" aria-hidden="true"></span><span>Gordura</span></span>',
                 valor: "0",
                 valorAttrs: 'id="resultado-gordura" data-numero',
                 unidade: "g",

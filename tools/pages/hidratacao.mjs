@@ -88,7 +88,7 @@ const SCRIPT = String.raw`  <script>
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -156,6 +156,7 @@ function paginaHidratacao() {
             placeholder: "60",
             passo: "15",
             inputmode: "numeric",
+            slider: { min: 0, max: 180, step: 5 },
             dica: "Atividade física moderada. Cada hora adiciona 500 ml.",
           })}
           ${campoSelect({

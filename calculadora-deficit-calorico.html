@@ -240,6 +240,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="idade" min="10" max="100" step="1" value="10" aria-label="Ajustar idade">
         <p class="form-error" id="erro-idade" hidden></p>
       </div>
           <div class="campo sm:col-span-2">
@@ -251,6 +252,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso">
         <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
         <p class="form-error" id="erro-peso" hidden></p>
       </div>
@@ -263,6 +265,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="altura" min="120" max="230" step="1" value="120" aria-label="Ajustar altura">
         <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
         <p class="form-error" id="erro-altura" hidden></p>
       </div>
@@ -633,7 +636,7 @@
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

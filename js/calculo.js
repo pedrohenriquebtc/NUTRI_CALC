@@ -94,6 +94,25 @@
   }
 
   /**
+   * Taxa Metabólica Basal (kcal/dia) pela equação de Harris-Benedict revisada
+   * (Roza & Shizgal, 1984).
+   *
+   * @param {"masculino"|"feminino"} sexo
+   * @param {number} pesoKg - peso em quilogramas
+   * @param {number} alturaCm - altura em centímetros
+   * @param {number} idade - idade em anos
+   * @returns {number} TMB em kcal/dia (sem arredondar)
+   */
+  function calcularTMBHarrisBenedict(sexo, pesoKg, alturaCm, idade) {
+    if (sexo !== "masculino" && sexo !== "feminino") {
+      throw new Error('Sexo inválido: use "masculino" ou "feminino".');
+    }
+    return sexo === "masculino"
+      ? 88.362 + 13.397 * pesoKg + 4.799 * alturaCm - 5.677 * idade
+      : 447.593 + 9.247 * pesoKg + 3.098 * alturaCm - 4.330 * idade;
+  }
+
+  /**
    * Gasto Energético Diário Total (kcal/dia).
    *
    * @param {number} tmb - TMB em kcal/dia
@@ -627,6 +646,7 @@
     ATIVIDADES_MET: ATIVIDADES_MET,
     HIDRATACAO_EXTRAS: HIDRATACAO_EXTRAS,
     calcularTMB: calcularTMB,
+    calcularTMBHarrisBenedict: calcularTMBHarrisBenedict,
     calcularTDEE: calcularTDEE,
     calcularMacros: calcularMacros,
     calcularIMC: calcularIMC,

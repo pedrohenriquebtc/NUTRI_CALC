@@ -152,7 +152,7 @@ const SCRIPT = String.raw`  <script>
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -160,13 +160,13 @@ const SCRIPT = String.raw`  <script>
         if (sexo === "masculino" && cintura.valor <= pescoco.valor) {
           campoCintura.setAttribute("aria-invalid", "true");
           UI.mostrarErro("erro-cintura", "A cintura deve ser maior que a circunferência do pescoço.");
-          campoCintura.focus();
+          if (!UI.emTempoReal()) campoCintura.focus();
           return;
         }
         if (sexo === "feminino" && cintura.valor + quadrilOk.valor <= pescoco.valor) {
           campoPescoco.setAttribute("aria-invalid", "true");
           UI.mostrarErro("erro-pescoco", "O pescoço deve ser menor que a soma da cintura e do quadril.");
-          campoPescoco.focus();
+          if (!UI.emTempoReal()) campoPescoco.focus();
           return;
         }
 
@@ -174,7 +174,7 @@ const SCRIPT = String.raw`  <script>
         if (!isFinite(percentual) || percentual <= 0 || percentual >= 100) {
           campoCintura.setAttribute("aria-invalid", "true");
           UI.mostrarErro("erro-cintura", "Confira as medidas: os valores resultam em uma estimativa fora da faixa possível.");
-          campoCintura.focus();
+          if (!UI.emTempoReal()) campoCintura.focus();
           return;
         }
 
@@ -233,12 +233,12 @@ function paginaGorduraCorporal() {
         </div>
         <div class="mt-6 grid gap-5 sm:grid-cols-6">
           ${campoSexo()}
-          ${campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "80", passo: "0.1", classe: "sm:col-span-3", conversao: "peso" })}
-          ${campoNumerico({ id: "altura", rotulo: "Altura", unidade: "cm", nome: "a altura", nomeAcessivel: "altura", placeholder: "175", passo: "1", inputmode: "numeric", classe: "sm:col-span-3", conversao: "altura" })}
-          ${campoNumerico({ id: "pescoco", rotulo: "Pescoço", unidade: "cm", nome: "o pescoço", nomeAcessivel: "pescoço", placeholder: "38", passo: "0.1", classe: "sm:col-span-2", conversao: "comprimento" })}
-          ${campoNumerico({ id: "cintura", rotulo: "Cintura", unidade: "cm", nome: "a cintura", nomeAcessivel: "cintura", placeholder: "90", passo: "0.1", classe: "sm:col-span-2", conversao: "comprimento" })}
+          ${campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "80", passo: "0.1", classe: "sm:col-span-3", conversao: "peso", slider: { min: 30, max: 250, step: 0.5 } })}
+          ${campoNumerico({ id: "altura", rotulo: "Altura", unidade: "cm", nome: "a altura", nomeAcessivel: "altura", placeholder: "175", passo: "1", inputmode: "numeric", classe: "sm:col-span-3", conversao: "altura", slider: { min: 120, max: 230, step: 1 } })}
+          ${campoNumerico({ id: "pescoco", rotulo: "Pescoço", unidade: "cm", nome: "o pescoço", nomeAcessivel: "pescoço", placeholder: "38", passo: "0.1", classe: "sm:col-span-2", conversao: "comprimento", slider: { min: 25, max: 70, step: 0.5 } })}
+          ${campoNumerico({ id: "cintura", rotulo: "Cintura", unidade: "cm", nome: "a cintura", nomeAcessivel: "cintura", placeholder: "90", passo: "0.1", classe: "sm:col-span-2", conversao: "comprimento", slider: { min: 40, max: 200, step: 0.5 } })}
           <div id="campo-quadril" class="sm:col-span-2" hidden>
-            ${campoNumerico({ id: "quadril", rotulo: "Quadril", unidade: "cm", nome: "o quadril", nomeAcessivel: "quadril", placeholder: "100", passo: "0.1", classe: "", conversao: "comprimento" })}
+            ${campoNumerico({ id: "quadril", rotulo: "Quadril", unidade: "cm", nome: "o quadril", nomeAcessivel: "quadril", placeholder: "100", passo: "0.1", classe: "", conversao: "comprimento", slider: { min: 50, max: 220, step: 0.5 } })}
           </div>
         </div>
         <p class="form-hint mt-5">Meça com fita métrica firme, sem comprimir a pele, ao final de uma expiração normal. Pescoço: logo abaixo da laringe. Cintura: na altura do umbigo (homens) ou na menor circunferência do tronco (mulheres). Quadril: na maior circunferência dos glúteos.</p>

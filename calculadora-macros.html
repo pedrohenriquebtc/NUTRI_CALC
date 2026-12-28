@@ -250,6 +250,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="idade" min="10" max="100" step="1" value="10" aria-label="Ajustar idade">
         <p class="form-error" id="erro-idade" hidden></p>
       </div>
           <div class="campo sm:col-span-2">
@@ -261,6 +262,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso">
         <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
         <p class="form-error" id="erro-peso" hidden></p>
       </div>
@@ -273,6 +275,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="altura" min="120" max="230" step="1" value="120" aria-label="Ajustar altura">
         <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
         <p class="form-error" id="erro-altura" hidden></p>
       </div>
@@ -315,6 +318,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar proteína por kg" aria-controls="proteina"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="proteina" min="1.2" max="2.5" step="0.1" value="1.2" aria-label="Ajustar proteína por kg">
         <p class="form-hint" id="proteina-dica">Ao escolher o objetivo, sugerimos um valor. Você pode ajustar entre 1,2 e 2,5 g/kg.</p>
         <p class="form-error" id="erro-proteina" hidden></p>
       </div>
@@ -354,17 +358,17 @@
         </div>
           <div class="resultado-grade">
           <div class="resultado-tile">
-            <p class="resultado-rotulo"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-1)" aria-hidden="true"></span>Proteína</p>
+            <p class="resultado-rotulo"><span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-1)" aria-hidden="true"></span><span>Proteína</span></span></p>
             <p class="resultado-tile-valor"><span id="resultado-proteina" data-numero>0</span><span class="resultado-tile-unidade">g</span></p>
             <p class="resultado-tile-descricao"><span id="kcal-proteina">0 kcal</span></p>
           </div>
           <div class="resultado-tile">
-            <p class="resultado-rotulo"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-2)" aria-hidden="true"></span>Carboidratos</p>
+            <p class="resultado-rotulo"><span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-2)" aria-hidden="true"></span><span>Carboidratos</span></span></p>
             <p class="resultado-tile-valor"><span id="resultado-carbo" data-numero>0</span><span class="resultado-tile-unidade">g</span></p>
             <p class="resultado-tile-descricao"><span id="kcal-carbo">0 kcal</span></p>
           </div>
           <div class="resultado-tile">
-            <p class="resultado-rotulo"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-3)" aria-hidden="true"></span>Gordura</p>
+            <p class="resultado-rotulo"><span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full" style="background: var(--chart-3)" aria-hidden="true"></span><span>Gordura</span></span></p>
             <p class="resultado-tile-valor"><span id="resultado-gordura" data-numero>0</span><span class="resultado-tile-unidade">g</span></p>
             <p class="resultado-tile-descricao"><span id="kcal-gordura">0 kcal</span></p>
           </div>
@@ -762,7 +766,7 @@
         if (!proteina.ok) primeiroInvalido = primeiroInvalido || campoProteina;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return null;
         }
 

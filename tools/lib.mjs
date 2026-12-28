@@ -528,7 +528,7 @@ export function referencias(html) {
  * de validação ficam no JavaScript de cada página (sem mínimos arbitrários,
  * apenas valor positivo e tetos de sanidade).
  */
-export function campoNumerico({ id, rotulo, unidade, nome, nomeAcessivel, placeholder, passo = "1", inputmode = "decimal", dica = "", classe = "", conversao = "" }) {
+export function campoNumerico({ id, rotulo, unidade, nome, nomeAcessivel, placeholder, passo = "1", inputmode = "decimal", dica = "", classe = "", conversao = "", slider = null }) {
   const descrito = [];
   if (dica) descrito.push(`${id}-dica`);
   descrito.push(`erro-${id}`);
@@ -537,6 +537,9 @@ export function campoNumerico({ id, rotulo, unidade, nome, nomeAcessivel, placeh
     ? `\n        <p class="form-hint campo-conversao" id="${id}-conversao" data-conversao="${conversao}" data-conversao-para="${id}" hidden></p>`
     : "";
   const acessivel = nomeAcessivel || rotulo.toLowerCase();
+  const sliderHtml = slider
+    ? `\n        <input type="range" class="hero-range campo-slider" data-slider-for="${id}" min="${slider.min}" max="${slider.max}" step="${slider.step || passo}" value="${slider.min}" aria-label="Ajustar ${acessivel}">`
+    : "";
   return `<div class="campo ${classe}">
         <label class="form-label" for="${id}">${rotulo} <span class="form-unidade">(${unidade})</span></label>
         <div class="campo-controle" data-stepper data-passo="${passo}">
@@ -545,7 +548,7 @@ export function campoNumerico({ id, rotulo, unidade, nome, nomeAcessivel, placeh
             <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir ${acessivel}" aria-controls="${id}">${icone("minus", "h-4 w-4")}</button>
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar ${acessivel}" aria-controls="${id}">${icone("plus", "h-4 w-4")}</button>
           </span>
-        </div>${dicaHtml}${conversaoHtml}
+        </div>${sliderHtml}${dicaHtml}${conversaoHtml}
         <p class="form-error" id="erro-${id}" hidden></p>
       </div>`;
 }
@@ -591,15 +594,15 @@ export function campoSelect({ id, rotulo, opcoes, dica = "", classe = "", placeh
 
 /* Atalhos para os campos mais usados (com conversão de unidades abaixo do campo) */
 export function campoPeso(classe = "") {
-  return campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "80", passo: "0.1", classe, conversao: "peso" });
+  return campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "80", passo: "0.1", classe, conversao: "peso", slider: { min: 30, max: 250, step: 0.5 } });
 }
 
 export function campoAltura(classe = "") {
-  return campoNumerico({ id: "altura", rotulo: "Altura", unidade: "cm", nome: "a altura", nomeAcessivel: "altura", placeholder: "170", passo: "1", inputmode: "numeric", classe, conversao: "altura" });
+  return campoNumerico({ id: "altura", rotulo: "Altura", unidade: "cm", nome: "a altura", nomeAcessivel: "altura", placeholder: "170", passo: "1", inputmode: "numeric", classe, conversao: "altura", slider: { min: 120, max: 230, step: 1 } });
 }
 
 export function campoIdade(classe = "") {
-  return campoNumerico({ id: "idade", rotulo: "Idade", unidade: "anos", nome: "a idade", nomeAcessivel: "idade", placeholder: "30", passo: "1", inputmode: "numeric", classe });
+  return campoNumerico({ id: "idade", rotulo: "Idade", unidade: "anos", nome: "a idade", nomeAcessivel: "idade", placeholder: "30", passo: "1", inputmode: "numeric", classe, slider: { min: 10, max: 100, step: 1 } });
 }
 
 export function campoAtividade(classe = "sm:col-span-6") {

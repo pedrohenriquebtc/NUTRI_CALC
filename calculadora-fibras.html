@@ -239,6 +239,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="idade" min="10" max="100" step="1" value="10" aria-label="Ajustar idade">
         <p class="form-error" id="erro-idade" hidden></p>
       </div>
           <div class="campo sm:col-span-4">
@@ -250,6 +251,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar calorias diárias" aria-controls="calorias"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="calorias" min="800" max="5000" step="50" value="800" aria-label="Ajustar calorias diárias">
         <p class="form-hint" id="calorias-dica">Se não souber sua necessidade de calorias, estime primeiro na Calculadora de Metabolismo (TDEE).</p>
         <p class="form-error" id="erro-calorias" hidden></p>
       </div>
@@ -271,6 +273,7 @@
               <span class="resultado-numero" id="resultado-meta">0</span>
               <span class="resultado-heroi-unidade">g/dia</span>
             </p>
+            <p class="resultado-heroi-descricao"><span id="resultado-referencia"></span></p>
           </div>
         </div>
         <div class="resultado-grade">
@@ -281,6 +284,13 @@
           <div class="resultado-tile">
             <p class="resultado-rotulo">Por sexo e idade · IOM</p>
             <p class="resultado-tile-valor"><span id="resultado-por-idade" data-numero>—</span><span class="resultado-tile-unidade">g</span></p>
+          </div>
+        </div>
+        <div id="nota-menor" class="resultado-alerta resultado-alerta--atencao mt-4" hidden>
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            
+            <p>Para menores de 19 anos, o Institute of Medicine não define uma recomendação adulta por sexo e idade; mostramos apenas a estimativa por calorias. Crianças e adolescentes devem ser avaliados individualmente.</p>
           </div>
         </div>
           <p class="resultado-nota">Aumente a ingestão de fibras aos poucos e beba água suficiente. Frutas, verduras, leguminosas e cereais integrais são boas fontes.</p>
@@ -302,9 +312,8 @@
           </div>
           <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
         </div>
-          <p class="resultado-nota">Para menores de 19 anos, o Institute of Medicine não define uma recomendação adulta por sexo e idade; mostramos apenas a estimativa por calorias. Crianças e adolescentes devem ser avaliados individualmente.</p>
         </div>
-      </section>")
+      </section>
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">
@@ -525,7 +534,7 @@
         if (!calorias.ok) primeiroInvalido = primeiroInvalido || campoCalorias;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

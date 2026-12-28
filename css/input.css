@@ -957,6 +957,12 @@
     box-shadow: 0 5px 12px -4px rgb(11 110 103 / 0.75);
   }
 
+  /* Barra horizontal (range) dos campos numéricos das calculadoras */
+  .campo-slider {
+    height: 1.6rem;
+    margin-top: 0.35rem;
+  }
+
   .hero-fundo::before {
     content: "";
     position: absolute;
@@ -1500,6 +1506,16 @@
 
   .resultado-nota {
     @apply mt-4 text-sm leading-relaxed text-muted;
+  }
+
+  /* Textos auxiliares do resultado não são justificados nem hifenizados */
+  .resultado-nota,
+  .resultado-lateral-descricao,
+  .resultado-heroi-descricao,
+  .resultado-tile-descricao,
+  .resultado-alerta p {
+    text-align: left;
+    hyphens: manual;
   }
 
   .resultado-alerta {

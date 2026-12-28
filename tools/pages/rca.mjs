@@ -87,7 +87,7 @@ const SCRIPT = String.raw`  <script>
         if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -144,8 +144,8 @@ function paginaRca() {
           </div>
         </div>
         <div class="mt-6 grid gap-5 sm:grid-cols-2">
-          ${campoNumerico({ id: "cintura", rotulo: "Cintura", unidade: "cm", nome: "a cintura", nomeAcessivel: "cintura", placeholder: "84", passo: "0.1", classe: "", conversao: "comprimento" })}
-          ${campoNumerico({ id: "altura", rotulo: "Altura", unidade: "cm", nome: "a altura", nomeAcessivel: "altura", placeholder: "170", passo: "1", inputmode: "numeric", classe: "", conversao: "altura" })}
+          ${campoNumerico({ id: "cintura", rotulo: "Cintura", unidade: "cm", nome: "a cintura", nomeAcessivel: "cintura", placeholder: "84", passo: "0.1", classe: "", conversao: "comprimento", slider: { min: 40, max: 200, step: 0.5 } })}
+          ${campoNumerico({ id: "altura", rotulo: "Altura", unidade: "cm", nome: "a altura", nomeAcessivel: "altura", placeholder: "170", passo: "1", inputmode: "numeric", classe: "", conversao: "altura", slider: { min: 120, max: 230, step: 1 } })}
         </div>
         <p class="form-hint mt-5">Meça a cintura no ponto médio entre a parte inferior das costelas e o topo do quadril, ao final de uma expiração natural, com fita firme e sem comprimir a pele.</p>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular RCA${icone("arrowRight", "icone-seta h-5 w-5")}</button>
@@ -159,14 +159,21 @@ function paginaRca() {
           rotulo: "Sua RCA",
           valor: `<span class="resultado-numero" id="resultado-rca">0</span>`,
           unidade: "",
+          lateral: resultadoLateral({
+            id: "resultado-classificacao",
+            rotulo: "Classificação",
+            attrs: 'data-nivel=""',
+            conteudo: `<p class="mt-2"><span id="resultado-selo" class="nivel-selo"></span></p>
+            <p id="resultado-descricao" class="resultado-lateral-descricao"></p>`,
+          }),
         })}\n        ${resultadoGrade({
           itens: [
-            resultadoLateral({ rotulo: "Cintura informada" }),
-            resultadoLateral({ rotulo: "Cintura recomendada · menos de 0,50 × altura" }),
+            resultadoTile({ rotulo: "Cintura informada", valor: "—", valorAttrs: 'id="resultado-cintura" data-numero' }),
+            resultadoTile({ rotulo: "Cintura recomendada · menos de 0,50 × altura", valor: "—", valorAttrs: 'id="resultado-limite" data-numero' }),
           ],
         })}`,
         nota: "O resultado é adimensional e vale para homens e mulheres. Cintura e altura na mesma unidade.",
-      })}")
+      })}
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">

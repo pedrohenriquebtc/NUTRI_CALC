@@ -224,6 +224,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso">
         <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
         <p class="form-error" id="erro-peso" hidden></p>
       </div>
@@ -236,6 +237,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar minutos de exercício" aria-controls="exercicio"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="exercicio" min="0" max="180" step="5" value="0" aria-label="Ajustar minutos de exercício">
         <p class="form-hint" id="exercicio-dica">Atividade física moderada. Cada hora adiciona 500 ml.</p>
         <p class="form-error" id="erro-exercicio" hidden></p>
       </div>
@@ -508,7 +510,7 @@
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

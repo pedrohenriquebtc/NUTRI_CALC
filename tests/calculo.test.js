@@ -38,6 +38,14 @@ test("TMB — rejeita sexo inválido", () => {
   assert.throws(() => NC.calcularTMB("outro", 80, 175, 30), /Sexo inválido/);
 });
 
+test("TMB — Harris-Benedict revisada (homem e mulher)", () => {
+  perto(NC.calcularTMBHarrisBenedict("masculino", 80, 175, 30), 1829.637);
+  assert.equal(Math.round(NC.calcularTMBHarrisBenedict("masculino", 80, 175, 30)), 1830);
+  perto(NC.calcularTMBHarrisBenedict("feminino", 60, 165, 30), 1383.683);
+  assert.equal(Math.round(NC.calcularTMBHarrisBenedict("feminino", 60, 165, 30)), 1384);
+  assert.throws(() => NC.calcularTMBHarrisBenedict("outro", 80, 175, 30), /Sexo inválido/);
+});
+
 test("TDEE — TMB multiplicada pelo fator de atividade", () => {
   const tmb = NC.calcularTMB("masculino", 80, 175, 30);
   perto(NC.calcularTDEE(tmb, NC.FATORES_ATIVIDADE.sedentario), 2098.5);

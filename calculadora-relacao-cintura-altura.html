@@ -225,6 +225,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="cintura" min="40" max="200" step="0.5" value="40" aria-label="Ajustar cintura">
         <p class="form-hint campo-conversao" id="cintura-conversao" data-conversao="comprimento" data-conversao-para="cintura" hidden></p>
         <p class="form-error" id="erro-cintura" hidden></p>
       </div>
@@ -237,6 +238,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="altura" min="120" max="230" step="1" value="120" aria-label="Ajustar altura">
         <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
         <p class="form-error" id="erro-altura" hidden></p>
       </div>
@@ -252,22 +254,27 @@
         <p class="resultado-selo">Resultado</p>
         <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
         <div id="resultado-conteudo" class="resultado-corpo">
-          <div class="resultado-heroi">
+          <div class="resultado-heroi resultado-heroi--duplo">
           <div class="resultado-heroi-principal">
             <p class="resultado-rotulo">Sua RCA</p>
             <p class="resultado-heroi-numero">
               <span class="resultado-numero" id="resultado-rca">0</span>
             </p>
           </div>
+          <div id="resultado-classificacao" class="nivel-card min-w-0" data-nivel="">
+            <p class="resultado-rotulo">Classificação</p>
+            <p class="mt-2"><span id="resultado-selo" class="nivel-selo"></span></p>
+            <p id="resultado-descricao" class="resultado-lateral-descricao"></p>
+          </div>
         </div>
         <div class="resultado-grade">
-          <div class="nivel-card min-w-0">
+          <div class="resultado-tile">
             <p class="resultado-rotulo">Cintura informada</p>
-            undefined
+            <p class="resultado-tile-valor"><span id="resultado-cintura" data-numero>—</span></p>
           </div>
-          <div class="nivel-card min-w-0">
+          <div class="resultado-tile">
             <p class="resultado-rotulo">Cintura recomendada · menos de 0,50 × altura</p>
-            undefined
+            <p class="resultado-tile-valor"><span id="resultado-limite" data-numero>—</span></p>
           </div>
         </div>
           <p class="resultado-nota">O resultado é adimensional e vale para homens e mulheres. Cintura e altura na mesma unidade.</p>
@@ -290,7 +297,7 @@
           <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
         </div>
         </div>
-      </section>")
+      </section>
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">
@@ -494,7 +501,7 @@
         if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

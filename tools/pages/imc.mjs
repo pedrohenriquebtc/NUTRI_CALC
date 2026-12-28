@@ -99,7 +99,7 @@ const SCRIPT = String.raw`  <script>
         if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -191,6 +191,23 @@ function paginaImc() {
       })}
 
       <div class="conteudo mt-12">
+        <section aria-labelledby="tabela-imc">
+          <h2 id="tabela-imc">Tabela de interpretação do IMC</h2>
+          <p>Classificação da Organização Mundial da Saúde (OMS) para adultos. A linha correspondente ao seu resultado fica destacada:</p>
+          ${tabelaBloco({
+            rotulo: "Tabela de interpretação do IMC para adultos (OMS)",
+            cabecalhos: ["IMC (kg/m²)", "Interpretação"],
+            linhas: [
+              { celulas: ["Menor que 18,5", "Baixo peso"], attrs: 'class="faixa-imc" data-nivel="baixo-peso"' },
+              { celulas: ["18,5 a 24,9", "Peso normal"], attrs: 'class="faixa-imc" data-nivel="normal"' },
+              { celulas: ["25,0 a 29,9", "Sobrepeso"], attrs: 'class="faixa-imc" data-nivel="sobrepeso"' },
+              { celulas: ["30,0 a 34,9", "Obesidade grau I"], attrs: 'class="faixa-imc" data-nivel="obesidade-1"' },
+              { celulas: ["35,0 a 39,9", "Obesidade grau II"], attrs: 'class="faixa-imc" data-nivel="obesidade-2"' },
+              { celulas: ["40,0 ou mais", "Obesidade grau III"], attrs: 'class="faixa-imc" data-nivel="obesidade-3"' },
+            ],
+          })}
+        </section>
+
         <section aria-labelledby="formula-utilizada">
           <h2 id="formula-utilizada">Fórmula utilizada</h2>
           ${formulaBloco({
@@ -202,19 +219,6 @@ function paginaImc() {
             legenda: "Altura convertida de centímetros para metros (÷ 100).",
             referencias:
               "Organização Mundial da Saúde (OMS). <em>Obesity: preventing and managing the global epidemic</em> (2000) e classificação de IMC para adultos.",
-          })}
-          <p>Classificação da OMS para adultos:</p>
-          ${tabelaBloco({
-            rotulo: "Classificação da OMS para adultos",
-            cabecalhos: ["IMC (kg/m²)", "Classificação"],
-            linhas: [
-              { celulas: ["Menor que 18,5", "Baixo peso"], attrs: 'class="faixa-imc" data-nivel="baixo-peso"' },
-              { celulas: ["18,5 a 24,9", "Peso normal"], attrs: 'class="faixa-imc" data-nivel="normal"' },
-              { celulas: ["25,0 a 29,9", "Sobrepeso"], attrs: 'class="faixa-imc" data-nivel="sobrepeso"' },
-              { celulas: ["30,0 a 34,9", "Obesidade grau I"], attrs: 'class="faixa-imc" data-nivel="obesidade-1"' },
-              { celulas: ["35,0 a 39,9", "Obesidade grau II"], attrs: 'class="faixa-imc" data-nivel="obesidade-2"' },
-              { celulas: ["40,0 ou mais", "Obesidade grau III"], attrs: 'class="faixa-imc" data-nivel="obesidade-3"' },
-            ],
           })}
         </section>
 

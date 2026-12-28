@@ -90,7 +90,7 @@ const SCRIPT = String.raw`  <script>
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -187,7 +187,7 @@ function paginaProteina() {
           </div>
         </div>
         <div class="mt-6 grid gap-5 sm:grid-cols-6">
-          ${campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "70", passo: "0.1", classe: "sm:col-span-2", conversao: "peso" })}
+          ${campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "70", passo: "0.1", classe: "sm:col-span-2", conversao: "peso", slider: { min: 30, max: 250, step: 0.5 } })}
           ${campoSelect({ id: "perfil", rotulo: "Perfil", classe: "sm:col-span-4", placeholder: "Selecione o perfil", opcoes: OPCOES_PERFIL, dica: "Escolha o perfil que mais se aproxima da sua rotina e do seu objetivo." })}
         </div>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular proteína diária${icone("arrowRight", "icone-seta h-5 w-5")}</button>
@@ -206,6 +206,7 @@ function paginaProteina() {
             `<span class="resultado-numero" id="resultado-proteina-max" hidden>0</span>`,
           ].join("\\n              "),
           unidade: "g/dia",
+          descricao: `<span id="resultado-perfil"></span>`,
         })}\n        ${resultadoGrade({
           itens: [
             resultadoTile({ rotulo: "Por quilo de peso", valor: "—", valorAttrs: 'id="resultado-por-kg" data-numero', unidade: "g" }),
@@ -218,7 +219,7 @@ function paginaProteina() {
           statusId: "status-metas",
         }),
         notaApos: '"Salvar metas" guarda os valores no armazenamento local deste navegador, mesmo depois de fechar a página. Nada é enviado a servidores.',
-      })}")
+      })}
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">

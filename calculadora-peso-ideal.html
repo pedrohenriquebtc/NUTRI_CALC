@@ -239,8 +239,23 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="altura" min="120" max="230" step="1" value="120" aria-label="Ajustar altura">
         <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
         <p class="form-error" id="erro-altura" hidden></p>
+      </div>
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="formula">Fórmula</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="formula" name="formula" required aria-describedby="erro-formula">
+            <option value="media">Média das quatro (recomendada)</option>
+            <option value="devine">Devine (1974)</option>
+            <option value="robinson">Robinson (1983)</option>
+            <option value="miller">Miller (1983)</option>
+            <option value="hamwi">Hamwi (1964)</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-error" id="erro-formula" hidden></p>
       </div>
         </div>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular peso ideal<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
@@ -256,7 +271,7 @@
           <div id="resultado-formulas">
           <div class="resultado-heroi resultado-heroi--duplo">
           <div class="resultado-heroi-principal">
-            <p class="resultado-rotulo">Média das quatro fórmulas</p>
+            <p class="resultado-rotulo"><span id="resultado-formula-rotulo">Média das quatro fórmulas</span></p>
             <p class="resultado-heroi-numero">
               <span class="resultado-numero" id="resultado-media">0</span>
               <span class="resultado-heroi-unidade">kg</span>
@@ -477,9 +492,11 @@
       var form = document.getElementById("form-peso-ideal");
       var radiosSexo = form.querySelectorAll('input[name="sexo"]');
       var campoAltura = document.getElementById("altura");
+      var campoFormula = document.getElementById("formula");
       var resultado = document.getElementById("resultado");
       var blocoFormulas = document.getElementById("resultado-formulas");
       var blocoBaixo = document.getElementById("resultado-baixo");
+      var rotuloFormula = document.getElementById("resultado-formula-rotulo");
       var saidaMedia = document.getElementById("resultado-media");
       var saidaDevine = document.getElementById("resultado-devine");
       var saidaRobinson = document.getElementById("resultado-robinson");
@@ -487,6 +504,13 @@
       var saidaHamwi = document.getElementById("resultado-hamwi");
       var saidaFaixa = document.getElementById("resultado-faixa");
       var resumo = document.getElementById("resumo-resultado");
+      var ROTULOS_FORMULA = {
+        media: "Média das quatro fórmulas",
+        devine: "Devine (1974)",
+        robinson: "Robinson (1983)",
+        miller: "Miller (1983)",
+        hamwi: "Hamwi (1964)",
+      };
 
       /* Reaproveita sexo e altura do perfil salvo neste navegador, se existirem */
       UI.restaurarPerfil({ sexo: form, altura: campoAltura });
@@ -524,7 +548,7 @@
         if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -543,12 +567,14 @@
         } else {
           blocoBaixo.hidden = true;
           blocoFormulas.hidden = false;
-          saidaMedia.textContent = UI.formatarNumero(ideal.media, 1);
+          var escolha = campoFormula && ROTULOS_FORMULA[campoFormula.value] ? campoFormula.value : "media";
+          rotuloFormula.textContent = ROTULOS_FORMULA[escolha];
+          saidaMedia.textContent = UI.formatarNumero(ideal[escolha], 1);
           saidaDevine.textContent = UI.formatarNumero(ideal.devine, 1);
           saidaRobinson.textContent = UI.formatarNumero(ideal.robinson, 1);
           saidaMiller.textContent = UI.formatarNumero(ideal.miller, 1);
           saidaHamwi.textContent = UI.formatarNumero(ideal.hamwi, 1);
-          resumo.textContent = "Nutri Calc — Peso ideal\nMédia das fórmulas: " + saidaMedia.textContent + " kg\nDevine: " +
+          resumo.textContent = "Nutri Calc — Peso ideal\n" + ROTULOS_FORMULA[escolha] + ": " + saidaMedia.textContent + " kg\nDevine: " +
             saidaDevine.textContent + " kg · Robinson: " + saidaRobinson.textContent + " kg · Miller: " + saidaMiller.textContent +
             " kg · Hamwi: " + saidaHamwi.textContent + " kg\nFaixa saudável (IMC 18,5 a 24,9): " + saidaFaixa.textContent +
             "\nEstimativa educativa; não substitui avaliação profissional.";

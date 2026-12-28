@@ -225,6 +225,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso atual" aria-controls="peso-atual"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso-atual" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso atual">
         <p class="form-hint campo-conversao" id="peso-atual-conversao" data-conversao="peso" data-conversao-para="peso-atual" hidden></p>
         <p class="form-error" id="erro-peso-atual" hidden></p>
       </div>
@@ -237,6 +238,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso desejado" aria-controls="peso-meta"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso-meta" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso desejado">
         <p class="form-hint campo-conversao" id="peso-meta-conversao" data-conversao="peso" data-conversao-para="peso-meta" hidden></p>
         <p class="form-error" id="erro-peso-meta" hidden></p>
       </div>
@@ -265,14 +267,21 @@
       <section id="resultado" class="resultado" aria-live="polite" hidden>
         <p class="resultado-selo">Resultado</p>
         <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Meta de peso</h2>
+        <div id="resultado-igual" class="resultado-alerta resultado-alerta--info mt-5" hidden>
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div>
+            
+            <p>Você já está no peso desejado. Informe uma meta diferente para estimar o tempo e o ajuste calórico.</p>
+          </div>
+        </div>
         <div id="resultado-conteudo" class="resultado-corpo">
           <div class="resultado-heroi">
           <div class="resultado-heroi-principal">
             <p class="resultado-rotulo">Tempo estimado</p>
             <p class="resultado-heroi-numero">
               <span class="resultado-numero" id="resultado-tempo">—</span>
-              <span class="resultado-heroi-unidade">dias</span>
             </p>
+            <p class="resultado-heroi-descricao"><span id="resultado-previsao"></span></p>
           </div>
         </div>
           <div class="resultado-grade">
@@ -287,6 +296,13 @@
           <div class="resultado-tile">
             <p class="resultado-rotulo">Ritmo escolhido</p>
             <p class="resultado-tile-valor"><span id="resultado-ritmo" data-numero>—</span><span class="resultado-tile-unidade">kg/semana</span></p>
+          </div>
+        </div>
+          <div id="aviso-ganho" class="resultado-alerta resultado-alerta--atencao mt-4" hidden>
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            
+            <p>Para ganhar peso, ritmos acima de 0,5 kg por semana tendem a aumentar a proporção de gordura. Considere um ritmo mais lento e acompanhamento profissional.</p>
           </div>
         </div>
           <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
@@ -309,7 +325,7 @@
         </div>
           <p class="resultado-nota">A regra de 7.700 kcal/kg é uma aproximação: no início pode haver perda de água e, com o tempo, o gasto energético se adapta e a perda desacelera. Reavalie o plano a cada 2 a 4 semanas com um profissional.</p>
         </div>
-      </section>")
+      </section>
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">
@@ -522,7 +538,7 @@
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

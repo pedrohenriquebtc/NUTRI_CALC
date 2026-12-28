@@ -224,6 +224,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso">
         <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
         <p class="form-error" id="erro-peso" hidden></p>
       </div>
@@ -236,6 +237,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="altura" min="120" max="230" step="1" value="120" aria-label="Ajustar altura">
         <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
         <p class="form-error" id="erro-altura" hidden></p>
       </div>
@@ -293,6 +295,26 @@
       </section>
 
       <div class="conteudo mt-12">
+        <section aria-labelledby="tabela-imc">
+          <h2 id="tabela-imc">Tabela de interpretação do IMC</h2>
+          <p>Classificação da Organização Mundial da Saúde (OMS) para adultos. A linha correspondente ao seu resultado fica destacada:</p>
+          <div class="tabela-bloco" role="region" aria-label="Tabela de interpretação do IMC para adultos (OMS)" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">IMC (kg/m²)</th><th scope="col">Interpretação</th></tr>
+            </thead>
+            <tbody>
+              <tr class="faixa-imc" data-nivel="baixo-peso"><td>Menor que 18,5</td><td>Baixo peso</td></tr>
+              <tr class="faixa-imc" data-nivel="normal"><td>18,5 a 24,9</td><td>Peso normal</td></tr>
+              <tr class="faixa-imc" data-nivel="sobrepeso"><td>25,0 a 29,9</td><td>Sobrepeso</td></tr>
+              <tr class="faixa-imc" data-nivel="obesidade-1"><td>30,0 a 34,9</td><td>Obesidade grau I</td></tr>
+              <tr class="faixa-imc" data-nivel="obesidade-2"><td>35,0 a 39,9</td><td>Obesidade grau II</td></tr>
+              <tr class="faixa-imc" data-nivel="obesidade-3"><td>40,0 ou mais</td><td>Obesidade grau III</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
         <section aria-labelledby="formula-utilizada">
           <h2 id="formula-utilizada">Fórmula utilizada</h2>
           <figure class="formula-bloco">
@@ -316,22 +338,6 @@
         <p class="formula-legenda">Altura convertida de centímetros para metros (÷ 100).</p>
         <div class="referencias"><span class="referencias-titulo">Referências</span> Organização Mundial da Saúde (OMS). <em>Obesity: preventing and managing the global epidemic</em> (2000) e classificação de IMC para adultos.</div>
       </figure>
-          <p>Classificação da OMS para adultos:</p>
-          <div class="tabela-bloco" role="region" aria-label="Classificação da OMS para adultos" tabindex="0">
-          <table class="tabela">
-            <thead>
-              <tr><th scope="col">IMC (kg/m²)</th><th scope="col">Classificação</th></tr>
-            </thead>
-            <tbody>
-              <tr class="faixa-imc" data-nivel="baixo-peso"><td>Menor que 18,5</td><td>Baixo peso</td></tr>
-              <tr class="faixa-imc" data-nivel="normal"><td>18,5 a 24,9</td><td>Peso normal</td></tr>
-              <tr class="faixa-imc" data-nivel="sobrepeso"><td>25,0 a 29,9</td><td>Sobrepeso</td></tr>
-              <tr class="faixa-imc" data-nivel="obesidade-1"><td>30,0 a 34,9</td><td>Obesidade grau I</td></tr>
-              <tr class="faixa-imc" data-nivel="obesidade-2"><td>35,0 a 39,9</td><td>Obesidade grau II</td></tr>
-              <tr class="faixa-imc" data-nivel="obesidade-3"><td>40,0 ou mais</td><td>Obesidade grau III</td></tr>
-            </tbody>
-          </table>
-        </div>
         </section>
 
         <section aria-labelledby="limitacoes">
@@ -507,7 +513,7 @@
         if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

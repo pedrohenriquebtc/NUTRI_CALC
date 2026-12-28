@@ -108,7 +108,7 @@ const SCRIPT = String.raw`  <script>
         if (!quadril.ok) primeiroInvalido = primeiroInvalido || campoQuadril;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -159,8 +159,8 @@ function paginaRcq() {
         </div>
         <div class="mt-6 grid gap-5 sm:grid-cols-6">
           ${campoSexo()}
-          ${campoNumerico({ id: "cintura", rotulo: "Cintura", unidade: "cm", nome: "a cintura", nomeAcessivel: "cintura", placeholder: "81", passo: "0.1", classe: "sm:col-span-3", conversao: "comprimento" })}
-          ${campoNumerico({ id: "quadril", rotulo: "Quadril", unidade: "cm", nome: "o quadril", nomeAcessivel: "quadril", placeholder: "96", passo: "0.1", classe: "sm:col-span-3", conversao: "comprimento" })}
+          ${campoNumerico({ id: "cintura", rotulo: "Cintura", unidade: "cm", nome: "a cintura", nomeAcessivel: "cintura", placeholder: "81", passo: "0.1", classe: "sm:col-span-3", conversao: "comprimento", slider: { min: 40, max: 200, step: 0.5 } })}
+          ${campoNumerico({ id: "quadril", rotulo: "Quadril", unidade: "cm", nome: "o quadril", nomeAcessivel: "quadril", placeholder: "96", passo: "0.1", classe: "sm:col-span-3", conversao: "comprimento", slider: { min: 50, max: 220, step: 0.5 } })}
         </div>
         <p class="form-hint mt-5">Meça a cintura no ponto médio entre a última costela e o topo do osso do quadril; o quadril, na maior circunferência dos glúteos. Use fita firme, sem comprimir a pele.</p>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular RCQ${icone("arrowRight", "icone-seta h-5 w-5")}</button>
@@ -174,15 +174,22 @@ function paginaRcq() {
           rotulo: "Sua RCQ",
           valor: `<span class="resultado-numero" id="resultado-rcq">0</span>`,
           unidade: "",
+          lateral: resultadoLateral({
+            id: "resultado-classificacao",
+            rotulo: "Ponto de corte da OMS",
+            attrs: 'data-nivel=""',
+            conteudo: `<p class="mt-2"><span id="resultado-selo" class="nivel-selo"></span></p>
+            <p id="resultado-descricao" class="resultado-lateral-descricao"></p>`,
+          }),
         })}\n        ${resultadoGrade({
           itens: [
-            resultadoTile({ rotulo: "Cintura", valor: "—", valorAttrs: 'id="resultado-cintura" data-numero', unidade: "cm" }),
-            resultadoTile({ rotulo: "Quadril", valor: "—", valorAttrs: 'id="resultado-quadril" data-numero', unidade: "cm" }),
-            resultadoLateral({ rotulo: "Classificação (OMS)" }),
+            resultadoTile({ rotulo: "Cintura", valor: "—", valorAttrs: 'id="resultado-cintura" data-numero' }),
+            resultadoTile({ rotulo: "Quadril", valor: "—", valorAttrs: 'id="resultado-quadril" data-numero' }),
+            resultadoTile({ rotulo: "Ponto de corte (OMS)", valor: "—", valorAttrs: 'id="resultado-corte" data-numero' }),
           ],
         })}`,
         nota: "Estimativa educativa; não substitui avaliação profissional.",
-      })}")
+      })}
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">

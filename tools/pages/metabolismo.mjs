@@ -16,6 +16,7 @@ import {
   resultadoGrade,
   resultadoTile,
   campoSexo,
+  campoSelect,
   campoAtividade,
   campoPeso,
   campoAltura,
@@ -34,7 +35,7 @@ const FAQ = [
   },
   {
     p: "Qual fórmula a calculadora usa?",
-    r: "Usamos a equação de Mifflin-St Jeor para estimar a TMB e os fatores de atividade de 1,2 a 1,9 para chegar ao TDEE. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores.",
+    r: "Você pode escolher entre a equação de Mifflin-St Jeor (recomendada) e a Harris-Benedict revisada para estimar a TMB; o TDEE multiplica a TMB pelos fatores de atividade de 1,2 a 1,9. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores.",
   },
   {
     p: "O resultado é exato?",
@@ -55,6 +56,8 @@ const SCRIPT = String.raw`  <script>
       var campoPeso = document.getElementById("peso");
       var campoAltura = document.getElementById("altura");
       var campoAtividade = document.getElementById("atividade");
+      var campoFormula = document.getElementById("formula");
+      var NOMES_FORMULA = { mifflin: "Mifflin-St Jeor (1990)", harris: "Harris-Benedict revisada (1984)" };
       var resultado = document.getElementById("resultado");
       var saidaTmb = document.getElementById("resultado-tmb");
       var saidaTdee = document.getElementById("resultado-tdee");
@@ -147,7 +150,7 @@ const SCRIPT = String.raw`  <script>
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return null;
         }
 
@@ -156,7 +159,8 @@ const SCRIPT = String.raw`  <script>
           idade: idade.valor,
           peso: peso.valor,
           altura: altura.valor,
-          atividade: campoAtividade.value
+          atividade: campoAtividade.value,
+          formula: campoFormula && NOMES_FORMULA[campoFormula.value] ? campoFormula.value : "mifflin"
         };
       }
 
@@ -177,13 +181,16 @@ const SCRIPT = String.raw`  <script>
         var dados = validarFormulario();
         if (!dados) return;
 
-        var tmb = NC.calcularTMB(dados.sexo, dados.peso, dados.altura, dados.idade);
+        var tmb = dados.formula === "harris"
+          ? NC.calcularTMBHarrisBenedict(dados.sexo, dados.peso, dados.altura, dados.idade)
+          : NC.calcularTMB(dados.sexo, dados.peso, dados.altura, dados.idade);
         var tdee = NC.calcularTDEE(tmb, NC.FATORES_ATIVIDADE[dados.atividade]);
 
         saidaTmb.textContent = UI.formatarNumero(Math.round(tmb));
         saidaTdee.textContent = UI.formatarNumero(Math.round(tdee));
-        resumo.textContent = "Nutri Calc — Metabolismo\nTMB: " + saidaTmb.textContent + " kcal/dia\nTDEE: " +
-          saidaTdee.textContent + " kcal/dia (" + campoAtividade.options[campoAtividade.selectedIndex].text + ")\nEstimativa educativa; não substitui avaliação profissional.";
+        resumo.textContent = "Nutri Calc — Metabolismo\nFórmula: " + NOMES_FORMULA[dados.formula] + "\nTMB: " + saidaTmb.textContent +
+          " kcal/dia\nTDEE: " + saidaTdee.textContent + " kcal/dia (" + campoAtividade.options[campoAtividade.selectedIndex].text +
+          ")\nEstimativa educativa; não substitui avaliação profissional.";
 
         /* Guarda os valores já arredondados (inteiros) para a próxima página */
         ultimoCalculo = {
@@ -225,7 +232,7 @@ function paginaMetabolismo() {
     eyebrow: "Energia",
     icone: "flame",
     titulo: "Calculadora de Metabolismo (TMB e TDEE)",
-    lead: "Esta calculadora estima sua Taxa Metabólica Basal (TMB) e seu Gasto Energético Diário Total (TDEE) a partir de sexo, idade, peso, altura e nível de atividade física. O cálculo usa a equação de Mifflin-St Jeor e é feito inteiramente no seu navegador.",
+    lead: "Esta calculadora estima sua Taxa Metabólica Basal (TMB) e seu Gasto Energético Diário Total (TDEE) a partir de sexo, idade, peso, altura e nível de atividade física. Escolha a fórmula de TMB (Mifflin-St Jeor ou Harris-Benedict revisada) e o cálculo é feito inteiramente no seu navegador.",
   })}
 
     <div class="container-narrow py-8 sm:py-10">
@@ -248,6 +255,16 @@ function paginaMetabolismo() {
           ${campoIdade("sm:col-span-2")}
           ${campoPeso("sm:col-span-2")}
           ${campoAltura("sm:col-span-2")}
+          ${campoSelect({
+            id: "formula",
+            rotulo: "Fórmula da TMB",
+            classe: "sm:col-span-6 sm:max-w-sm",
+            placeholder: null,
+            opcoes: [
+              ["mifflin", "Mifflin-St Jeor (recomendada)"],
+              ["harris", "Harris-Benedict revisada (1984)"],
+            ],
+          })}
           ${campoAtividade()}
         </div>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular TMB e TDEE${icone("arrowRight", "icone-seta h-5 w-5")}</button>
@@ -280,15 +297,17 @@ function paginaMetabolismo() {
         <section aria-labelledby="formula-utilizada">
           <h2 id="formula-utilizada">Fórmula utilizada</h2>
           ${formulaBloco({
-            nome: "Equação de Mifflin-St Jeor (1990)",
+            nome: "Equações de TMB (escolha a fórmula no formulário)",
             linhas: [
-              { rotulo: "Homens", expressao: "TMB = (10 × peso) + (6,25 × altura) − (5 × idade) + 5" },
-              { rotulo: "Mulheres", expressao: "TMB = (10 × peso) + (6,25 × altura) − (5 × idade) − 161" },
+              { rotulo: "Mifflin-St Jeor · homens", expressao: "TMB = (10 × peso) + (6,25 × altura) − (5 × idade) + 5" },
+              { rotulo: "Mifflin-St Jeor · mulheres", expressao: "TMB = (10 × peso) + (6,25 × altura) − (5 × idade) − 161" },
+              { rotulo: "Harris-Benedict revisada · homens", expressao: "TMB = 88,362 + (13,397 × peso) + (4,799 × altura) − (5,677 × idade)" },
+              { rotulo: "Harris-Benedict revisada · mulheres", expressao: "TMB = 447,593 + (9,247 × peso) + (3,098 × altura) − (4,330 × idade)" },
               { rotulo: "TDEE", expressao: "TDEE = TMB × fator de atividade" },
             ],
-            legenda: "Peso em kg · altura em cm · idade em anos.",
+            legenda: "Peso em kg · altura em cm · idade em anos. Mifflin-St Jeor é a recomendada para adultos; Harris-Benedict revisada é a alternativa clássica.",
             referencias:
-              "Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. <em>A new predictive equation for resting energy expenditure in healthy individuals</em>. Am J Clin Nutr, 1990. Equação recomendada para adultos pela Academia de Nutrição e Dietética (Academy of Nutrition and Dietetics).",
+              "Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. <em>A new predictive equation for resting energy expenditure in healthy individuals</em>. Am J Clin Nutr, 1990. Roza AM, Shizgal HM. The Harris Benedict equation reevaluated. Am J Clin Nutr, 1984;40(1):168–182. Equação recomendada para adultos pela Academia de Nutrição e Dietética (Academy of Nutrition and Dietetics).",
           })}
           <p>Os fatores de atividade aplicados ao TDEE são:</p>
           ${tabelaBloco({

@@ -14,6 +14,7 @@ import {
   resultadoHeroi,
   resultadoGrade,
   resultadoTile,
+  resultadoAlerta,
   acoesResultado,
   campoSexo,
   campoIdade,
@@ -102,7 +103,7 @@ const SCRIPT = String.raw`  <script>
         if (!calorias.ok) primeiroInvalido = primeiroInvalido || campoCalorias;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -183,6 +184,7 @@ function paginaFibras() {
             passo: "100",
             inputmode: "numeric",
             classe: "sm:col-span-4",
+            slider: { min: 800, max: 5000, step: 50 },
             dica: "Se não souber sua necessidade de calorias, estime primeiro na Calculadora de Metabolismo (TDEE).",
           })}
         </div>
@@ -198,16 +200,20 @@ function paginaFibras() {
           rotulo: "Meta diária",
           valor: `<span class="resultado-numero" id="resultado-meta">0</span>`,
           unidade: "g/dia",
+          descricao: `<span id="resultado-referencia"></span>`,
         })}\n        ${resultadoGrade({
           itens: [
             resultadoTile({ rotulo: "Por calorias · 14 g/1.000 kcal", valor: "—", valorAttrs: 'id="resultado-por-calorias" data-numero', unidade: "g" }),
             resultadoTile({ rotulo: "Por sexo e idade · IOM", valor: "—", valorAttrs: 'id="resultado-por-idade" data-numero', unidade: "g" }),
           ],
+        })}\n        ${resultadoAlerta({
+          id: "nota-menor",
+          tipo: "atencao",
+          texto: "Para menores de 19 anos, o Institute of Medicine não define uma recomendação adulta por sexo e idade; mostramos apenas a estimativa por calorias. Crianças e adolescentes devem ser avaliados individualmente.",
         })}`,
         nota: "Aumente a ingestão de fibras aos poucos e beba água suficiente. Frutas, verduras, leguminosas e cereais integrais são boas fontes.",
         acoes: acoesResultado(),
-        notaApos: "Para menores de 19 anos, o Institute of Medicine não define uma recomendação adulta por sexo e idade; mostramos apenas a estimativa por calorias. Crianças e adolescentes devem ser avaliados individualmente.",
-      })}")
+      })}
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">

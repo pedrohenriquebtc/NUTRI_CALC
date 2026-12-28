@@ -117,7 +117,7 @@ const SCRIPT = String.raw`  <script>
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -169,8 +169,8 @@ function paginaGastoExercicio() {
           </div>
         </div>
         <div class="mt-6 grid gap-5 sm:grid-cols-6">
-          ${campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "70", passo: "0.1", classe: "sm:col-span-3", conversao: "peso" })}
-          ${campoNumerico({ id: "duracao", rotulo: "Duração", unidade: "minutos", nome: "a duração", nomeAcessivel: "duração", placeholder: "45", passo: "5", inputmode: "numeric", classe: "sm:col-span-3" })}
+          ${campoNumerico({ id: "peso", rotulo: "Peso", unidade: "kg", nome: "o peso", nomeAcessivel: "peso", placeholder: "70", passo: "0.1", classe: "sm:col-span-3", conversao: "peso", slider: { min: 30, max: 250, step: 0.5 } })}
+          ${campoNumerico({ id: "duracao", rotulo: "Duração", unidade: "minutos", nome: "a duração", nomeAcessivel: "duração", placeholder: "45", passo: "5", inputmode: "numeric", classe: "sm:col-span-3", slider: { min: 5, max: 180, step: 5 } })}
           ${campoSelect({ id: "atividade", rotulo: "Atividade", classe: "sm:col-span-6", placeholder: "Selecione a atividade", opcoes: OPCOES_ATIVIDADE })}
         </div>
         <p class="form-hint mt-5">Escolha a atividade mais parecida com a sua rotina. A intensidade real varia de pessoa para pessoa e o resultado é uma estimativa média.</p>
@@ -185,6 +185,7 @@ function paginaGastoExercicio() {
           rotulo: "Calorias queimadas · estimativa",
           valor: `<span class="resultado-numero" id="resultado-kcal">0</span>`,
           unidade: "kcal",
+          descricao: `<span id="resultado-descricao"></span>`,
         })}\n        ${resultadoGrade({
           itens: [
             resultadoTile({ rotulo: "MET da atividade", valor: "—", valorAttrs: 'id="resultado-met" data-numero', unidade: "METs" }),
@@ -193,7 +194,7 @@ function paginaGastoExercicio() {
           ],
         })}`,
         nota: "Gasto bruto estimado (inclui o metabolismo de repouso). Pode variar com intensidade, condicionamento físico, idade e composição corporal.",
-      })}")
+      })}
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">

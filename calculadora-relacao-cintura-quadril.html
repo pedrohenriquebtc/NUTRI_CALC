@@ -238,6 +238,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="cintura" min="40" max="200" step="0.5" value="40" aria-label="Ajustar cintura">
         <p class="form-hint campo-conversao" id="cintura-conversao" data-conversao="comprimento" data-conversao-para="cintura" hidden></p>
         <p class="form-error" id="erro-cintura" hidden></p>
       </div>
@@ -250,6 +251,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar quadril" aria-controls="quadril"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="quadril" min="50" max="220" step="0.5" value="50" aria-label="Ajustar quadril">
         <p class="form-hint campo-conversao" id="quadril-conversao" data-conversao="comprimento" data-conversao-para="quadril" hidden></p>
         <p class="form-error" id="erro-quadril" hidden></p>
       </div>
@@ -265,26 +267,31 @@
         <p class="resultado-selo">Resultado</p>
         <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
         <div id="resultado-conteudo" class="resultado-corpo">
-          <div class="resultado-heroi">
+          <div class="resultado-heroi resultado-heroi--duplo">
           <div class="resultado-heroi-principal">
             <p class="resultado-rotulo">Sua RCQ</p>
             <p class="resultado-heroi-numero">
               <span class="resultado-numero" id="resultado-rcq">0</span>
             </p>
           </div>
+          <div id="resultado-classificacao" class="nivel-card min-w-0" data-nivel="">
+            <p class="resultado-rotulo">Ponto de corte da OMS</p>
+            <p class="mt-2"><span id="resultado-selo" class="nivel-selo"></span></p>
+            <p id="resultado-descricao" class="resultado-lateral-descricao"></p>
+          </div>
         </div>
         <div class="resultado-grade">
           <div class="resultado-tile">
             <p class="resultado-rotulo">Cintura</p>
-            <p class="resultado-tile-valor"><span id="resultado-cintura" data-numero>—</span><span class="resultado-tile-unidade">cm</span></p>
+            <p class="resultado-tile-valor"><span id="resultado-cintura" data-numero>—</span></p>
           </div>
           <div class="resultado-tile">
             <p class="resultado-rotulo">Quadril</p>
-            <p class="resultado-tile-valor"><span id="resultado-quadril" data-numero>—</span><span class="resultado-tile-unidade">cm</span></p>
+            <p class="resultado-tile-valor"><span id="resultado-quadril" data-numero>—</span></p>
           </div>
-          <div class="nivel-card min-w-0">
-            <p class="resultado-rotulo">Classificação (OMS)</p>
-            undefined
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Ponto de corte (OMS)</p>
+            <p class="resultado-tile-valor"><span id="resultado-corte" data-numero>—</span></p>
           </div>
         </div>
           <p class="resultado-nota">Estimativa educativa; não substitui avaliação profissional.</p>
@@ -307,7 +314,7 @@
           <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
         </div>
         </div>
-      </section>")
+      </section>
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">
@@ -525,7 +532,7 @@
         if (!quadril.ok) primeiroInvalido = primeiroInvalido || campoQuadril;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 

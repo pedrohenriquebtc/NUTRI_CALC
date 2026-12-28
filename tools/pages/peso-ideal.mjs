@@ -17,6 +17,7 @@ import {
   resultadoAlerta,
   campoSexo,
   campoAltura,
+  campoSelect,
   icone,
 } from "../lib.mjs";
 
@@ -49,9 +50,11 @@ const SCRIPT = String.raw`  <script>
       var form = document.getElementById("form-peso-ideal");
       var radiosSexo = form.querySelectorAll('input[name="sexo"]');
       var campoAltura = document.getElementById("altura");
+      var campoFormula = document.getElementById("formula");
       var resultado = document.getElementById("resultado");
       var blocoFormulas = document.getElementById("resultado-formulas");
       var blocoBaixo = document.getElementById("resultado-baixo");
+      var rotuloFormula = document.getElementById("resultado-formula-rotulo");
       var saidaMedia = document.getElementById("resultado-media");
       var saidaDevine = document.getElementById("resultado-devine");
       var saidaRobinson = document.getElementById("resultado-robinson");
@@ -59,6 +62,13 @@ const SCRIPT = String.raw`  <script>
       var saidaHamwi = document.getElementById("resultado-hamwi");
       var saidaFaixa = document.getElementById("resultado-faixa");
       var resumo = document.getElementById("resumo-resultado");
+      var ROTULOS_FORMULA = {
+        media: "Média das quatro fórmulas",
+        devine: "Devine (1974)",
+        robinson: "Robinson (1983)",
+        miller: "Miller (1983)",
+        hamwi: "Hamwi (1964)",
+      };
 
       /* Reaproveita sexo e altura do perfil salvo neste navegador, se existirem */
       UI.restaurarPerfil({ sexo: form, altura: campoAltura });
@@ -96,7 +106,7 @@ const SCRIPT = String.raw`  <script>
         if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -115,12 +125,14 @@ const SCRIPT = String.raw`  <script>
         } else {
           blocoBaixo.hidden = true;
           blocoFormulas.hidden = false;
-          saidaMedia.textContent = UI.formatarNumero(ideal.media, 1);
+          var escolha = campoFormula && ROTULOS_FORMULA[campoFormula.value] ? campoFormula.value : "media";
+          rotuloFormula.textContent = ROTULOS_FORMULA[escolha];
+          saidaMedia.textContent = UI.formatarNumero(ideal[escolha], 1);
           saidaDevine.textContent = UI.formatarNumero(ideal.devine, 1);
           saidaRobinson.textContent = UI.formatarNumero(ideal.robinson, 1);
           saidaMiller.textContent = UI.formatarNumero(ideal.miller, 1);
           saidaHamwi.textContent = UI.formatarNumero(ideal.hamwi, 1);
-          resumo.textContent = "Nutri Calc — Peso ideal\nMédia das fórmulas: " + saidaMedia.textContent + " kg\nDevine: " +
+          resumo.textContent = "Nutri Calc — Peso ideal\n" + ROTULOS_FORMULA[escolha] + ": " + saidaMedia.textContent + " kg\nDevine: " +
             saidaDevine.textContent + " kg · Robinson: " + saidaRobinson.textContent + " kg · Miller: " + saidaMiller.textContent +
             " kg · Hamwi: " + saidaHamwi.textContent + " kg\nFaixa saudável (IMC 18,5 a 24,9): " + saidaFaixa.textContent +
             "\nEstimativa educativa; não substitui avaliação profissional.";
@@ -161,6 +173,19 @@ function paginaPesoIdeal() {
         <div class="mt-6 grid gap-5 sm:grid-cols-6">
           ${campoSexo()}
           ${campoAltura("sm:col-span-3")}
+          ${campoSelect({
+            id: "formula",
+            rotulo: "Fórmula",
+            classe: "sm:col-span-3",
+            placeholder: null,
+            opcoes: [
+              ["media", "Média das quatro (recomendada)"],
+              ["devine", "Devine (1974)"],
+              ["robinson", "Robinson (1983)"],
+              ["miller", "Miller (1983)"],
+              ["hamwi", "Hamwi (1964)"],
+            ],
+          })}
         </div>
         <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular peso ideal${icone("arrowRight", "icone-seta h-5 w-5")}</button>
         <noscript>
@@ -171,7 +196,7 @@ function paginaPesoIdeal() {
       ${resultadoSecao({
         conteudo: `<div id="resultado-formulas">
           ${resultadoHeroi({
-            rotulo: "Média das quatro fórmulas",
+            rotulo: `<span id="resultado-formula-rotulo">Média das quatro fórmulas</span>`,
             valor: `<span class="resultado-numero" id="resultado-media">0</span>`,
             unidade: "kg",
             lateral: resultadoLateral({

@@ -103,7 +103,21 @@ for (const arquivo of [...PAGINAS, ...EXTRAS]) {
     if (["calculadora-imc.html", "calculadora-gordura-corporal.html", "calculadora-relacao-cintura-quadril.html", "calculadora-relacao-cintura-altura.html"].includes(arquivo) && !html.includes('class="nivel-card')) {
       problemas.push(`${arquivo}: cartão de classificação ausente`);
     }
-    if (/<input[^>]+\s(min|max)=/.test(html)) problemas.push(`${arquivo}: input com atributo min/max (não deve impor limites nativos)`);
+    for (const tag of html.match(/<input[^>]*>/g) || []) {
+      if (/type="range"/.test(tag)) continue;
+      if (/\s(min|max)=/.test(tag)) {
+        problemas.push(`${arquivo}: input com atributo min/max (não deve impor limites nativos)`);
+        break;
+      }
+    }
+    for (const m of html.matchAll(/<input[^>]*type="number"[^>]*>/g)) {
+      const idCampo = (m[0].match(/\sid="([^"]+)"/) || [])[1];
+      if (!idCampo) {
+        problemas.push(`${arquivo}: input numérico sem id`);
+      } else if (!new RegExp(`data-slider-for="${idCampo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(html)) {
+        problemas.push(`${arquivo}: campo numérico ${idCampo} sem barra horizontal (slider)`);
+      }
+    }
     for (const m of semScripts.matchAll(/data-stepper-acao="(-?1)"[^>]*aria-controls="([^"]+)"/g)) {
       if (!html.includes(`id="${m[2]}"`)) problemas.push(`${arquivo}: stepper aponta para campo inexistente ${m[2]}`);
     }
@@ -162,11 +176,14 @@ for (const arquivo of [...PAGINAS, ...EXTRAS]) {
     }
   }
 
-  /* scripts inline: sintaxe */
+  /* scripts inline: sintaxe e ids referenciados existentes */
   for (const m of html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) {
     const codigo = m[1];
     if (!codigo.trim()) continue;
     try { new Function(codigo); } catch (e) { problemas.push(`${arquivo}: erro de sintaxe no script inline: ${e.message}`); }
+    for (const ref of codigo.matchAll(/getElementById\("([^"]+)"\)/g)) {
+      if (!ids.includes(ref[1])) problemas.push(`${arquivo}: script referencia id inexistente -> ${ref[1]}`);
+    }
   }
 
   /* JSON-LD válido, FAQ sincronizado, BreadcrumbList e WebApplication nas calculadoras */

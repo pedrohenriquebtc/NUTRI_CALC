@@ -88,7 +88,7 @@
           "name": "Qual fórmula a calculadora usa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usamos a equação de Mifflin-St Jeor para estimar a TMB e os fatores de atividade de 1,2 a 1,9 para chegar ao TDEE. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores."
+            "text": "Você pode escolher entre a equação de Mifflin-St Jeor (recomendada) e a Harris-Benedict revisada para estimar a TMB; o TDEE multiplica a TMB pelos fatores de atividade de 1,2 a 1,9. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores."
           }
         },
         {
@@ -193,7 +193,7 @@
       </nav>
           <p class="eyebrow">Energia</p>
             <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Metabolismo (TMB e TDEE)</h1>
-          <p class="topo-lead">Esta calculadora estima sua Taxa Metabólica Basal (TMB) e seu Gasto Energético Diário Total (TDEE) a partir de sexo, idade, peso, altura e nível de atividade física. O cálculo usa a equação de Mifflin-St Jeor e é feito inteiramente no seu navegador.</p>
+          <p class="topo-lead">Esta calculadora estima sua Taxa Metabólica Basal (TMB) e seu Gasto Energético Diário Total (TDEE) a partir de sexo, idade, peso, altura e nível de atividade física. Escolha a fórmula de TMB (Mifflin-St Jeor ou Harris-Benedict revisada) e o cálculo é feito inteiramente no seu navegador.</p>
           </div>
           <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
         </div>
@@ -239,6 +239,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="idade" min="10" max="100" step="1" value="10" aria-label="Ajustar idade">
         <p class="form-error" id="erro-idade" hidden></p>
       </div>
           <div class="campo sm:col-span-2">
@@ -250,6 +251,7 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="peso" min="30" max="250" step="0.5" value="30" aria-label="Ajustar peso">
         <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
         <p class="form-error" id="erro-peso" hidden></p>
       </div>
@@ -262,8 +264,20 @@
             <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
           </span>
         </div>
+        <input type="range" class="hero-range campo-slider" data-slider-for="altura" min="120" max="230" step="1" value="120" aria-label="Ajustar altura">
         <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
         <p class="form-error" id="erro-altura" hidden></p>
+      </div>
+          <div class="campo sm:col-span-6 sm:max-w-sm">
+        <label class="form-label" for="formula">Fórmula da TMB</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="formula" name="formula" required aria-describedby="erro-formula">
+            <option value="mifflin">Mifflin-St Jeor (recomendada)</option>
+            <option value="harris">Harris-Benedict revisada (1984)</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-error" id="erro-formula" hidden></p>
       </div>
           <div class="campo sm:col-span-6">
         <label class="form-label" for="atividade">Nível de atividade</label>
@@ -336,25 +350,33 @@
           <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
           <span class="min-w-0">
             <span class="block formula-kicker">Fórmula utilizada</span>
-            <span class="block formula-nome">Equação de Mifflin-St Jeor (1990)</span>
+            <span class="block formula-nome">Equações de TMB (escolha a fórmula no formulário)</span>
           </span>
         </div>
         <div class="formula-corpo">
           <div class="formula-linha">
-            <span class="formula-rotulo">Homens</span>
+            <span class="formula-rotulo">Mifflin-St Jeor · homens</span>
             <code class="formula-expressao">TMB = (10 × peso) + (6,25 × altura) − (5 × idade) + 5</code>
           </div>
           <div class="formula-linha">
-            <span class="formula-rotulo">Mulheres</span>
+            <span class="formula-rotulo">Mifflin-St Jeor · mulheres</span>
             <code class="formula-expressao">TMB = (10 × peso) + (6,25 × altura) − (5 × idade) − 161</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Harris-Benedict revisada · homens</span>
+            <code class="formula-expressao">TMB = 88,362 + (13,397 × peso) + (4,799 × altura) − (5,677 × idade)</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Harris-Benedict revisada · mulheres</span>
+            <code class="formula-expressao">TMB = 447,593 + (9,247 × peso) + (3,098 × altura) − (4,330 × idade)</code>
           </div>
           <div class="formula-linha">
             <span class="formula-rotulo">TDEE</span>
             <code class="formula-expressao">TDEE = TMB × fator de atividade</code>
           </div>
         </div>
-        <p class="formula-legenda">Peso em kg · altura em cm · idade em anos.</p>
-        <div class="referencias"><span class="referencias-titulo">Referências</span> Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. <em>A new predictive equation for resting energy expenditure in healthy individuals</em>. Am J Clin Nutr, 1990. Equação recomendada para adultos pela Academia de Nutrição e Dietética (Academy of Nutrition and Dietetics).</div>
+        <p class="formula-legenda">Peso em kg · altura em cm · idade em anos. Mifflin-St Jeor é a recomendada para adultos; Harris-Benedict revisada é a alternativa clássica.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. <em>A new predictive equation for resting energy expenditure in healthy individuals</em>. Am J Clin Nutr, 1990. Roza AM, Shizgal HM. The Harris Benedict equation reevaluated. Am J Clin Nutr, 1984;40(1):168–182. Equação recomendada para adultos pela Academia de Nutrição e Dietética (Academy of Nutrition and Dietetics).</div>
       </figure>
           <p>Os fatores de atividade aplicados ao TDEE são:</p>
           <div class="tabela-bloco" role="region" aria-label="Fatores de atividade aplicados ao TDEE" tabindex="0">
@@ -420,7 +442,7 @@
             </h3>
             <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
               <div class="acc-panel-inner">
-                <p class="acc-resposta">Usamos a equação de Mifflin-St Jeor para estimar a TMB e os fatores de atividade de 1,2 a 1,9 para chegar ao TDEE. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores.</p>
+                <p class="acc-resposta">Você pode escolher entre a equação de Mifflin-St Jeor (recomendada) e a Harris-Benedict revisada para estimar a TMB; o TDEE multiplica a TMB pelos fatores de atividade de 1,2 a 1,9. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores.</p>
               </div>
             </div>
           </div>
@@ -499,6 +521,8 @@
       var campoPeso = document.getElementById("peso");
       var campoAltura = document.getElementById("altura");
       var campoAtividade = document.getElementById("atividade");
+      var campoFormula = document.getElementById("formula");
+      var NOMES_FORMULA = { mifflin: "Mifflin-St Jeor (1990)", harris: "Harris-Benedict revisada (1984)" };
       var resultado = document.getElementById("resultado");
       var saidaTmb = document.getElementById("resultado-tmb");
       var saidaTdee = document.getElementById("resultado-tdee");
@@ -591,7 +615,7 @@
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return null;
         }
 
@@ -600,7 +624,8 @@
           idade: idade.valor,
           peso: peso.valor,
           altura: altura.valor,
-          atividade: campoAtividade.value
+          atividade: campoAtividade.value,
+          formula: campoFormula && NOMES_FORMULA[campoFormula.value] ? campoFormula.value : "mifflin"
         };
       }
 
@@ -621,13 +646,16 @@
         var dados = validarFormulario();
         if (!dados) return;
 
-        var tmb = NC.calcularTMB(dados.sexo, dados.peso, dados.altura, dados.idade);
+        var tmb = dados.formula === "harris"
+          ? NC.calcularTMBHarrisBenedict(dados.sexo, dados.peso, dados.altura, dados.idade)
+          : NC.calcularTMB(dados.sexo, dados.peso, dados.altura, dados.idade);
         var tdee = NC.calcularTDEE(tmb, NC.FATORES_ATIVIDADE[dados.atividade]);
 
         saidaTmb.textContent = UI.formatarNumero(Math.round(tmb));
         saidaTdee.textContent = UI.formatarNumero(Math.round(tdee));
-        resumo.textContent = "Nutri Calc — Metabolismo\nTMB: " + saidaTmb.textContent + " kcal/dia\nTDEE: " +
-          saidaTdee.textContent + " kcal/dia (" + campoAtividade.options[campoAtividade.selectedIndex].text + ")\nEstimativa educativa; não substitui avaliação profissional.";
+        resumo.textContent = "Nutri Calc — Metabolismo\nFórmula: " + NOMES_FORMULA[dados.formula] + "\nTMB: " + saidaTmb.textContent +
+          " kcal/dia\nTDEE: " + saidaTdee.textContent + " kcal/dia (" + campoAtividade.options[campoAtividade.selectedIndex].text +
+          ")\nEstimativa educativa; não substitui avaliação profissional.";
 
         /* Guarda os valores já arredondados (inteiros) para a próxima página */
         ultimoCalculo = {

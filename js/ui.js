@@ -18,6 +18,8 @@
   "use strict";
 
   var documento = global.document || null;
+  /* Quando true, o formulário está sendo recalculado em tempo real (sem erros/rolagem) */
+  var modoTempoReal = false;
 
   /* ------------------------------------------------------------------ */
   /* Números                                                            */
@@ -173,6 +175,9 @@
    * @param {string} mensagem
    */
   function mostrarErro(idErro, mensagem) {
+    if (modoTempoReal) {
+      return;
+    }
     var alvo = documento.getElementById(idErro);
     if (!alvo) {
       return;
@@ -210,6 +215,9 @@
    */
   function validarCampoNumerico(input, idErro, opcoes) {
     var resultado = validarNumero(input.value, opcoes);
+    if (modoTempoReal) {
+      return resultado;
+    }
     if (resultado.ok) {
       input.removeAttribute("aria-invalid");
       limparErro(idErro);
@@ -547,6 +555,11 @@
    */
   function revelarResultado(container, opcoes) {
     opcoes = opcoes || {};
+    if (modoTempoReal) {
+      /* Atualização ao vivo: mostra o card sem rolar, focar ou reanimar */
+      container.hidden = false;
+      return;
+    }
     var estavaOculto = container.hidden;
     var barras = container.querySelectorAll("[data-barra]");
 
@@ -1128,6 +1141,99 @@
     });
   }
 
+  /* Sincroniza as barras horizontais (range) com os campos numéricos */
+  function iniciarSliders() {
+    Array.prototype.forEach.call(documento.querySelectorAll("[data-slider-for]"), function (slider) {
+      var input = documento.getElementById(slider.getAttribute("data-slider-for"));
+      if (!input) {
+        return;
+      }
+      function pintarTrilha() {
+        var min = Number(slider.min);
+        var max = Number(slider.max);
+        var valor = Number(slider.value);
+        if (isFinite(min) && isFinite(max) && max > min && isFinite(valor)) {
+          slider.style.setProperty("--preenchido", (((valor - min) / (max - min)) * 100).toFixed(1) + "%");
+        }
+      }
+      function refletirCampo() {
+        if (input.value === "") {
+          return;
+        }
+        var valor = lerNumero(input.value);
+        if (!isFinite(valor)) {
+          return;
+        }
+        var min = Number(slider.min);
+        var max = Number(slider.max);
+        slider.value = String(Math.min(max, Math.max(min, valor)));
+        pintarTrilha();
+      }
+      function arrastar() {
+        input.value = slider.value;
+        pintarTrilha();
+        input.dispatchEvent(new global.Event("input", { bubbles: true }));
+      }
+      input.addEventListener("input", refletirCampo);
+      slider.addEventListener("input", arrastar);
+      slider.addEventListener("change", arrastar);
+      refletirCampo();
+      pintarTrilha();
+    });
+  }
+
+  /* Resultado em tempo real: quando todos os campos obrigatórios estão
+     preenchidos, recalcula silenciosamente a cada alteração. */
+  function iniciarTempoReal() {
+    Array.prototype.forEach.call(documento.querySelectorAll('form[id^="form-"]'), function (form) {
+      if (form.id === "form-contato") {
+        return;
+      }
+      var agendado = null;
+      function pronto() {
+        var controles = form.querySelectorAll("input[required], select[required], textarea[required]");
+        for (var i = 0; i < controles.length; i++) {
+          var c = controles[i];
+          if (c.type === "radio") {
+            if (!form.querySelector('input[name="' + c.name + '"]:checked')) {
+              return false;
+            }
+          } else if (c.type === "checkbox") {
+            if (!c.checked) {
+              return false;
+            }
+          } else if (c.disabled || c.type === "range") {
+            continue;
+          } else if (c.offsetParent === null) {
+            continue; /* campo oculto no momento (ex.: quadril para homens) */
+          } else if (String(c.value).trim() === "") {
+            return false;
+          }
+        }
+        return true;
+      }
+      function disparar() {
+        if (!pronto()) {
+          return;
+        }
+        global.clearTimeout(agendado);
+        agendado = global.setTimeout(function () {
+          if (!pronto()) {
+            return;
+          }
+          modoTempoReal = true;
+          try {
+            form.dispatchEvent(new global.Event("submit", { bubbles: true, cancelable: true }));
+          } finally {
+            modoTempoReal = false;
+          }
+        }, 0);
+      }
+      form.addEventListener("input", disparar);
+      form.addEventListener("change", disparar);
+    });
+  }
+
   function iniciarComum() {
     iniciarTema();
     iniciarAnoAtual();
@@ -1136,6 +1242,8 @@
     iniciarIndicadorNav();
     iniciarSteppers();
     iniciarConversoes();
+    iniciarSliders();
+    iniciarTempoReal();
     iniciarAccordions();
     iniciarRevelacoes();
     iniciarCopiaResultados();
@@ -1172,6 +1280,9 @@
     restaurarPerfil: restaurarPerfil,
     copiarTexto: copiarTexto,
     revelarResultado: revelarResultado,
+    emTempoReal: function () { return modoTempoReal; },
+    iniciarSliders: iniciarSliders,
+    iniciarTempoReal: iniciarTempoReal,
     temaAtual: temaAtual,
     aplicarTema: aplicarTema,
   };

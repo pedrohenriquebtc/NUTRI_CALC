@@ -107,7 +107,7 @@ const SCRIPT = String.raw`  <script>
         }
 
         if (primeiroInvalido) {
-          primeiroInvalido.focus();
+          if (!UI.emTempoReal()) primeiroInvalido.focus();
           return;
         }
 
@@ -179,8 +179,8 @@ function paginaMetaDePeso() {
           </div>
         </div>
         <div class="mt-6 grid gap-5 sm:grid-cols-6">
-          ${campoNumerico({ id: "peso-atual", rotulo: "Peso atual", unidade: "kg", nome: "o peso atual", nomeAcessivel: "peso atual", placeholder: "90", passo: "0.1", classe: "sm:col-span-3", conversao: "peso" })}
-          ${campoNumerico({ id: "peso-meta", rotulo: "Peso desejado", unidade: "kg", nome: "o peso desejado", nomeAcessivel: "peso desejado", placeholder: "82", passo: "0.1", classe: "sm:col-span-3", conversao: "peso" })}
+          ${campoNumerico({ id: "peso-atual", rotulo: "Peso atual", unidade: "kg", nome: "o peso atual", nomeAcessivel: "peso atual", placeholder: "90", passo: "0.1", classe: "sm:col-span-3", conversao: "peso", slider: { min: 30, max: 250, step: 0.5 } })}
+          ${campoNumerico({ id: "peso-meta", rotulo: "Peso desejado", unidade: "kg", nome: "o peso desejado", nomeAcessivel: "peso desejado", placeholder: "82", passo: "0.1", classe: "sm:col-span-3", conversao: "peso", slider: { min: 30, max: 250, step: 0.5 } })}
           ${campoSelect({
             id: "ritmo",
             rotulo: "Ritmo semanal",
@@ -203,22 +203,33 @@ function paginaMetaDePeso() {
 
       ${resultadoSecao({
         titulo: "Meta de peso",
+        alertas: resultadoAlerta({
+          id: "resultado-igual",
+          tipo: "info",
+          texto: "Você já está no peso desejado. Informe uma meta diferente para estimar o tempo e o ajuste calórico.",
+          classe: "mt-5",
+        }),
         conteudo: `${resultadoHeroi({
           rotulo: "Tempo estimado",
           valor: `<span class="resultado-numero" id="resultado-tempo">—</span>`,
-          unidade: "dias",
+          unidade: "",
+          descricao: `<span id="resultado-previsao"></span>`,
         })}\n          ${resultadoGrade({
           itens: [
             resultadoTile({ rotulo: "Diferença de peso", valor: "—", valorAttrs: 'id="resultado-diferenca" data-numero', unidade: "kg" }),
             resultadoTile({ rotulo: "Ajuste calórico diário", valor: "—", valorAttrs: 'id="resultado-ajuste" data-numero', unidade: "kcal/dia" }),
             resultadoTile({ rotulo: "Ritmo escolhido", valor: "—", valorAttrs: 'id="resultado-ritmo" data-numero', unidade: "kg/semana" }),
           ],
+        })}\n          ${resultadoAlerta({
+          id: "aviso-ganho",
+          tipo: "atencao",
+          texto: "Para ganhar peso, ritmos acima de 0,5 kg por semana tendem a aumentar a proporção de gordura. Considere um ritmo mais lento e acompanhamento profissional.",
         })}`,
         acoes: acoesResultado({
           extras: `<button type="button" id="btn-usar-macros" class="btn btn-primary">Usar estes valores na Calculadora de Macros${icone("arrowRight", "icone-seta h-5 w-5")}</button>`,
         }),
         notaApos: "A regra de 7.700 kcal/kg é uma aproximação: no início pode haver perda de água e, com o tempo, o gasto energético se adapta e a perda desacelera. Reavalie o plano a cada 2 a 4 semanas com um profissional.",
-      })}")
+      })}
 
       <div class="conteudo mt-12">
         <section aria-labelledby="formula-utilizada">
