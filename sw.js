@@ -1,6 +1,6 @@
 /* Gerado por tools/build-pages.mjs — não editar à mão.
    Cache-first para os arquivos estáticos; mude a versão em package.json e rode npm run build. */
-const CACHE = "nutri-calc-1.5.0";
+const CACHE = "nutri-calc-1.6.0";
 const ARQUIVOS = [
   "./",
   "./index.html",

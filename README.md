@@ -72,28 +72,25 @@ npm test               # testes de cálculo e validação (Node 20+)
 
 > A validação de ponta a ponta (navegador + axe-core, temas claro/escuro, desktop/mobile) foi executada em suíte externa de QA, não versionada neste repositório; os testes versionados são os de `tests/` (50 testes). Na v1.5 foram 435 verificações (21 páginas × 2 temas com axe, restauração do perfil, painel, tabelas por teclado, fallback sem JavaScript, contraste/cores forçadas e service worker); a v1.4 teve 271.
 
-## Antes de publicar
+## Domínio e contato
 
-1. **Troque o domínio de exemplo** `https://nutricalc.exemplo.br` e o e-mail `contato@nutricalc.exemplo.br` em `tools/lib.mjs` (`ORIGEM` e `EMAIL`) e rode `npm run build` — isso atualiza canonical, `og:image`/`og:url`, JSON-LD, `sitemap.xml`, `robots.txt`, links de contato e textos legais de todas as páginas. A imagem de compartilhamento (`icons/og-image.png`) não contém URL e não precisa ser refeita.
-2. **Preencha a página Sobre** em `tools/pages/site.mjs`: substitua `[SEU NOME], [SUA FORMAÇÃO]` e rode `npm run build:pages`.
-3. Revise os textos legais em `tools/pages/site.mjs` e as datas.
-4. Rode `npm run check` e `npm test`.
+- `ORIGEM = "https://nutricalc.phb.br"` e `EMAIL = "pedrohenriquebastos@gmail.com"` em `tools/lib.mjs` (propagam para canonical, `og:image`/`og:url`, JSON-LD, `sitemap.xml`, `robots.txt`, links de contato e textos legais após `npm run build`).
+- A página Sobre (`tools/pages/site.mjs`) identifica **Pedro Henrique Bastos** como criador do Nutri Calc.
+- `icons/og-image.png` (1200×630) não contém URL e não precisa ser refeita ao trocar de domínio.
+- Ao mudar qualquer um desses dados: editar em `tools/`, rodar `npm run build`, `npm run check` e `npm test`.
 
-## Publicar no GitHub Pages
+## Publicar no GitHub Pages (domínio próprio)
 
-1. Crie um repositório e envie o projeto (o `.gitignore` deixa `node_modules/` de fora):
+Repositório: `https://github.com/pedrohenriquebtc/NUTRI_CALC` (branch `main`, raiz). O arquivo `CNAME` na raiz contém `nutricalc.phb.br`.
 
-   ```powershell
-   git init
-   git add .
-   git commit -m "Nutri Calc v1.5"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/NOME-DO-REPO.git
-   git push -u origin main
-   ```
-
-2. No GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
-3. O site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPO/`. Os caminhos internos são relativos, então funcionam na raiz ou em subpasta. Configure o domínio próprio depois em **Custom domain**.
+1. **DNS do domínio** (no provedor de DNS de `phb.br`):
+   - Domínio raiz `nutricalc.phb.br` — registros **A** para:
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+     e **AAAA** (opcional, IPv6) para:
+     `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - Se usar `www.nutricalc.phb.br` — registro **CNAME** apontando para `pedrohenriquebtc.github.io`.
+2. **GitHub:** repositório → **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**; em **Custom domain** informe `nutricalc.phb.br` e salve (o `CNAME` já está no repositório). Aguarde a verificação do DNS e ative **Enforce HTTPS**.
+3. O site fica em `https://nutricalc.phb.br/` (os caminhos internos são relativos; o GitHub Pages não remove a extensão `.html` dos links).
 
 ### URLs limpas (`.html` na barra de endereço)
 
