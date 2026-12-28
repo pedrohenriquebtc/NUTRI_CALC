@@ -1,7 +1,7 @@
 /* Biblioteca do gerador de páginas do Nutri Calc (uso apenas em desenvolvimento) */
 
 export const SITE = "Nutri Calc";
-export const ORIGEM = "https://nutricalc.phb.br";
+export const ORIGEM = "https://pedrohenriquebtc.github.io/NUTRI_CALC";
 export const EMAIL = "pedrohenriquebastos@gmail.com";
 export const DATA_EXTENSO = "28 de dezembro de 2026";
 export const DATA_ISO = "2026-12-28";
