@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de TMB e TDEE (Metabolismo) | Nutri Calc</title>
+  <meta name="description" content="Calcule sua TMB e seu TDEE gratuitamente com a fórmula de Mifflin-St Jeor. Estimativa de calorias diárias sem cadastro e direto no navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-metabolismo.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de TMB e TDEE (Metabolismo) | Nutri Calc">
+  <meta property="og:description" content="Calcule sua TMB e seu TDEE gratuitamente com a fórmula de Mifflin-St Jeor. Estimativa de calorias diárias sem cadastro e direto no navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-metabolismo.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de TMB e TDEE (Metabolismo) | Nutri Calc">
+  <meta name="twitter:description" content="Calcule sua TMB e seu TDEE gratuitamente com a fórmula de Mifflin-St Jeor. Estimativa de calorias diárias sem cadastro e direto no navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é TMB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TMB é a Taxa Metabólica Basal: a energia que o corpo gasta em repouso para manter funções vitais como respiração, circulação, controle da temperatura e funcionamento dos órgãos. É o maior componente do gasto energético diário da maioria das pessoas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a diferença entre TMB e TDEE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A TMB considera apenas o gasto em repouso. O TDEE (Gasto Energético Diário Total) multiplica a TMB pelo nível de atividade física e representa uma estimativa das calorias gastas ao longo de um dia inteiro, incluindo trabalho, deslocamentos e exercícios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual fórmula a calculadora usa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usamos a equação de Mifflin-St Jeor para estimar a TMB e os fatores de atividade de 1,2 a 1,9 para chegar ao TDEE. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O resultado é exato?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Trata-se de uma estimativa baseada em médias da população. O gasto real varia com composição corporal, genética, sono, hormônios e rotina. Use o valor como referência inicial e não como prescrição."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Metabolismo",
+          "item": "https://nutricalc.phb.br/calculadora-metabolismo.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Metabolismo (TMB e TDEE)",
+      "url": "https://nutricalc.phb.br/calculadora-metabolismo.html",
+      "description": "Calcule sua TMB e seu TDEE gratuitamente com a fórmula de Mifflin-St Jeor. Estimativa de calorias diárias sem cadastro e direto no navegador.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Metabolismo</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Energia</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Metabolismo (TMB e TDEE)</h1>
+          <p class="topo-lead">Esta calculadora estima sua Taxa Metabólica Basal (TMB) e seu Gasto Energético Diário Total (TDEE) a partir de sexo, idade, peso, altura e nível de atividade física. O cálculo usa a equação de Mifflin-St Jeor e é feito inteiramente no seu navegador.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida (seção 11 do briefing):
+        • Homem, 30 anos, 80 kg, 175 cm → TMB ≈ 1.749 kcal/dia
+        • Mulher, 30 anos, 60 kg, 165 cm → TMB ≈ 1.320 kcal/dia (Mifflin-St Jeor: 1.320,25)
+        • TDEE = TMB × fator de atividade (ex.: sedentário 1,2 → 1.749 × 1,2 ≈ 2.099 kcal/dia)
+      -->
+      <form id="form-metabolismo" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-6">
+          <fieldset class="campo sm:col-span-6" aria-describedby="erro-sexo">
+        <legend class="form-label">Sexo</legend>
+        <div class="segment-group max-w-xs">
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-masculino" value="masculino" required>
+            <span>Masculino</span>
+          </label>
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-feminino" value="feminino" required>
+            <span>Feminino</span>
+          </label>
+        </div>
+        <p class="form-error" id="erro-sexo" hidden></p>
+      </fieldset>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="idade">Idade <span class="form-unidade">(anos)</span></label>
+        <div class="campo-controle" data-stepper data-passo="1">
+          <input class="campo-entrada" id="idade" name="idade" type="number" inputmode="numeric" step="1" placeholder="30" required aria-describedby="erro-idade">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-error" id="erro-idade" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="peso">Peso <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso" name="peso" type="number" inputmode="decimal" step="0.1" placeholder="80" required aria-describedby="erro-peso">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
+        <p class="form-error" id="erro-peso" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="altura">Altura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="1">
+          <input class="campo-entrada" id="altura" name="altura" type="number" inputmode="numeric" step="1" placeholder="170" required aria-describedby="erro-altura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
+        <p class="form-error" id="erro-altura" hidden></p>
+      </div>
+          <div class="campo sm:col-span-6">
+        <label class="form-label" for="atividade">Nível de atividade</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="atividade" name="atividade" required aria-describedby="erro-atividade">
+            <option value="">Selecione…</option>
+            <option value="sedentario">Sedentário (pouco ou nenhum exercício)</option>
+            <option value="leve">Levemente ativo (1-3 dias/semana)</option>
+            <option value="moderado">Moderadamente ativo (3-5 dias/semana)</option>
+            <option value="muito">Muito ativo (6-7 dias/semana)</option>
+            <option value="extremo">Extremamente ativo (trabalho físico + treino)</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-error" id="erro-atividade" hidden></p>
+      </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular TMB e TDEE<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">TMB · Taxa Metabólica Basal</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-tmb">0</span>
+              <span class="resultado-heroi-unidade">kcal/dia</span>
+            </p>
+          </div>
+        </div>
+          <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">TDEE · Gasto Energético Diário Total</p>
+            <p class="resultado-tile-valor"><span id="resultado-tdee" data-numero>0</span><span class="resultado-tile-unidade">kcal/dia</span></p>
+          </div>
+        </div>
+          <p class="resultado-nota">A TMB é a energia que seu corpo consome em repouso para manter funções vitais como respiração, circulação e temperatura. O TDEE é a TMB multiplicada pelo seu nível de atividade — na prática, uma estimativa das calorias que você gasta por dia.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <button type="button" id="btn-usar-macros" class="btn btn-primary">Usar estes valores na Calculadora de Macros<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+        </div>
+      </section>
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Equação de Mifflin-St Jeor (1990)</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">Homens</span>
+            <code class="formula-expressao">TMB = (10 × peso) + (6,25 × altura) − (5 × idade) + 5</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Mulheres</span>
+            <code class="formula-expressao">TMB = (10 × peso) + (6,25 × altura) − (5 × idade) − 161</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">TDEE</span>
+            <code class="formula-expressao">TDEE = TMB × fator de atividade</code>
+          </div>
+        </div>
+        <p class="formula-legenda">Peso em kg · altura em cm · idade em anos.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. <em>A new predictive equation for resting energy expenditure in healthy individuals</em>. Am J Clin Nutr, 1990. Equação recomendada para adultos pela Academia de Nutrição e Dietética (Academy of Nutrition and Dietetics).</div>
+      </figure>
+          <p>Os fatores de atividade aplicados ao TDEE são:</p>
+          <div class="tabela-bloco" role="region" aria-label="Fatores de atividade aplicados ao TDEE" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Nível de atividade</th><th scope="col">Fator</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sedentário (pouco ou nenhum exercício)</td><td>1,2</td></tr>
+              <tr><td>Levemente ativo (1-3 dias/semana)</td><td>1,375</td></tr>
+              <tr><td>Moderadamente ativo (3-5 dias/semana)</td><td>1,55</td></tr>
+              <tr><td>Muito ativo (6-7 dias/semana)</td><td>1,725</td></tr>
+              <tr><td>Extremamente ativo (trabalho físico + treino)</td><td>1,9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>Não considera a composição corporal: duas pessoas com o mesmo peso, altura, idade e sexo podem ter metabolismos diferentes conforme a proporção de massa magra e gordura.</li>
+            <li>Foi desenvolvida para adultos saudáveis. Gestantes, lactantes, crianças, adolescentes, idosos acamados e pessoas com doenças que alteram o metabolismo podem precisar de equações específicas.</li>
+            <li>O nível de atividade é uma estimativa e costuma superestimar o gasto real. Ajuste os valores com base na sua experiência e em orientação profissional.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>O que é TMB?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">TMB é a Taxa Metabólica Basal: a energia que o corpo gasta em repouso para manter funções vitais como respiração, circulação, controle da temperatura e funcionamento dos órgãos. É o maior componente do gasto energético diário da maioria das pessoas.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>Qual é a diferença entre TMB e TDEE?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">A TMB considera apenas o gasto em repouso. O TDEE (Gasto Energético Diário Total) multiplica a TMB pelo nível de atividade física e representa uma estimativa das calorias gastas ao longo de um dia inteiro, incluindo trabalho, deslocamentos e exercícios.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>Qual fórmula a calculadora usa?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Usamos a equação de Mifflin-St Jeor para estimar a TMB e os fatores de atividade de 1,2 a 1,9 para chegar ao TDEE. Todos os cálculos são feitos no seu navegador, sem enviar dados a servidores.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>O resultado é exato?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Não. Trata-se de uma estimativa baseada em médias da população. O gasto real varia com composição corporal, genética, sono, hormônios e rotina. Use o valor como referência inicial e não como prescrição.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-macros.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Macronutrientes</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-deficit-calorico.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Déficit Calórico</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-gasto-calorico-exercicio.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span class="min-w-0 flex-1">Calorias Queimadas por Exercício</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de Metabolismo — validação, cálculo e persistência */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var form = document.getElementById("form-metabolismo");
+      var radiosSexo = form.querySelectorAll('input[name="sexo"]');
+      var campoIdade = document.getElementById("idade");
+      var campoPeso = document.getElementById("peso");
+      var campoAltura = document.getElementById("altura");
+      var campoAtividade = document.getElementById("atividade");
+      var resultado = document.getElementById("resultado");
+      var saidaTmb = document.getElementById("resultado-tmb");
+      var saidaTdee = document.getElementById("resultado-tdee");
+      var btnUsar = document.getElementById("btn-usar-macros");
+      var resumo = document.getElementById("resumo-resultado");
+      var ultimoCalculo = null;
+
+      /* Reaproveita os valores do simulador do hero (sessionStorage temporário, lido e apagado) */
+      var veioDoSimulador = (function restaurarSimulador() {
+        var texto = null;
+        try {
+          texto = sessionStorage.getItem("sim_perfil");
+          sessionStorage.removeItem("sim_perfil");
+        } catch (erro) {
+          return false;
+        }
+        if (!texto) return false;
+        var dados;
+        try { dados = JSON.parse(texto); } catch (erro) { return false; }
+        if (!dados || typeof dados !== "object") return false;
+        if (dados.sexo === "masculino" || dados.sexo === "feminino") {
+          var radio = form.querySelector('input[name="sexo"][value="' + dados.sexo + '"]');
+          if (radio) radio.checked = true;
+        }
+        var idade = Number(dados.idade);
+        if (isFinite(idade) && Math.floor(idade) === idade && idade >= 0 && idade <= 120) campoIdade.value = String(idade);
+        var peso = Number(dados.peso);
+        if (isFinite(peso) && peso > 0 && peso <= 400) campoPeso.value = String(peso);
+        var altura = Number(dados.altura);
+        if (isFinite(altura) && Math.floor(altura) === altura && altura > 0 && altura <= 250) campoAltura.value = String(altura);
+        /* O simulador usa o fator de atividade leve */
+        campoAtividade.value = "leve";
+        return true;
+      })();
+
+      /* Sem valores do simulador, reaproveita o último perfil salvo neste navegador */
+      if (!veioDoSimulador) {
+        UI.restaurarPerfil({
+          sexo: form,
+          idade: campoIdade,
+          peso: campoPeso,
+          altura: campoAltura,
+          atividade: campoAtividade
+        });
+      }
+
+      /* Devolve "masculino", "feminino" ou "" quando nada foi marcado */
+      function sexoSelecionado() {
+        var marcado = form.querySelector('input[name="sexo"]:checked');
+        return marcado ? marcado.value : "";
+      }
+
+      /* Valida todos os campos e foca o primeiro inválido; retorna null se houver erro */
+      function validarFormulario() {
+        var primeiroInvalido = null;
+
+        var sexo = sexoSelecionado();
+        if (!sexo) {
+          UI.definirInvalidos(radiosSexo, true);
+          UI.mostrarErro("erro-sexo", "Selecione o sexo.");
+          primeiroInvalido = primeiroInvalido || radiosSexo[0];
+        } else {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        }
+
+        /* Sem mínimo: qualquer idade inteira entre 0 e 120 anos é aceita */
+        var idade = UI.validarCampoNumerico(campoIdade, "erro-idade", {
+          nome: "a idade", min: 0, max: 120, unidade: "anos", inteiro: true
+        });
+        if (!idade.ok) primeiroInvalido = primeiroInvalido || campoIdade;
+
+        var peso = UI.validarCampoNumerico(campoPeso, "erro-peso", {
+          nome: "o peso", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!peso.ok) primeiroInvalido = primeiroInvalido || campoPeso;
+
+        var altura = UI.validarCampoNumerico(campoAltura, "erro-altura", {
+          nome: "a altura", maiorQue: 0, max: 250, unidade: "cm", inteiro: true
+        });
+        if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
+
+        if (campoAtividade.value === "") {
+          campoAtividade.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-atividade", "Selecione o nível de atividade.");
+          primeiroInvalido = primeiroInvalido || campoAtividade;
+        } else {
+          campoAtividade.removeAttribute("aria-invalid");
+          UI.limparErro("erro-atividade");
+        }
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return null;
+        }
+
+        return {
+          sexo: sexo,
+          idade: idade.valor,
+          peso: peso.valor,
+          altura: altura.valor,
+          atividade: campoAtividade.value
+        };
+      }
+
+      /* Limpa o erro do campo assim que a pessoa começa a corrigi-lo */
+      Array.prototype.forEach.call(radiosSexo, function (radio) {
+        radio.addEventListener("change", function () {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        });
+      });
+      campoIdade.addEventListener("input", function () { UI.limparCampo(campoIdade, "erro-idade"); });
+      campoPeso.addEventListener("input", function () { UI.limparCampo(campoPeso, "erro-peso"); });
+      campoAltura.addEventListener("input", function () { UI.limparCampo(campoAltura, "erro-altura"); });
+      campoAtividade.addEventListener("change", function () { UI.limparCampo(campoAtividade, "erro-atividade"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var dados = validarFormulario();
+        if (!dados) return;
+
+        var tmb = NC.calcularTMB(dados.sexo, dados.peso, dados.altura, dados.idade);
+        var tdee = NC.calcularTDEE(tmb, NC.FATORES_ATIVIDADE[dados.atividade]);
+
+        saidaTmb.textContent = UI.formatarNumero(Math.round(tmb));
+        saidaTdee.textContent = UI.formatarNumero(Math.round(tdee));
+        resumo.textContent = "Nutri Calc — Metabolismo\nTMB: " + saidaTmb.textContent + " kcal/dia\nTDEE: " +
+          saidaTdee.textContent + " kcal/dia (" + campoAtividade.options[campoAtividade.selectedIndex].text + ")\nEstimativa educativa; não substitui avaliação profissional.";
+
+        /* Guarda os valores já arredondados (inteiros) para a próxima página */
+        ultimoCalculo = {
+          sexo: dados.sexo,
+          idade: dados.idade,
+          peso: dados.peso,
+          altura: dados.altura,
+          atividade: dados.atividade,
+          tmb: Math.round(tmb),
+          tdee: Math.round(tdee)
+        };
+
+        UI.revelarResultado(resultado);
+      });
+
+      /* Salva TMB, TDEE e o perfil (localStorage) e abre a calculadora de macros */
+      btnUsar.addEventListener("click", function () {
+        if (!ultimoCalculo) return;
+        UI.salvar("tmb", ultimoCalculo.tmb);
+        UI.salvar("tdee", ultimoCalculo.tdee);
+        UI.salvarJSON("perfil", {
+          sexo: ultimoCalculo.sexo,
+          idade: ultimoCalculo.idade,
+          peso: ultimoCalculo.peso,
+          altura: ultimoCalculo.altura,
+          atividade: ultimoCalculo.atividade
+        });
+        window.location.href = "calculadora-macros.html";
+      });
+    });
+  </script>
+</body>
+</html>

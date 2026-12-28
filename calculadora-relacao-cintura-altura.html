@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Relação Cintura-Altura (RCA) | Nutri Calc</title>
+  <meta name="description" content="Calcule a relação cintura-altura e veja se sua cintura está abaixo de metade da altura, conforme o NICE. Gratuito, sem cadastro e direto no navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-relacao-cintura-altura.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Relação Cintura-Altura (RCA) | Nutri Calc">
+  <meta property="og:description" content="Calcule a relação cintura-altura e veja se sua cintura está abaixo de metade da altura, conforme o NICE. Gratuito, sem cadastro e direto no navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-relacao-cintura-altura.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Relação Cintura-Altura (RCA) | Nutri Calc">
+  <meta name="twitter:description" content="Calcule a relação cintura-altura e veja se sua cintura está abaixo de metade da altura, conforme o NICE. Gratuito, sem cadastro e direto no navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é relação cintura-altura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É a medida da cintura dividida pela altura, nas mesmas unidades. Serve para estimar gordura abdominal em relação ao porte da pessoa e vale para homens e mulheres."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é o valor ideal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A recomendação é manter a RCA abaixo de 0,50 — ou seja, a cintura com menos da metade da altura. A faixa de 0,40 a 0,49 é considerada saudável pelo NICE; a partir de 0,50 há adiposidade central aumentada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde devo medir a cintura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No ponto médio entre a parte inferior das costelas e o topo do quadril, com fita firme e sem comprimir a pele, ao final de uma expiração natural."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A calculadora vale para crianças, gestantes ou atletas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ela foi pensada para adultos. Crianças e adolescentes usam curvas próprias, e gestantes precisam de acompanhamento específico. Atletas podem ter RCA baixa sem que isso indique desnutrição."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cintura-altura",
+          "item": "https://nutricalc.phb.br/calculadora-relacao-cintura-altura.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Relação Cintura-Altura (RCA)",
+      "url": "https://nutricalc.phb.br/calculadora-relacao-cintura-altura.html",
+      "description": "Calcule a relação cintura-altura e veja se sua cintura está abaixo de metade da altura, conforme o NICE. Gratuito, sem cadastro e direto no navegador.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Cintura-altura</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Composição corporal</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Relação Cintura-Altura (RCA)</h1>
+          <p class="topo-lead">A relação cintura-altura (RCA) compara a circunferência da cintura com a altura. A recomendação prática é manter a cintura com menos da metade da altura (RCA < 0,50), limite adotado pelo NICE para sinalizar adiposidade central em adultos.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida:
+        • Cintura 84 cm, altura 170 cm → RCA 0,49 (faixa saudável); limite recomendado: abaixo de 85,0 cm
+        • Cintura 90 cm, altura 170 cm → RCA 0,53 (adiposidade central aumentada)
+        • Cintura 105 cm, altura 170 cm → RCA 0,62 (adiposidade central alta)
+      -->
+      <form id="form-rca" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          <div class="campo ">
+        <label class="form-label" for="cintura">Cintura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="cintura" name="cintura" type="number" inputmode="decimal" step="0.1" placeholder="84" required aria-describedby="erro-cintura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="cintura-conversao" data-conversao="comprimento" data-conversao-para="cintura" hidden></p>
+        <p class="form-error" id="erro-cintura" hidden></p>
+      </div>
+          <div class="campo ">
+        <label class="form-label" for="altura">Altura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="1">
+          <input class="campo-entrada" id="altura" name="altura" type="number" inputmode="numeric" step="1" placeholder="170" required aria-describedby="erro-altura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
+        <p class="form-error" id="erro-altura" hidden></p>
+      </div>
+        </div>
+        <p class="form-hint mt-5">Meça a cintura no ponto médio entre a parte inferior das costelas e o topo do quadril, ao final de uma expiração natural, com fita firme e sem comprimir a pele.</p>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular RCA<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Sua RCA</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-rca">0</span>
+            </p>
+          </div>
+        </div>
+        <div class="resultado-grade">
+          <div class="nivel-card min-w-0">
+            <p class="resultado-rotulo">Cintura informada</p>
+            undefined
+          </div>
+          <div class="nivel-card min-w-0">
+            <p class="resultado-rotulo">Cintura recomendada · menos de 0,50 × altura</p>
+            undefined
+          </div>
+        </div>
+          <p class="resultado-nota">O resultado é adimensional e vale para homens e mulheres. Cintura e altura na mesma unidade.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+        </div>
+      </section>")
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Relação cintura-altura (RCA)</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">RCA</span>
+            <code class="formula-expressao">RCA = cintura (cm) ÷ altura (cm)</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Limite</span>
+            <code class="formula-expressao">Cintura recomendada < 0,50 × altura</code>
+          </div>
+        </div>
+        <p class="formula-legenda">O resultado é adimensional e vale para homens e mulheres. Cintura e altura na mesma unidade.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> National Institute for Health and Care Excellence. <em>Overweight and obesity management</em>. NICE guideline NG246 (2025; atualizada em 2026), recomendações 1.9.14–1.9.15. Ashwell M, Gunn P, Gibson S. Obes Rev. 2012;13(3):275–286. Ashwell M, Gibson S. BMC Med. 2014;12:207.</div>
+      </figure>
+          <p>Classificação da relação cintura-altura em adultos:</p>
+          <div class="tabela-bloco" role="region" aria-label="Classificação da relação cintura-altura em adultos" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">RCA</th><th scope="col">Leitura</th></tr>
+            </thead>
+            <tbody>
+              <tr class="faixa-rca" data-nivel="abaixo"><td>Menor que 0,40</td><td>Abaixo da faixa de referência (Ashwell; não classificada pelo NICE)</td></tr>
+              <tr class="faixa-rca" data-nivel="saudavel"><td>0,40 a 0,49</td><td>Adiposidade central saudável (NICE)</td></tr>
+              <tr class="faixa-rca" data-nivel="aumentada"><td>0,50 a 0,59</td><td>Adiposidade central aumentada (NICE)</td></tr>
+              <tr class="faixa-rca" data-nivel="alta"><td>0,60 ou mais</td><td>Adiposidade central alta (NICE)</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <p class="referencias">O NICE aplica essa classificação a adultos com IMC abaixo de 35 kg/m². A faixa abaixo de 0,40 vem do gráfico de Ashwell e não é uma categoria do NICE.</p>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>O NICE recomenda o RCA para adultos com IMC abaixo de 35 kg/m²; acima disso, quase todos terão RCA elevado e a medida agrega pouco.</li>
+            <li>O limite de 0,50 tem mais evidência que os limites 0,40 e 0,60. Valores abaixo de 0,40 não são classificados pelo NICE.</li>
+            <li>Não substitui avaliação clínica, composição corporal ou exames. A medida depende de posicionar a fita corretamente.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>O que é relação cintura-altura?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">É a medida da cintura dividida pela altura, nas mesmas unidades. Serve para estimar gordura abdominal em relação ao porte da pessoa e vale para homens e mulheres.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>Qual é o valor ideal?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">A recomendação é manter a RCA abaixo de 0,50 — ou seja, a cintura com menos da metade da altura. A faixa de 0,40 a 0,49 é considerada saudável pelo NICE; a partir de 0,50 há adiposidade central aumentada.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>Onde devo medir a cintura?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">No ponto médio entre a parte inferior das costelas e o topo do quadril, com fita firme e sem comprimir a pele, ao final de uma expiração natural.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>A calculadora vale para crianças, gestantes ou atletas?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Ela foi pensada para adultos. Crianças e adolescentes usam curvas próprias, e gestantes precisam de acompanhamento específico. Atletas podem ter RCA baixa sem que isso indique desnutrição.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-relacao-cintura-quadril.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>
+            <span class="min-w-0 flex-1">Relação Cintura-Quadril (RCQ)</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-imc.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de IMC</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-gordura-corporal.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Gordura Corporal</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de RCA — validação, cálculo e classificação (NICE / Ashwell) */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var DESCRICOES = {
+        "abaixo": "Fica abaixo da faixa de referência (0,40 a 0,49). O NICE não classifica valores menores que 0,40; eles podem refletir baixo peso ou constituição muito magra — avalie com um profissional.",
+        "saudavel": "Sua cintura tem menos da metade da sua altura, dentro da faixa associada a menor risco cardiometabólico (0,40 a 0,49).",
+        "aumentada": "A cintura tem metade ou mais da sua altura (0,50 a 0,59), o que indica adiposidade central aumentada. Vale conversar com um profissional de saúde.",
+        "alta": "A cintura tem 60% ou mais da sua altura, faixa de adiposidade central alta. Procure orientação profissional para uma avaliação completa."
+      };
+
+      var form = document.getElementById("form-rca");
+      var campoCintura = document.getElementById("cintura");
+      var campoAltura = document.getElementById("altura");
+      var resultado = document.getElementById("resultado");
+      var saidaRca = document.getElementById("resultado-rca");
+      var classificacao = document.getElementById("resultado-classificacao");
+      var selo = document.getElementById("resultado-selo");
+      var descricao = document.getElementById("resultado-descricao");
+      var saidaCintura = document.getElementById("resultado-cintura");
+      var saidaLimite = document.getElementById("resultado-limite");
+      var resumo = document.getElementById("resumo-resultado");
+      var linhasTabela = document.querySelectorAll(".faixa-rca");
+
+      /* Reaproveita a altura do perfil salvo neste navegador, se existir */
+      UI.restaurarPerfil({ altura: campoAltura });
+
+      campoCintura.addEventListener("input", function () { UI.limparCampo(campoCintura, "erro-cintura"); });
+      campoAltura.addEventListener("input", function () { UI.limparCampo(campoAltura, "erro-altura"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var cintura = UI.validarCampoNumerico(campoCintura, "erro-cintura", {
+          nome: "a cintura", maiorQue: 0, max: 300, unidade: "cm"
+        });
+        if (!cintura.ok) primeiroInvalido = primeiroInvalido || campoCintura;
+
+        var altura = UI.validarCampoNumerico(campoAltura, "erro-altura", {
+          nome: "a altura", maiorQue: 0, max: 250, unidade: "cm", inteiro: true
+        });
+        if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        var rca = NC.calcularRelacaoCinturaAltura(cintura.valor, altura.valor);
+        var classe = NC.classificarRCA(rca);
+
+        saidaRca.textContent = UI.formatarNumero(rca, 2);
+        classificacao.setAttribute("data-nivel", classe.nivel);
+        selo.textContent = classe.rotulo;
+        descricao.textContent = DESCRICOES[classe.chave];
+        saidaCintura.textContent = UI.formatarNumero(cintura.valor, 1) + " cm";
+        saidaLimite.textContent = "Abaixo de " + UI.formatarNumero(0.5 * altura.valor, 1) + " cm";
+        resumo.textContent = "Nutri Calc — Relação cintura-altura (RCA)\nRCA: " + saidaRca.textContent + "\nClassificação: " +
+          classe.rotulo + "\nCintura informada: " + saidaCintura.textContent + " · Recomendado: " + saidaLimite.textContent +
+          "\nEstimativa educativa; não substitui avaliação profissional.";
+        linhasTabela.forEach(function (linha) {
+          if (linha.getAttribute("data-nivel") === classe.chave) {
+            linha.classList.add("faixa-atual");
+          } else {
+            linha.classList.remove("faixa-atual");
+          }
+        });
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

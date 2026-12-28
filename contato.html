@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Contato | Nutri Calc</title>
+  <meta name="description" content="Fale com o Nutri Calc: envie dúvidas, sugestões ou correções pelo e-mail de contato. O formulário monta a mensagem e mostra uma prévia antes de enviar.">
+  <link rel="canonical" href="https://nutricalc.phb.br/contato.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Contato | Nutri Calc">
+  <meta property="og:description" content="Fale com o Nutri Calc: envie dúvidas, sugestões ou correções pelo e-mail de contato. O formulário monta a mensagem e mostra uma prévia antes de enviar.">
+  <meta property="og:url" content="https://nutricalc.phb.br/contato.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contato | Nutri Calc">
+  <meta name="twitter:description" content="Fale com o Nutri Calc: envie dúvidas, sugestões ou correções pelo e-mail de contato. O formulário monta a mensagem e mostra uma prévia antes de enviar.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Contato</h1>
+          <p class="topo-lead">Tem uma dúvida, sugestão ou encontrou algum erro nas calculadoras? Envie uma mensagem para <a href="mailto:pedrohenriquebastos@gmail.com" class="link">pedrohenriquebastos@gmail.com</a> ou use o formulário abaixo.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        </div>
+      </div>
+    </section>
+    <div class="container-narrow py-8 sm:py-10">
+      <div class="flex gap-3 rounded-2xl border border-brand-line bg-brand-soft p-4 text-sm leading-relaxed text-ink-2">
+        <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <p>O formulário não envia dados para servidores: ele monta a mensagem e mostra uma prévia. O envio só acontece quando você clicar em "Abrir no aplicativo de e-mail" ou copiar o texto para enviar pelo seu e-mail. Não inclua informações sensíveis de saúde na mensagem.</p>
+      </div>
+
+      <form id="form-contato" class="card mt-6" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Envie sua mensagem</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5">
+          <div class="campo">
+            <label class="form-label" for="nome">Nome</label>
+            <input class="form-input" id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required aria-describedby="erro-nome">
+            <p class="form-error" id="erro-nome" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="form-label" for="email">Seu e-mail</label>
+            <input class="form-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@exemplo.com" required aria-describedby="email-dica erro-email">
+            <p class="form-hint" id="email-dica">Vai apenas no corpo do e-mail, para que possamos responder.</p>
+            <p class="form-error" id="erro-email" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="form-label" for="mensagem">Mensagem</label>
+            <textarea class="form-input" id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua dúvida, sugestão ou correção." required aria-describedby="erro-mensagem"></textarea>
+            <p class="form-error" id="erro-mensagem" hidden></p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Montar mensagem<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <p id="status-contato" class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite"></p>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript ou escreva diretamente para pedrohenriquebastos@gmail.com.</p>
+        </noscript>
+      </form>
+
+      <section id="previa-email" class="card mt-6 scroll-mt-24" aria-labelledby="previa-titulo" hidden>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong" id="previa-titulo" tabindex="-1">Mensagem pronta</h2>
+            <p class="mt-0.5 text-sm text-muted">Confira o texto e escolha como enviar.</p>
+          </div>
+        </div>
+        <dl class="mt-5 rounded-xl border border-line bg-surface p-4 text-sm leading-relaxed text-ink-2">
+          <dt class="painel-rotulo">Para</dt>
+          <dd class="mt-1">pedrohenriquebastos@gmail.com</dd>
+          <dt class="painel-rotulo mt-4">Assunto</dt>
+          <dd class="mt-1" id="previa-assunto"></dd>
+          <dt class="painel-rotulo mt-4">Mensagem</dt>
+          <dd class="mt-1 whitespace-pre-line" id="previa-corpo"></dd>
+        </dl>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a id="btn-abrir-email" class="btn btn-primary" href="mailto:pedrohenriquebastos@gmail.com">Abrir no aplicativo de e-mail<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+          <button type="button" id="btn-copiar-mensagem" class="btn btn-secondary btn-copiar" data-copiado="false">
+            <span class="icon-swap" aria-hidden="true"><svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+            Copiar mensagem
+          </button>
+          <button type="button" id="btn-copiar-email" class="btn btn-secondary">Copiar e-mail</button>
+        </div>
+        <p id="status-previa" class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite"></p>
+        <p class="mt-1 text-sm leading-relaxed text-muted">O botão "Abrir no aplicativo de e-mail" entrega a mensagem ao app de e-mail configurado no seu dispositivo. Se nenhum estiver configurado, copie a mensagem e cole no seu e-mail.</p>
+      </section>
+
+      <div class="conteudo mt-10">
+        <h2>Outros assuntos</h2>
+        <p>Para entender como tratamos suas informações, consulte a <a href="politica-de-privacidade.html">Política de Privacidade</a>. Dúvidas sobre o uso das ferramentas estão nos <a href="termos-de-uso.html">Termos de Uso</a> e no <a href="aviso-legal.html">Aviso Legal</a>.</p>
+      </div>
+    </div>
+  </main>
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/ui.js" defer></script>
+  <script>
+    /* Contato — validação e abertura do cliente de e-mail (sem backend) */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var UI = window.NutriUI;
+      var EMAIL_CONTATO = "pedrohenriquebastos@gmail.com";
+
+      var form = document.getElementById("form-contato");
+      var campoNome = document.getElementById("nome");
+      var campoEmail = document.getElementById("email");
+      var campoMensagem = document.getElementById("mensagem");
+      var status = document.getElementById("status-contato");
+      var previa = document.getElementById("previa-email");
+      var previaTitulo = document.getElementById("previa-titulo");
+      var previaAssunto = document.getElementById("previa-assunto");
+      var previaCorpo = document.getElementById("previa-corpo");
+      var btnAbrir = document.getElementById("btn-abrir-email");
+      var btnCopiarMensagem = document.getElementById("btn-copiar-mensagem");
+      var btnCopiarEmail = document.getElementById("btn-copiar-email");
+      var statusPrevia = document.getElementById("status-previa");
+      var timerCopia = null;
+
+      function avisarPrevia(mensagem) {
+        statusPrevia.textContent = "";
+        if (mensagem) {
+          window.requestAnimationFrame(function () { statusPrevia.textContent = mensagem; });
+        }
+      }
+
+      /* Valida um campo de texto obrigatório */
+      function validarTexto(campo, idErro, nome) {
+        if (campo.value.trim() === "") {
+          campo.setAttribute("aria-invalid", "true");
+          UI.mostrarErro(idErro, "Informe " + nome + ".");
+          return false;
+        }
+        campo.removeAttribute("aria-invalid");
+        UI.limparErro(idErro);
+        return true;
+      }
+
+      /* Valida o formato do e-mail (verificação simples, sem consultar servidores) */
+      function validarEmail(campo) {
+        var valor = campo.value.trim();
+        if (valor === "") {
+          campo.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-email", "Informe seu e-mail.");
+          return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)) {
+          campo.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-email", "Digite um e-mail válido, como nome@exemplo.com.");
+          return false;
+        }
+        campo.removeAttribute("aria-invalid");
+        UI.limparErro("erro-email");
+        return true;
+      }
+
+      campoNome.addEventListener("input", function () { UI.limparCampo(campoNome, "erro-nome"); });
+      campoEmail.addEventListener("input", function () { UI.limparCampo(campoEmail, "erro-email"); });
+      campoMensagem.addEventListener("input", function () { UI.limparCampo(campoMensagem, "erro-mensagem"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        if (!validarTexto(campoNome, "erro-nome", "seu nome")) primeiroInvalido = primeiroInvalido || campoNome;
+        if (!validarEmail(campoEmail)) primeiroInvalido = primeiroInvalido || campoEmail;
+        if (!validarTexto(campoMensagem, "erro-mensagem", "a mensagem")) primeiroInvalido = primeiroInvalido || campoMensagem;
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          status.textContent = "";
+          return;
+        }
+
+        var assunto = "Contato pelo site Nutri Calc — " + campoNome.value.trim();
+        var corpo = campoMensagem.value.trim() + "\n\n— " + campoNome.value.trim() + " (" + campoEmail.value.trim() + ")";
+
+        /* Não abre o aplicativo de e-mail automaticamente: mostra a prévia e deixa a escolha com o visitante */
+        status.textContent = "";
+        previaAssunto.textContent = assunto;
+        previaCorpo.textContent = corpo;
+        btnAbrir.href = "mailto:" + EMAIL_CONTATO + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+        previa.hidden = false;
+        avisarPrevia("Mensagem pronta. Escolha abrir no aplicativo de e-mail ou copiar o texto.");
+        if (previaTitulo) previaTitulo.focus({ preventScroll: true });
+        var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        previa.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+      });
+
+      /* Copia a mensagem pronta (assunto + corpo) para a área de transferência */
+      btnCopiarMensagem.addEventListener("click", function () {
+        var texto = "Assunto: " + previaAssunto.textContent + "\n\n" + previaCorpo.textContent;
+        UI.copiarTexto(texto).then(function (copiou) {
+          avisarPrevia(copiou ? "Mensagem copiada para a área de transferência." : "Não foi possível copiar. Selecione o texto manualmente.");
+          if (copiou) {
+            btnCopiarMensagem.setAttribute("data-copiado", "true");
+            window.clearTimeout(timerCopia);
+            timerCopia = window.setTimeout(function () { btnCopiarMensagem.setAttribute("data-copiado", "false"); }, 2200);
+          }
+        });
+      });
+
+      /* Copia apenas o endereço de e-mail */
+      btnCopiarEmail.addEventListener("click", function () {
+        UI.copiarTexto(EMAIL_CONTATO).then(function (copiou) {
+          avisarPrevia(copiou ? "E-mail copiado: " + EMAIL_CONTATO : "Não foi possível copiar o e-mail.");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

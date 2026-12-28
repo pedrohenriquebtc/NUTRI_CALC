@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Hidratação Diária (Água) | Nutri Calc</title>
+  <meta name="description" content="Calcule quanta água beber por dia pelo peso, com ajustes opcionais para exercício e clima quente. Resultado em ml, litros e copos. Sem cadastro.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-hidratacao.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Hidratação Diária (Água) | Nutri Calc">
+  <meta property="og:description" content="Calcule quanta água beber por dia pelo peso, com ajustes opcionais para exercício e clima quente. Resultado em ml, litros e copos. Sem cadastro.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-hidratacao.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Hidratação Diária (Água) | Nutri Calc">
+  <meta name="twitter:description" content="Calcule quanta água beber por dia pelo peso, com ajustes opcionais para exercício e clima quente. Resultado em ml, litros e copos. Sem cadastro.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanta água devo beber por dia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A referência base é 35 ml por quilo de peso: para uma pessoa de 70 kg, cerca de 2.450 ml (aproximadamente 10 copos de 250 ml). A necessidade total varia com clima, atividade física, alimentação e estado de saúde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A calculadora considera exercício e clima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, de forma opcional. Cada hora de exercício moderado adiciona 500 ml e o clima quente adiciona 500 ml por dia. São ajustes práticos e conservadores; a perda real de líquidos varia com a intensidade, a duração e a transpiração de cada pessoa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Café, chá e sucos contam como água?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contribuem para a ingestão de líquidos, mas não substituem a água como fonte principal. Bebidas açucaradas e alcoólicas não são boas escolhas para a hidratação diária."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Beber água demais faz mal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, em excesso pode ser perigoso. Em raros casos, consumir muito líquido em pouco tempo dilui o sódio do sangue (hiponatremia). Siga a sede e as orientações de saúde para o seu caso."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hidratação",
+          "item": "https://nutricalc.phb.br/calculadora-hidratacao.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Hidratação",
+      "url": "https://nutricalc.phb.br/calculadora-hidratacao.html",
+      "description": "Calcule quanta água beber por dia pelo peso, com ajustes opcionais para exercício e clima quente. Resultado em ml, litros e copos. Sem cadastro.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Hidratação</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Hidratação</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Hidratação</h1>
+          <p class="topo-lead">Esta calculadora estima sua necessidade diária de água a partir do peso corporal (35 ml por quilo) e permite ajustes opcionais para exercício e clima quente. O resultado aparece em mililitros, litros e copos de 250 ml e serve como orientação geral para pessoas saudáveis.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida (seção 11 do briefing):
+        • 70 kg, sem extras → 2.450 ml/dia (70 × 35) ≈ 10 copos de 250 ml
+        • 70 kg + 60 min de exercício → 2.950 ml/dia; + clima quente → 3.450 ml/dia
+      -->
+      <form id="form-hidratacao" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">O peso é obrigatório; exercício e clima são opcionais.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          <div class="campo ">
+        <label class="form-label" for="peso">Peso <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso" name="peso" type="number" inputmode="decimal" step="0.1" placeholder="80" required aria-describedby="erro-peso">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
+        <p class="form-error" id="erro-peso" hidden></p>
+      </div>
+          <div class="campo ">
+        <label class="form-label" for="exercicio">Exercício por dia <span class="form-unidade">(minutos · opcional)</span></label>
+        <div class="campo-controle" data-stepper data-passo="15">
+          <input class="campo-entrada" id="exercicio" name="exercicio" type="number" inputmode="numeric" step="15" placeholder="60" required aria-describedby="exercicio-dica erro-exercicio">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir minutos de exercício" aria-controls="exercicio"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar minutos de exercício" aria-controls="exercicio"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint" id="exercicio-dica">Atividade física moderada. Cada hora adiciona 500 ml.</p>
+        <p class="form-error" id="erro-exercicio" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2 sm:max-w-sm">
+        <label class="form-label" for="clima">Clima</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="clima" name="clima" required aria-describedby="erro-clima">
+            <option value="temperado">Temperado / normal</option>
+            <option value="quente">Quente (acima de 30 °C) · + 500 ml</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-error" id="erro-clima" hidden></p>
+      </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular hidratação<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Água por dia</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-ml">0</span>
+              <span class="resultado-heroi-unidade">ml</span>
+            </p>
+            <p class="resultado-heroi-descricao"><span id="resultado-litros">≈ 0,00 L</span></p>
+          </div>
+        </div>
+          <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Em copos</p>
+            <p class="resultado-tile-valor"><span id="resultado-copos" data-numero>0</span><span class="resultado-tile-unidade"><span id="resultado-copos-texto">copos de 250 ml</span></span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Base pelo peso</p>
+            <p class="resultado-tile-valor"><span id="resultado-base" data-numero>—</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Exercício</p>
+            <p class="resultado-tile-valor"><span id="resultado-exercicio" data-numero>—</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Clima quente</p>
+            <p class="resultado-tile-valor"><span id="resultado-clima" data-numero>—</span></p>
+          </div>
+        </div>
+          <p class="resultado-nota">Em dias quentes ou com exercício intenso, a necessidade pode aumentar. Distribua o consumo ao longo do dia e beba água sempre que sentir sede.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+        </div>
+      </section>
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Estimativa de hidratação diária</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">Base</span>
+            <code class="formula-expressao">Água base (ml) = peso (kg) × 35</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Exercício</span>
+            <code class="formula-expressao">Acréscimo = 500 ml × (minutos de exercício ÷ 60)</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Clima quente</span>
+            <code class="formula-expressao">Acréscimo = + 500 ml/dia</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Total</span>
+            <code class="formula-expressao">Água (ml) = base + exercício + clima · Copos = total ÷ 250</code>
+          </div>
+        </div>
+        <p class="formula-legenda">Referência prática para adultos saudáveis. O acréscimo de exercício segue a ordem de grandeza da reposição recomendada durante a atividade (0,5 a 0,7 L por hora); o acréscimo de clima quente é uma referência prática conservadora.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Estimativa de 35 ml/kg citada em protocolos de hidratação e nutrição clínica. Institute of Medicine. Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate (2004). American College of Sports Medicine. Exercise and Fluid Replacement — Position Stand (2007).</div>
+      </figure>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>É uma estimativa para adultos saudáveis; os ajustes de exercício e clima são aproximações e não medem a sua transpiração real.</li>
+            <li>Não considera febre, vômitos, diarreia, gestação, amamentação ou doenças que alteram o equilíbrio de líquidos. Nesses casos, siga orientação médica.</li>
+            <li>Beber mais água do que o corpo elimina pode ser perigoso, embora seja raro em pessoas saudáveis. Distribua o consumo ao longo do dia.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>Quanta água devo beber por dia?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">A referência base é 35 ml por quilo de peso: para uma pessoa de 70 kg, cerca de 2.450 ml (aproximadamente 10 copos de 250 ml). A necessidade total varia com clima, atividade física, alimentação e estado de saúde.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>A calculadora considera exercício e clima?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Sim, de forma opcional. Cada hora de exercício moderado adiciona 500 ml e o clima quente adiciona 500 ml por dia. São ajustes práticos e conservadores; a perda real de líquidos varia com a intensidade, a duração e a transpiração de cada pessoa.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>Café, chá e sucos contam como água?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Contribuem para a ingestão de líquidos, mas não substituem a água como fonte principal. Bebidas açucaradas e alcoólicas não são boas escolhas para a hidratação diária.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>Beber água demais faz mal?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Sim, em excesso pode ser perigoso. Em raros casos, consumir muito líquido em pouco tempo dilui o sódio do sangue (hiponatremia). Siga a sede e as orientações de saúde para o seu caso.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-gasto-calorico-exercicio.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span class="min-w-0 flex-1">Calorias Queimadas por Exercício</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-metabolismo.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Metabolismo</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-imc.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de IMC</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de Hidratação — validação, cálculo e resumo */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var form = document.getElementById("form-hidratacao");
+      var campoPeso = document.getElementById("peso");
+      var campoExercicio = document.getElementById("exercicio");
+      var campoClima = document.getElementById("clima");
+      var resultado = document.getElementById("resultado");
+      var saidaMl = document.getElementById("resultado-ml");
+      var saidaLitros = document.getElementById("resultado-litros");
+      var saidaCopos = document.getElementById("resultado-copos");
+      var textoCopos = document.getElementById("resultado-copos-texto");
+      var saidaBase = document.getElementById("resultado-base");
+      var saidaExercicio = document.getElementById("resultado-exercicio");
+      var saidaClima = document.getElementById("resultado-clima");
+      var resumo = document.getElementById("resumo-resultado");
+
+      /* Reaproveita o peso do perfil salvo neste navegador, se existir */
+      UI.restaurarPerfil({ peso: campoPeso });
+
+      campoPeso.addEventListener("input", function () { UI.limparCampo(campoPeso, "erro-peso"); });
+      campoExercicio.addEventListener("input", function () { UI.limparCampo(campoExercicio, "erro-exercicio"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var peso = UI.validarCampoNumerico(campoPeso, "erro-peso", {
+          nome: "o peso", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!peso.ok) primeiroInvalido = primeiroInvalido || campoPeso;
+
+        /* Exercício é opcional: vazio = 0 minutos */
+        var minutos = 0;
+        if (campoExercicio.value.trim() !== "") {
+          var exercicio = UI.validarCampoNumerico(campoExercicio, "erro-exercicio", {
+            nome: "o exercício", min: 0, max: 1440, unidade: "minutos", inteiro: true
+          });
+          if (!exercicio.ok) primeiroInvalido = primeiroInvalido || campoExercicio;
+          else minutos = exercicio.valor;
+        } else {
+          campoExercicio.removeAttribute("aria-invalid");
+          UI.limparErro("erro-exercicio");
+        }
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        var climaQuente = campoClima.value === "quente";
+        var agua = NC.calcularHidratacao(peso.valor, { minutosExercicio: minutos, climaQuente: climaQuente });
+
+        saidaMl.textContent = UI.formatarNumero(Math.round(agua.ml));
+        saidaLitros.textContent = "≈ " + UI.formatarNumero(NC.mlParaLitros(agua.ml), 2) + " L";
+        saidaCopos.textContent = UI.formatarNumero(agua.copos);
+        textoCopos.textContent = agua.copos === 1 ? "copo de 250 ml" : "copos de 250 ml";
+        saidaBase.textContent = UI.formatarNumero(Math.round(agua.mlBase)) + " ml";
+        saidaExercicio.textContent = agua.mlExercicio > 0 ? "+ " + UI.formatarNumero(Math.round(agua.mlExercicio)) + " ml" : "0 ml";
+        saidaClima.textContent = agua.mlClima > 0 ? "+ " + UI.formatarNumero(Math.round(agua.mlClima)) + " ml" : "0 ml";
+
+        resumo.textContent = [
+          "Nutri Calc — Hidratação diária",
+          "Água por dia: " + saidaMl.textContent + " ml (" + saidaLitros.textContent.replace("≈ ", "") + ")",
+          "Em copos de 250 ml: " + saidaCopos.textContent,
+          "Base pelo peso: " + saidaBase.textContent,
+          "Exercício: " + saidaExercicio.textContent,
+          "Clima quente: " + saidaClima.textContent,
+          "Em dias quentes ou com exercício intenso, a necessidade pode aumentar.",
+          "Estimativa educativa; não substitui avaliação profissional."
+        ].join("\n");
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

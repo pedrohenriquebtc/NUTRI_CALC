@@ -1,0 +1,11 @@
+# Dependências (apenas para gerar o CSS do Tailwind)
+node_modules/
+.venv/
+
+# Segredos e arquivos locais — nunca versionar
+.env
+.env.*
+*.local
+*.pem
+*.key
+cookies.txt

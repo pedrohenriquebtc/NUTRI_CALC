@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Proteína Diária | Nutri Calc</title>
+  <meta name="description" content="Calcule sua faixa diária de proteína em gramas conforme o peso e o perfil de atividade, com referências como RDA, ISSN e PROT-AGE. Sem cadastro.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-proteina.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Proteína Diária | Nutri Calc">
+  <meta property="og:description" content="Calcule sua faixa diária de proteína em gramas conforme o peso e o perfil de atividade, com referências como RDA, ISSN e PROT-AGE. Sem cadastro.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-proteina.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Proteína Diária | Nutri Calc">
+  <meta name="twitter:description" content="Calcule sua faixa diária de proteína em gramas conforme o peso e o perfil de atividade, com referências como RDA, ISSN e PROT-AGE. Sem cadastro.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quantas gramas de proteína devo comer por dia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende do peso e do contexto. O RDA para adultos saudáveis é 0,8 g/kg/dia; adultos fisicamente ativos costumam precisar de 1,4 a 2,0 g/kg, e quem busca ganho de massa pode se beneficiar de cerca de 1,6 g/kg ou mais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A faixa de 1,6–2,4 g/kg para emagrecimento é uma recomendação oficial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não é literal de uma única diretriz. É uma síntese prática que combina o ponto de platô de cerca de 1,6 g/kg para ganho de massa (Morton et al., 2018) com estudos em déficit calórico (Longland et al., 2016). Individualize com um nutricionista."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mais proteína significa mais músculo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não sozinha. O ganho de massa depende principalmente do treino de força e das calorias totais. Acima de cerca de 1,6 g/kg/dia, os ganhos adicionais tendem a ser pequenos para a maioria dos adultos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quem tem doença renal pode usar a calculadora?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pessoas com doença renal crônica podem precisar de restrição ou ajuste de proteína conforme o estágio e o tratamento. Não use esta calculadora para definir a ingestão nesses casos: siga a orientação da sua equipe de saúde."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Proteína",
+          "item": "https://nutricalc.phb.br/calculadora-proteina.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Proteína Diária",
+      "url": "https://nutricalc.phb.br/calculadora-proteina.html",
+      "description": "Calcule sua faixa diária de proteína em gramas conforme o peso e o perfil de atividade, com referências como RDA, ISSN e PROT-AGE. Sem cadastro.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Proteína</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Nutrientes</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Proteína Diária</h1>
+          <p class="topo-lead">Esta calculadora estima uma faixa de proteína por dia, em gramas, a partir do seu peso e do seu perfil — do adulto saudável ao atleta em ganho de massa. As faixas vêm de referências como a RDA, a ISSN e o PROT-AGE e servem como orientação inicial.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida:
+        • 70 kg, adulto saudável (RDA 0,8 g/kg) → 56 g/dia
+        • 70 kg, adulto fisicamente ativo (1,4 a 2,0 g/kg) → 98 a 140 g/dia; por refeição (3x) ≈ 33 a 47 g
+        • 80 kg, ganho de massa (1,6 a 2,2 g/kg) → 128 a 176 g/dia
+      -->
+      <form id="form-proteina" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-6">
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="peso">Peso <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso" name="peso" type="number" inputmode="decimal" step="0.1" placeholder="70" required aria-describedby="erro-peso">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
+        <p class="form-error" id="erro-peso" hidden></p>
+      </div>
+          <div class="campo sm:col-span-4">
+        <label class="form-label" for="perfil">Perfil</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="perfil" name="perfil" required aria-describedby="perfil-dica erro-perfil">
+            <option value="">Selecione o perfil</option>
+            <option value="saudavel">Adulto saudável (RDA)</option>
+            <option value="idoso">Idoso (65 anos ou mais)</option>
+            <option value="ativo">Adulto fisicamente ativo</option>
+            <option value="hipertrofia">Ganho de massa com treino de força</option>
+            <option value="emagrecimento">Emagrecimento com treino de força</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-hint" id="perfil-dica">Escolha o perfil que mais se aproxima da sua rotina e do seu objetivo.</p>
+        <p class="form-error" id="erro-perfil" hidden></p>
+      </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular proteína diária<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Proteína por dia</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Faixa diária</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-proteina-min">0</span>\n              <span id="resultado-separador" class="text-2xl font-bold text-muted" hidden>a</span>\n              <span class="resultado-numero" id="resultado-proteina-max" hidden>0</span>
+              <span class="resultado-heroi-unidade">g/dia</span>
+            </p>
+          </div>
+        </div>
+        <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Por quilo de peso</p>
+            <p class="resultado-tile-valor"><span id="resultado-por-kg" data-numero>—</span><span class="resultado-tile-unidade">g</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Por refeição · 3 refeições</p>
+            <p class="resultado-tile-valor"><span id="resultado-por-refeicao" data-numero>—</span><span class="resultado-tile-unidade">g</span></p>
+          </div>
+        </div>
+          <p class="resultado-nota">A divisão em 3 refeições é apenas uma referência; distribua a proteína ao longo do dia conforme a sua rotina e o seu paladar.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <button type="button" id="btn-salvar-metas" class="btn btn-primary">Salvar metas neste navegador</button>
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p id="status-metas" class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+          <p class="resultado-nota">"Salvar metas" guarda os valores no armazenamento local deste navegador, mesmo depois de fechar a página. Nada é enviado a servidores.</p>
+        </div>
+      </section>")
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Faixa diária de proteína</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">Proteína</span>
+            <code class="formula-expressao">Proteína (g/dia) = peso (kg) × g/kg do perfil</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Por refeição</span>
+            <code class="formula-expressao">Por refeição ≈ proteína diária ÷ 3</code>
+          </div>
+        </div>
+        <p class="formula-legenda">A faixa em g/kg varia conforme o perfil; a divisão em 3 refeições é uma referência prática de distribuição.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Institute of Medicine. Dietary Reference Intakes (2005) — RDA de 0,8 g/kg. Jäger R, et al. ISSN Position Stand: protein and exercise. J Int Soc Sports Nutr. 2017;14:20. Morton RW, et al. Br J Sports Med. 2018;52(6):376–384. Longland TM, et al. Am J Clin Nutr. 2016;103(3):738–746. Bauer J, et al. PROT-AGE. J Am Med Dir Assoc. 2013;14(8):542–559.</div>
+      </figure>
+          <p>Faixas por perfil e referências principais:</p>
+          <div class="tabela-bloco" role="region" aria-label="Faixas de proteína por perfil e referências" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Perfil</th><th scope="col">g/kg/dia</th><th scope="col">Referência</th></tr>
+            </thead>
+            <tbody>
+              <tr class="faixa-proteina" data-perfil="saudavel"><td>Adulto saudável (RDA)</td><td>0,8</td><td>RDA — Institute of Medicine (2005)</td></tr>
+              <tr class="faixa-proteina" data-perfil="idoso"><td>Idoso (65 anos ou mais)</td><td>1,0 a 1,2</td><td>PROT-AGE (Bauer et al., 2013)</td></tr>
+              <tr class="faixa-proteina" data-perfil="ativo"><td>Adulto fisicamente ativo</td><td>1,4 a 2,0</td><td>ISSN Position Stand (Jäger et al., 2017)</td></tr>
+              <tr class="faixa-proteina" data-perfil="hipertrofia"><td>Ganho de massa com treino de força</td><td>1,6 a 2,2</td><td>Morton et al. (2018)</td></tr>
+              <tr class="faixa-proteina" data-perfil="emagrecimento"><td>Emagrecimento com treino de força</td><td>1,6 a 2,4</td><td>Síntese prática — Morton (2018) e Longland (2016)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>As faixas são referências populacionais. A faixa de emagrecimento (1,6 a 2,4 g/kg) é uma síntese prática de estudos, não uma diretriz oficial.</li>
+            <li>A proteína total precisa caber nas calorias e no padrão alimentar; em excesso, pode deslocar outros nutrientes.</li>
+            <li>Pessoas com doença renal crônica, gestantes, lactantes e atletas de alto rendimento precisam de orientação individualizada.</li>
+            <li>Acima de cerca de 1,6 g/kg/dia, os ganhos adicionais de massa muscular tendem a ser pequenos para a maioria dos adultos; o treino de força e as calorias totais são determinantes.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>Quantas gramas de proteína devo comer por dia?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Depende do peso e do contexto. O RDA para adultos saudáveis é 0,8 g/kg/dia; adultos fisicamente ativos costumam precisar de 1,4 a 2,0 g/kg, e quem busca ganho de massa pode se beneficiar de cerca de 1,6 g/kg ou mais.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>A faixa de 1,6–2,4 g/kg para emagrecimento é uma recomendação oficial?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Não é literal de uma única diretriz. É uma síntese prática que combina o ponto de platô de cerca de 1,6 g/kg para ganho de massa (Morton et al., 2018) com estudos em déficit calórico (Longland et al., 2016). Individualize com um nutricionista.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>Mais proteína significa mais músculo?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Não sozinha. O ganho de massa depende principalmente do treino de força e das calorias totais. Acima de cerca de 1,6 g/kg/dia, os ganhos adicionais tendem a ser pequenos para a maioria dos adultos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>Quem tem doença renal pode usar a calculadora?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Pessoas com doença renal crônica podem precisar de restrição ou ajuste de proteína conforme o estágio e o tratamento. Não use esta calculadora para definir a ingestão nesses casos: siga a orientação da sua equipe de saúde.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-macros.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Macronutrientes</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-metabolismo.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Metabolismo</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-deficit-calorico.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Déficit Calórico</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de Proteína Diária — validação e cálculo por perfil */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var form = document.getElementById("form-proteina");
+      var campoPeso = document.getElementById("peso");
+      var campoPerfil = document.getElementById("perfil");
+
+      var resultado = document.getElementById("resultado");
+      var saidaMin = document.getElementById("resultado-proteina-min");
+      var saidaMax = document.getElementById("resultado-proteina-max");
+      var separador = document.getElementById("resultado-separador");
+      var saidaPorKg = document.getElementById("resultado-por-kg");
+      var saidaRefeicao = document.getElementById("resultado-por-refeicao");
+      var saidaPerfil = document.getElementById("resultado-perfil");
+      var resumo = document.getElementById("resumo-resultado");
+      var linhasTabela = document.querySelectorAll(".faixa-proteina");
+
+      /* Reaproveita o peso do perfil salvo neste navegador, se existir */
+      UI.restaurarPerfil({ peso: campoPeso });
+
+      campoPeso.addEventListener("input", function () { UI.limparCampo(campoPeso, "erro-peso"); });
+      campoPerfil.addEventListener("change", function () { UI.limparCampo(campoPerfil, "erro-perfil"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var peso = UI.validarCampoNumerico(campoPeso, "erro-peso", {
+          nome: "o peso", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!peso.ok) primeiroInvalido = primeiroInvalido || campoPeso;
+
+        var perfil = campoPerfil.value;
+        if (perfil === "" || !Object.prototype.hasOwnProperty.call(NC.PERFIS_PROTEINA, perfil)) {
+          campoPerfil.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-perfil", "Selecione o perfil.");
+          primeiroInvalido = primeiroInvalido || campoPerfil;
+        } else {
+          campoPerfil.removeAttribute("aria-invalid");
+          UI.limparErro("erro-perfil");
+        }
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        var faixa = NC.calcularProteinaDiaria(peso.valor, perfil);
+        var infoPerfil = NC.PERFIS_PROTEINA[perfil];
+        var unico = faixa.minimoPorKg === faixa.maximoPorKg;
+
+        if (unico) {
+          saidaMin.textContent = UI.formatarNumero(Math.round(faixa.minimoG));
+          saidaMax.textContent = "";
+          saidaMax.hidden = true;
+          separador.hidden = true;
+          saidaPorKg.textContent = UI.formatarNumero(faixa.minimoPorKg, 1) + " g/kg";
+          saidaRefeicao.textContent = "≈ " + UI.formatarNumero(Math.round(faixa.porRefeicaoMinG)) + " g";
+        } else {
+          saidaMin.textContent = UI.formatarNumero(Math.round(faixa.minimoG));
+          saidaMax.textContent = UI.formatarNumero(Math.round(faixa.maximoG));
+          saidaMax.hidden = false;
+          separador.hidden = false;
+          saidaPorKg.textContent =
+            UI.formatarNumero(faixa.minimoPorKg, 1) + " a " + UI.formatarNumero(faixa.maximoPorKg, 1) + " g/kg";
+          saidaRefeicao.textContent =
+            "≈ " + UI.formatarNumero(Math.round(faixa.porRefeicaoMinG)) + " a " + UI.formatarNumero(Math.round(faixa.porRefeicaoMaxG)) + " g";
+        }
+
+        saidaPerfil.textContent = "Perfil: " + infoPerfil.rotulo + " · " +
+          (unico
+            ? UI.formatarNumero(faixa.minimoPorKg, 1) + " g/kg"
+            : UI.formatarNumero(faixa.minimoPorKg, 1) + " a " + UI.formatarNumero(faixa.maximoPorKg, 1) + " g/kg") +
+          " de peso por dia";
+        resumo.textContent = [
+          "Nutri Calc — Proteína diária",
+          "Faixa diária: " + (unico ? saidaMin.textContent : saidaMin.textContent + " a " + saidaMax.textContent) + " g/dia",
+          saidaPerfil.textContent,
+          "Por refeição (3 refeições): " + saidaRefeicao.textContent,
+          "Estimativa educativa; não substitui avaliação profissional."
+        ].join("\n");
+
+        Array.prototype.forEach.call(linhasTabela, function (linha) {
+          if (linha.getAttribute("data-perfil") === perfil) {
+            linha.classList.add("faixa-atual");
+          } else {
+            linha.classList.remove("faixa-atual");
+          }
+        });
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

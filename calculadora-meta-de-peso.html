@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Meta de Peso e Prazo | Nutri Calc</title>
+  <meta name="description" content="Estime em quanto tempo você atinge sua meta de peso e qual ajuste calórico diário aproximado é necessário. Gratuito, sem cadastro e no navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-meta-de-peso.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Meta de Peso e Prazo | Nutri Calc">
+  <meta property="og:description" content="Estime em quanto tempo você atinge sua meta de peso e qual ajuste calórico diário aproximado é necessário. Gratuito, sem cadastro e no navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-meta-de-peso.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Meta de Peso e Prazo | Nutri Calc">
+  <meta name="twitter:description" content="Estime em quanto tempo você atinge sua meta de peso e qual ajuste calórico diário aproximado é necessário. Gratuito, sem cadastro e no navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como o tempo é calculado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dividimos a diferença entre o peso atual e a meta pelo ritmo semanal escolhido. Exemplo: 8 kg de diferença a 0,5 kg por semana = 16 semanas. O ajuste calórico diário aproximado é o ritmo × 7.700 ÷ 7."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual ritmo semanal devo escolher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para perda de peso, 0,25 a 0,5 kg por semana costuma ser sustentável; até 1,0 kg por semana é considerado limite superior para adultos com sobrepeso, com acompanhamento. Para ganho, ritmos de 0,25 a 0,5 kg por semana são mais conservadores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A data prevista é garantida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ela assume que o déficit ou superávit será mantido exatamente igual e ignora a adaptação metabólica. Use como referência inicial e reavalie a cada 2 a 4 semanas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que a perda desacelera com o tempo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ao perder peso, o corpo gasta menos energia em repouso e nos exercícios, e o apetite pode aumentar. Modelos dinâmicos mostram que a perda real costuma ser mais lenta do que a regra estática de 7.700 kcal/kg prevê."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Meta de peso",
+          "item": "https://nutricalc.phb.br/calculadora-meta-de-peso.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Meta de Peso",
+      "url": "https://nutricalc.phb.br/calculadora-meta-de-peso.html",
+      "description": "Estime em quanto tempo você atinge sua meta de peso e qual ajuste calórico diário aproximado é necessário. Gratuito, sem cadastro e no navegador.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Meta de peso</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Energia</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Meta de Peso</h1>
+          <p class="topo-lead">Esta calculadora estima o tempo necessário para perder ou ganhar peso a partir de um ritmo semanal escolhido, usando a regra prática de 7.700 kcal por quilo. O resultado é uma estimativa inicial — o organismo se adapta ao longo do tempo e o ritmo real pode variar.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida:
+        • Peso atual 90 kg → meta 82 kg, ritmo 0,5 kg/semana → 16 semanas (112 dias); ajuste ≈ − 550 kcal/dia
+        • Peso atual 60 kg → meta 64 kg, ritmo 0,25 kg/semana → 16 semanas (112 dias); ajuste ≈ + 275 kcal/dia
+        • Peso atual = meta → aviso "Você já está no peso desejado"
+      -->
+      <form id="form-meta" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-6">
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="peso-atual">Peso atual <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso-atual" name="peso-atual" type="number" inputmode="decimal" step="0.1" placeholder="90" required aria-describedby="erro-peso-atual">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso atual" aria-controls="peso-atual"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso atual" aria-controls="peso-atual"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-atual-conversao" data-conversao="peso" data-conversao-para="peso-atual" hidden></p>
+        <p class="form-error" id="erro-peso-atual" hidden></p>
+      </div>
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="peso-meta">Peso desejado <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso-meta" name="peso-meta" type="number" inputmode="decimal" step="0.1" placeholder="82" required aria-describedby="erro-peso-meta">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso desejado" aria-controls="peso-meta"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso desejado" aria-controls="peso-meta"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-meta-conversao" data-conversao="peso" data-conversao-para="peso-meta" hidden></p>
+        <p class="form-error" id="erro-peso-meta" hidden></p>
+      </div>
+          <div class="campo sm:col-span-6">
+        <label class="form-label" for="ritmo">Ritmo semanal</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="ritmo" name="ritmo" required aria-describedby="ritmo-dica erro-ritmo">
+            <option value="">Selecione o ritmo</option>
+            <option value="0.25">0,25 kg por semana (conservador)</option>
+            <option value="0.5">0,5 kg por semana (moderado)</option>
+            <option value="0.75">0,75 kg por semana</option>
+            <option value="1">1,0 kg por semana (limite superior)</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-hint" id="ritmo-dica">Para perda de peso, 0,25 a 0,5 kg por semana costuma ser sustentável; até 1,0 kg por semana é considerado limite superior para adultos com sobrepeso, com acompanhamento. Para ganho, prefira até 0,5 kg por semana.</p>
+        <p class="form-error" id="erro-ritmo" hidden></p>
+      </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Estimar tempo<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Meta de peso</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Tempo estimado</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-tempo">—</span>
+              <span class="resultado-heroi-unidade">dias</span>
+            </p>
+          </div>
+        </div>
+          <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Diferença de peso</p>
+            <p class="resultado-tile-valor"><span id="resultado-diferenca" data-numero>—</span><span class="resultado-tile-unidade">kg</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Ajuste calórico diário</p>
+            <p class="resultado-tile-valor"><span id="resultado-ajuste" data-numero>—</span><span class="resultado-tile-unidade">kcal/dia</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Ritmo escolhido</p>
+            <p class="resultado-tile-valor"><span id="resultado-ritmo" data-numero>—</span><span class="resultado-tile-unidade">kg/semana</span></p>
+          </div>
+        </div>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <button type="button" id="btn-usar-macros" class="btn btn-primary">Usar estes valores na Calculadora de Macros<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+          <p class="resultado-nota">A regra de 7.700 kcal/kg é uma aproximação: no início pode haver perda de água e, com o tempo, o gasto energético se adapta e a perda desacelera. Reavalie o plano a cada 2 a 4 semanas com um profissional.</p>
+        </div>
+      </section>")
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Regra prática de 7.700 kcal por quilo</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">Tempo</span>
+            <code class="formula-expressao">semanas = |peso meta − peso atual| ÷ ritmo semanal</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Ajuste diário</span>
+            <code class="formula-expressao">kcal/dia ≈ ritmo semanal × 7.700 ÷ 7</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Data prevista</span>
+            <code class="formula-expressao">hoje + (semanas × 7) dias</code>
+          </div>
+        </div>
+        <p class="formula-legenda">Ritmo em kg por semana. O ajuste é um déficit (para perder) ou superávit (para ganhar) calórico diário aproximado.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Wishnofsky M. Caloric equivalents of gained or lost weight. Am J Clin Nutr. 1958;6(5):542–546. Hall KD. What is the required energy deficit per unit weight loss? Int J Obes. 2008;32(3):573–576. Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. Lancet. 2011;378(9793):826–837.</div>
+      </figure>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>A regra de 7.700 kcal/kg é uma aproximação estática: o gasto energético diminui com a perda de peso e o ritmo tende a desacelerar, formando platôs.</li>
+            <li>Parte da perda inicial pode ser água e glicogênio, e a proporção de massa magra varia. Por isso o prazo real costuma ser diferente do estimado.</li>
+            <li>Não é indicação de dieta nem substitui acompanhamento profissional. Déficits muito altos podem ser inseguros.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>Como o tempo é calculado?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Dividimos a diferença entre o peso atual e a meta pelo ritmo semanal escolhido. Exemplo: 8 kg de diferença a 0,5 kg por semana = 16 semanas. O ajuste calórico diário aproximado é o ritmo × 7.700 ÷ 7.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>Qual ritmo semanal devo escolher?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Para perda de peso, 0,25 a 0,5 kg por semana costuma ser sustentável; até 1,0 kg por semana é considerado limite superior para adultos com sobrepeso, com acompanhamento. Para ganho, ritmos de 0,25 a 0,5 kg por semana são mais conservadores.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>A data prevista é garantida?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Não. Ela assume que o déficit ou superávit será mantido exatamente igual e ignora a adaptação metabólica. Use como referência inicial e reavalie a cada 2 a 4 semanas.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>Por que a perda desacelera com o tempo?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Ao perder peso, o corpo gasta menos energia em repouso e nos exercícios, e o apetite pode aumentar. Modelos dinâmicos mostram que a perda real costuma ser mais lenta do que a regra estática de 7.700 kcal/kg prevê.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-deficit-calorico.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Déficit Calórico</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-imc.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de IMC</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-metabolismo.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Metabolismo</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de Meta de Peso — validação, cálculo e data prevista */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var form = document.getElementById("form-meta");
+      var campoAtual = document.getElementById("peso-atual");
+      var campoMeta = document.getElementById("peso-meta");
+      var campoRitmo = document.getElementById("ritmo");
+
+      var resultado = document.getElementById("resultado");
+      var conteudo = document.getElementById("resultado-conteudo");
+      var iguais = document.getElementById("resultado-igual");
+      var avisoGanho = document.getElementById("aviso-ganho");
+      var saidaTempo = document.getElementById("resultado-tempo");
+      var saidaPrevisao = document.getElementById("resultado-previsao");
+      var saidaDiferenca = document.getElementById("resultado-diferenca");
+      var saidaAjuste = document.getElementById("resultado-ajuste");
+      var saidaRitmo = document.getElementById("resultado-ritmo");
+      var resumo = document.getElementById("resumo-resultado");
+
+      /* Reaproveita o peso atual do perfil salvo neste navegador, se existir */
+      UI.restaurarPerfil({ peso: campoAtual });
+
+      campoAtual.addEventListener("input", function () { UI.limparCampo(campoAtual, "erro-peso-atual"); });
+      campoMeta.addEventListener("input", function () { UI.limparCampo(campoMeta, "erro-peso-meta"); });
+      campoRitmo.addEventListener("change", function () { UI.limparCampo(campoRitmo, "erro-ritmo"); });
+
+      /* "14 semanas e 3 dias" a partir do total de dias */
+      function formatarTempo(dias) {
+        var semanas = Math.floor(dias / 7);
+        var resto = dias % 7;
+        if (semanas === 0) return dias + (dias === 1 ? " dia" : " dias");
+        var texto = semanas + (semanas === 1 ? " semana" : " semanas");
+        if (resto > 0) texto += " e " + resto + (resto === 1 ? " dia" : " dias");
+        return texto;
+      }
+
+      /* Número com até 2 casas, sem zeros à direita (0,5 / 0,25 / 1) */
+      var formatoRitmo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var atual = UI.validarCampoNumerico(campoAtual, "erro-peso-atual", {
+          nome: "o peso atual", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!atual.ok) primeiroInvalido = primeiroInvalido || campoAtual;
+
+        var meta = UI.validarCampoNumerico(campoMeta, "erro-peso-meta", {
+          nome: "o peso desejado", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!meta.ok) primeiroInvalido = primeiroInvalido || campoMeta;
+
+        var ritmo = UI.lerNumero(campoRitmo.value);
+        if (campoRitmo.value === "" || !isFinite(ritmo) || ritmo <= 0) {
+          campoRitmo.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-ritmo", "Selecione o ritmo semanal.");
+          primeiroInvalido = primeiroInvalido || campoRitmo;
+        } else {
+          campoRitmo.removeAttribute("aria-invalid");
+          UI.limparErro("erro-ritmo");
+        }
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        var r = NC.calcularTempoMetaPeso(atual.valor, meta.valor, ritmo);
+
+        /* Meta igual ao peso atual: mostra apenas o aviso, sem números */
+        if (r.direcao === "manter") {
+          conteudo.hidden = true;
+          iguais.hidden = false;
+          resumo.textContent = "Nutri Calc — Meta de peso\nVocê já está no peso desejado.\nEstimativa educativa; não substitui avaliação profissional.";
+          UI.revelarResultado(resultado);
+          return;
+        }
+
+        iguais.hidden = true;
+        conteudo.hidden = false;
+
+        saidaTempo.textContent = "≈ " + formatarTempo(r.dias);
+        var data = new Date();
+        data.setHours(12, 0, 0, 0);
+        data.setDate(data.getDate() + r.dias);
+        var dataTexto = data.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+        saidaPrevisao.textContent = "Previsão: " + dataTexto + " (estimativa).";
+        saidaDiferenca.textContent = UI.formatarNumero(r.diferencaKg, 1) + " kg";
+        saidaAjuste.textContent =
+          (r.direcao === "perder" ? "− " : "+ ") + UI.formatarNumero(Math.round(r.ajusteCaloricoDiario)) + " kcal/dia";
+        saidaRitmo.textContent = formatoRitmo.format(ritmo) + " kg/semana";
+        avisoGanho.hidden = !(r.direcao === "ganhar" && ritmo > 0.5);
+        resumo.textContent = [
+          "Nutri Calc — Meta de peso",
+          "Tempo estimado: " + saidaTempo.textContent,
+          saidaPrevisao.textContent,
+          "Diferença de peso: " + saidaDiferenca.textContent,
+          "Ajuste calórico diário: " + saidaAjuste.textContent,
+          "Ritmo escolhido: " + saidaRitmo.textContent,
+          "Estimativa educativa; não substitui avaliação profissional."
+        ].join("\n");
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

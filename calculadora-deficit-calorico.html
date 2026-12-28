@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Déficit Calórico | Nutri Calc</title>
+  <meta name="description" content="Calcule suas calorias diárias com déficit calórico a partir do seu TDEE e veja a perda de peso semanal estimada. Gratuito, sem cadastro e no navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-deficit-calorico.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Déficit Calórico | Nutri Calc">
+  <meta property="og:description" content="Calcule suas calorias diárias com déficit calórico a partir do seu TDEE e veja a perda de peso semanal estimada. Gratuito, sem cadastro e no navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-deficit-calorico.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Déficit Calórico | Nutri Calc">
+  <meta name="twitter:description" content="Calcule suas calorias diárias com déficit calórico a partir do seu TDEE e veja a perda de peso semanal estimada. Gratuito, sem cadastro e no navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como escolher o déficit calórico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Déficits de 250 a 500 kcal por dia costumam ser um ponto de partida sustentável. Valores de 750 a 1.000 kcal são mais agressivos e pedem acompanhamento profissional, porque aumentam o risco de fome intensa, perda de massa muscular e dificuldade de manter o plano."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a diferença entre déficit e TDEE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O TDEE é uma estimativa das calorias que você gasta por dia, incluindo o metabolismo em repouso e a atividade física. O déficit é quanto você come abaixo desse valor. A calculadora subtrai o déficit do TDEE para chegar às calorias-alvo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que a perda semanal é só uma estimativa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usamos a regra prática de 7.700 kcal por quilo, que ignora a adaptação metabólica e as mudanças de composição corporal. Com o tempo, o corpo gasta menos energia e a perda real tende a desacelerar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comer menos de 1.200 kcal por dia faz mal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dietas muito baixas em calorias podem ser inseguras sem supervisão e dificilmente se sustentam. Se o resultado ficar abaixo de 1.200 kcal, a calculadora avisa: considere um déficit menor ou procure orientação profissional."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Déficit calórico",
+          "item": "https://nutricalc.phb.br/calculadora-deficit-calorico.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Déficit Calórico",
+      "url": "https://nutricalc.phb.br/calculadora-deficit-calorico.html",
+      "description": "Calcule suas calorias diárias com déficit calórico a partir do seu TDEE e veja a perda de peso semanal estimada. Gratuito, sem cadastro e no navegador.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Déficit calórico</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Energia</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Déficit Calórico</h1>
+          <p class="topo-lead">Esta calculadora estima suas calorias diárias para emagrecer a partir do seu TDEE (Gasto Energético Diário Total) e do déficit escolhido, e mostra a perda de peso semanal aproximada. O cálculo usa Mifflin-St Jeor e a regra prática de 7.700 kcal por quilo.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida:
+        • Homem, 30 anos, 80 kg, 175 cm, sedentário → TMB 1.748,75 e TDEE 2.098,5 kcal/dia
+        • TDEE 2.098,5 com déficit de 500 kcal → 1.599 kcal/dia (≈ 0,45 kg/semana; 24% do gasto)
+        • TDEE 2.500 com déficit de 500 kcal → 2.000 kcal/dia (0,45 kg/semana; 20% do gasto)
+        • Criança de 5 anos, 15 kg, 90 cm, sedentária, déficit 1.000 → déficit supera o gasto (alerta)
+      -->
+      <form id="form-deficit" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios. Se você já usou a calculadora de metabolismo, o perfil salvo aparece preenchido.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-6">
+          <fieldset class="campo sm:col-span-6" aria-describedby="erro-sexo">
+        <legend class="form-label">Sexo</legend>
+        <div class="segment-group max-w-xs">
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-masculino" value="masculino" required>
+            <span>Masculino</span>
+          </label>
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-feminino" value="feminino" required>
+            <span>Feminino</span>
+          </label>
+        </div>
+        <p class="form-error" id="erro-sexo" hidden></p>
+      </fieldset>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="idade">Idade <span class="form-unidade">(anos)</span></label>
+        <div class="campo-controle" data-stepper data-passo="1">
+          <input class="campo-entrada" id="idade" name="idade" type="number" inputmode="numeric" step="1" placeholder="30" required aria-describedby="erro-idade">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar idade" aria-controls="idade"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-error" id="erro-idade" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="peso">Peso <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso" name="peso" type="number" inputmode="decimal" step="0.1" placeholder="80" required aria-describedby="erro-peso">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
+        <p class="form-error" id="erro-peso" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="altura">Altura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="1">
+          <input class="campo-entrada" id="altura" name="altura" type="number" inputmode="numeric" step="1" placeholder="170" required aria-describedby="erro-altura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
+        <p class="form-error" id="erro-altura" hidden></p>
+      </div>
+          <div class="campo sm:col-span-6">
+        <label class="form-label" for="atividade">Nível de atividade</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="atividade" name="atividade" required aria-describedby="erro-atividade">
+            <option value="">Selecione…</option>
+            <option value="sedentario">Sedentário (pouco ou nenhum exercício)</option>
+            <option value="leve">Levemente ativo (1-3 dias/semana)</option>
+            <option value="moderado">Moderadamente ativo (3-5 dias/semana)</option>
+            <option value="muito">Muito ativo (6-7 dias/semana)</option>
+            <option value="extremo">Extremamente ativo (trabalho físico + treino)</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-error" id="erro-atividade" hidden></p>
+      </div>
+          <div class="campo sm:col-span-6 sm:max-w-md">
+        <label class="form-label" for="deficit">Déficit diário</label>
+        <div class="relative">
+          <select class="form-input appearance-none pr-10" id="deficit" name="deficit" required aria-describedby="deficit-dica erro-deficit">
+            <option value="">Selecione o déficit</option>
+            <option value="250">Leve · 250 kcal por dia</option>
+            <option value="500">Moderado · 500 kcal por dia</option>
+            <option value="750">Intenso · 750 kcal por dia</option>
+            <option value="1000">Muito intenso · 1.000 kcal por dia</option>
+          </select>
+          <svg class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <p class="form-hint" id="deficit-dica">Déficits de 250 a 500 kcal por dia costumam ser mais fáceis de manter. Valores maiores pedem acompanhamento profissional.</p>
+        <p class="form-error" id="erro-deficit" hidden></p>
+      </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular calorias com déficit<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Suas calorias com déficit</h2>
+        <div id="resultado-alerta" class="resultado-alerta resultado-alerta--erro mt-5" hidden>
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-error" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            <p class="font-semibold text-ink-strong">O déficit escolhido supera o seu gasto diário estimado.</p>
+            <p class="mt-1">Não é possível montar uma meta de calorias com esses valores. Escolha um déficit menor ou revise o perfil e o nível de atividade.</p>
+          </div>
+        </div>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Calorias por dia</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-calorias">0</span>
+              <span class="resultado-heroi-unidade">kcal/dia</span>
+            </p>
+            <p class="resultado-heroi-descricao"><span id="resultado-tdee"></span></p>
+          </div>
+        </div>
+          <div id="aviso-baixo" class="resultado-alerta resultado-alerta--atencao mt-4" hidden>
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            
+            <p>A meta ficou abaixo de 1.200 kcal por dia, valor considerado muito baixo sem acompanhamento. Considere um déficit menor ou procure um nutricionista ou médico.</p>
+          </div>
+        </div>
+          <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Déficit diário</p>
+            <p class="resultado-tile-valor"><span id="resultado-deficit" data-numero>—</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Perda semanal estimada</p>
+            <p class="resultado-tile-valor"><span id="resultado-perda" data-numero>—</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Déficit sobre o gasto</p>
+            <p class="resultado-tile-valor"><span id="resultado-percentual" data-numero>—</span></p>
+          </div>
+        </div>
+          <p class="resultado-nota">A perda semanal usa a regra de 7.700 kcal/kg e tende a ser mais lenta na vida real por causa da adaptação metabólica. Reavalie o plano a cada 2 a 4 semanas com um profissional.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+        </div>
+      </section>
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Déficit calórico diário</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">TDEE</span>
+            <code class="formula-expressao">TDEE = TMB (Mifflin-St Jeor) × fator de atividade</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Calorias-alvo</span>
+            <code class="formula-expressao">Calorias (kcal/dia) = TDEE − déficit diário</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Perda semanal</span>
+            <code class="formula-expressao">Perda (kg/semana) ≈ déficit diário × 7 ÷ 7.700</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Sobre o gasto</span>
+            <code class="formula-expressao">Déficit (%) = déficit diário ÷ TDEE × 100</code>
+          </div>
+        </div>
+        <p class="formula-legenda">A perda semanal é uma estimativa baseada na regra prática de 7.700 kcal por quilo de peso corporal.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. Am J Clin Nutr. 1990. Wishnofsky M. Caloric equivalents of gained or lost weight. Am J Clin Nutr. 1958;6(5):542–546. Hall KD. Int J Obes. 2008;32(3):573–576. Hall KD, et al. Lancet. 2011;378(9793):826–837.</div>
+      </figure>
+          <p>Perda de peso semanal aproximada conforme o déficit escolhido:</p>
+          <div class="tabela-bloco" role="region" aria-label="Perda de peso semanal conforme o déficit escolhido" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Déficit diário</th><th scope="col">Perda semanal aproximada</th><th scope="col">Ajuste semanal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>250 kcal</td><td>0,23 kg</td><td>≈ 1.750 kcal</td></tr>
+              <tr><td>500 kcal</td><td>0,45 kg</td><td>≈ 3.500 kcal</td></tr>
+              <tr><td>750 kcal</td><td>0,68 kg</td><td>≈ 5.250 kcal</td></tr>
+              <tr><td>1.000 kcal</td><td>0,91 kg</td><td>≈ 7.000 kcal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>O TDEE é uma estimativa populacional; o gasto real varia com composição corporal, sono, hormônios e rotina.</li>
+            <li>A perda de peso não é linear: o corpo se adapta ao déficit e a perda tende a desacelerar. A regra de 7.700 kcal/kg é uma aproximação.</li>
+            <li>Déficits agressivos ou dietas abaixo de 1.200 kcal/dia podem ser inseguros sem acompanhamento. Gestantes, lactantes, crianças, adolescentes e pessoas com transtornos alimentares não devem usar esta calculadora para definir a alimentação.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>Como escolher o déficit calórico?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Déficits de 250 a 500 kcal por dia costumam ser um ponto de partida sustentável. Valores de 750 a 1.000 kcal são mais agressivos e pedem acompanhamento profissional, porque aumentam o risco de fome intensa, perda de massa muscular e dificuldade de manter o plano.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>Qual é a diferença entre déficit e TDEE?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">O TDEE é uma estimativa das calorias que você gasta por dia, incluindo o metabolismo em repouso e a atividade física. O déficit é quanto você come abaixo desse valor. A calculadora subtrai o déficit do TDEE para chegar às calorias-alvo.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>Por que a perda semanal é só uma estimativa?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Usamos a regra prática de 7.700 kcal por quilo, que ignora a adaptação metabólica e as mudanças de composição corporal. Com o tempo, o corpo gasta menos energia e a perda real tende a desacelerar.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>Comer menos de 1.200 kcal por dia faz mal?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Dietas muito baixas em calorias podem ser inseguras sem supervisão e dificilmente se sustentam. Se o resultado ficar abaixo de 1.200 kcal, a calculadora avisa: considere um déficit menor ou procure orientação profissional.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-metabolismo.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Metabolismo</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-macros.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Macronutrientes</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-meta-de-peso.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Meta de Peso</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de Déficit Calórico — validação, cálculo e resumo */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var form = document.getElementById("form-deficit");
+      var radiosSexo = form.querySelectorAll('input[name="sexo"]');
+      var campoIdade = document.getElementById("idade");
+      var campoPeso = document.getElementById("peso");
+      var campoAltura = document.getElementById("altura");
+      var campoAtividade = document.getElementById("atividade");
+      var campoDeficit = document.getElementById("deficit");
+
+      var resultado = document.getElementById("resultado");
+      var conteudoResultado = document.getElementById("resultado-conteudo");
+      var alerta = document.getElementById("resultado-alerta");
+      var avisoBaixo = document.getElementById("aviso-baixo");
+      var saidaCalorias = document.getElementById("resultado-calorias");
+      var saidaTdee = document.getElementById("resultado-tdee");
+      var saidaDeficit = document.getElementById("resultado-deficit");
+      var saidaPerda = document.getElementById("resultado-perda");
+      var saidaPercentual = document.getElementById("resultado-percentual");
+      var resumo = document.getElementById("resumo-resultado");
+
+      function temChave(objeto, chave) {
+        return Object.prototype.hasOwnProperty.call(objeto, chave);
+      }
+
+      /* Reaproveita o perfil salvo na calculadora de metabolismo, se existir */
+      UI.restaurarPerfil({
+        sexo: form,
+        idade: campoIdade,
+        peso: campoPeso,
+        altura: campoAltura,
+        atividade: campoAtividade
+      });
+
+      function sexoSelecionado() {
+        var marcado = form.querySelector('input[name="sexo"]:checked');
+        return marcado ? marcado.value : "";
+      }
+
+      Array.prototype.forEach.call(radiosSexo, function (radio) {
+        radio.addEventListener("change", function () {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        });
+      });
+      campoIdade.addEventListener("input", function () { UI.limparCampo(campoIdade, "erro-idade"); });
+      campoPeso.addEventListener("input", function () { UI.limparCampo(campoPeso, "erro-peso"); });
+      campoAltura.addEventListener("input", function () { UI.limparCampo(campoAltura, "erro-altura"); });
+      campoAtividade.addEventListener("change", function () { UI.limparCampo(campoAtividade, "erro-atividade"); });
+      campoDeficit.addEventListener("change", function () { UI.limparCampo(campoDeficit, "erro-deficit"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var sexo = sexoSelecionado();
+        if (!sexo) {
+          UI.definirInvalidos(radiosSexo, true);
+          UI.mostrarErro("erro-sexo", "Selecione o sexo.");
+          primeiroInvalido = primeiroInvalido || radiosSexo[0];
+        } else {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        }
+
+        var idade = UI.validarCampoNumerico(campoIdade, "erro-idade", {
+          nome: "a idade", min: 0, max: 120, unidade: "anos", inteiro: true
+        });
+        if (!idade.ok) primeiroInvalido = primeiroInvalido || campoIdade;
+
+        var peso = UI.validarCampoNumerico(campoPeso, "erro-peso", {
+          nome: "o peso", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!peso.ok) primeiroInvalido = primeiroInvalido || campoPeso;
+
+        var altura = UI.validarCampoNumerico(campoAltura, "erro-altura", {
+          nome: "a altura", maiorQue: 0, max: 250, unidade: "cm", inteiro: true
+        });
+        if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
+
+        if (campoAtividade.value === "" || !temChave(NC.FATORES_ATIVIDADE, campoAtividade.value)) {
+          campoAtividade.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-atividade", "Selecione o nível de atividade.");
+          primeiroInvalido = primeiroInvalido || campoAtividade;
+        } else {
+          campoAtividade.removeAttribute("aria-invalid");
+          UI.limparErro("erro-atividade");
+        }
+
+        var deficit = UI.lerNumero(campoDeficit.value);
+        if (campoDeficit.value === "" || !isFinite(deficit) || deficit <= 0) {
+          campoDeficit.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-deficit", "Selecione o déficit diário.");
+          primeiroInvalido = primeiroInvalido || campoDeficit;
+        } else {
+          campoDeficit.removeAttribute("aria-invalid");
+          UI.limparErro("erro-deficit");
+        }
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        var tmb = NC.calcularTMB(sexo, peso.valor, altura.valor, idade.valor);
+        var tdee = NC.calcularTDEE(tmb, NC.FATORES_ATIVIDADE[campoAtividade.value]);
+        var r = NC.calcularDeficitCalorico(tdee, deficit);
+
+        saidaTdee.textContent = "TDEE estimado: " + UI.formatarNumero(Math.round(tdee)) + " kcal/dia · TMB: " + UI.formatarNumero(Math.round(tmb)) + " kcal/dia";
+
+        /* Déficit maior que o gasto diário: não há calorias-alvo possível */
+        if (r.caloriasAlvo <= 0) {
+          conteudoResultado.hidden = true;
+          alerta.hidden = false;
+          resumo.textContent = "Nutri Calc — Déficit calórico\nO déficit escolhido supera o gasto diário estimado.\nEstimativa educativa; não substitui avaliação profissional.";
+          UI.revelarResultado(resultado);
+          return;
+        }
+
+        alerta.hidden = true;
+        conteudoResultado.hidden = false;
+        avisoBaixo.hidden = !(r.caloriasAlvo < 1200);
+
+        saidaCalorias.textContent = UI.formatarNumero(Math.round(r.caloriasAlvo));
+        saidaDeficit.textContent = "− " + UI.formatarNumero(deficit) + " kcal";
+        saidaPerda.textContent = "≈ " + UI.formatarNumero(r.perdaSemanalKg, 2).replace(",00", "") + " kg";
+        saidaPercentual.textContent = UI.formatarNumero(r.percentualDoGasto, 0) + "% do gasto";
+
+        resumo.textContent = [
+          "Nutri Calc — Déficit calórico",
+          saidaTdee.textContent,
+          "Calorias por dia: " + saidaCalorias.textContent + " kcal/dia",
+          "Déficit diário: " + saidaDeficit.textContent,
+          "Perda de peso semanal estimada: " + saidaPerda.textContent,
+          "Déficit sobre o gasto diário: " + saidaPercentual.textContent,
+          r.caloriasAlvo < 1200 ? "Atenção: meta abaixo de 1.200 kcal/dia; procure orientação profissional." : "",
+          "Estimativa educativa; não substitui avaliação profissional."
+        ].filter(Boolean).join("\n");
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

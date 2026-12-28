@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Gordura Corporal | Nutri Calc</title>
+  <meta name="description" content="Estime seu percentual de gordura corporal pelo método de circunferências da Marinha dos EUA e veja a categoria da ACE. Gratuito e sem cadastro.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-gordura-corporal.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Gordura Corporal | Nutri Calc">
+  <meta property="og:description" content="Estime seu percentual de gordura corporal pelo método de circunferências da Marinha dos EUA e veja a categoria da ACE. Gratuito e sem cadastro.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-gordura-corporal.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Gordura Corporal | Nutri Calc">
+  <meta name="twitter:description" content="Estime seu percentual de gordura corporal pelo método de circunferências da Marinha dos EUA e veja a categoria da ACE. Gratuito e sem cadastro.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como medir as circunferências?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use fita métrica flexível, firme mas sem comprimir a pele, ao final de uma expiração normal. Pescoço: logo abaixo da laringe. Cintura: nos homens, na altura do umbigo; nas mulheres, na menor circunferência do tronco. Quadril: na maior circunferência dos glúteos. Altura: sem sapatos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é a precisão do método da Marinha?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É uma estimativa com erro de alguns pontos percentuais em relação a métodos de referência. Serve para acompanhar tendências e comparar medidas ao longo do tempo, não para diagnóstico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que é gordura essencial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É a quantidade mínima de gordura necessária para funções como proteção de órgãos, absorção de vitaminas e produção de hormônios. Ficar abaixo dessa faixa pode ser prejudicial à saúde e não é uma meta recomendada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A calculadora serve para atletas e gestantes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Atletas muito musculosos podem ter o percentual superestimado ou subestimado, e gestantes não devem usar as categorias padrão. Nesses casos, procure avaliação profissional específica."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gordura corporal",
+          "item": "https://nutricalc.phb.br/calculadora-gordura-corporal.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Gordura Corporal",
+      "url": "https://nutricalc.phb.br/calculadora-gordura-corporal.html",
+      "description": "Estime seu percentual de gordura corporal pelo método de circunferências da Marinha dos EUA e veja a categoria da ACE. Gratuito e sem cadastro.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Gordura corporal</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Composição corporal</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Gordura Corporal</h1>
+          <p class="topo-lead">Esta calculadora estima o percentual de gordura corporal pelo método de circunferências da Marinha dos Estados Unidos (Hodgdon &amp; Beckett, 1984). Informe sexo, peso, altura e as circunferências de pescoço, cintura e — no caso de mulheres — quadril.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida:
+        • Homem, 175 cm, pescoço 38 cm, cintura 90 cm, peso 80 kg → ~20,7% de gordura (faixa média)
+        • Mulher, 165 cm, pescoço 32 cm, cintura 74 cm, quadril 98 cm, peso 60 kg → ~28,4% de gordura (faixa média)
+      -->
+      <form id="form-gordura" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos exibidos são obrigatórios. Os dados ficam somente no seu navegador.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-6">
+          <fieldset class="campo sm:col-span-6" aria-describedby="erro-sexo">
+        <legend class="form-label">Sexo</legend>
+        <div class="segment-group max-w-xs">
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-masculino" value="masculino" required>
+            <span>Masculino</span>
+          </label>
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-feminino" value="feminino" required>
+            <span>Feminino</span>
+          </label>
+        </div>
+        <p class="form-error" id="erro-sexo" hidden></p>
+      </fieldset>
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="peso">Peso <span class="form-unidade">(kg)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="peso" name="peso" type="number" inputmode="decimal" step="0.1" placeholder="80" required aria-describedby="erro-peso">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar peso" aria-controls="peso"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="peso-conversao" data-conversao="peso" data-conversao-para="peso" hidden></p>
+        <p class="form-error" id="erro-peso" hidden></p>
+      </div>
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="altura">Altura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="1">
+          <input class="campo-entrada" id="altura" name="altura" type="number" inputmode="numeric" step="1" placeholder="175" required aria-describedby="erro-altura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar altura" aria-controls="altura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="altura-conversao" data-conversao="altura" data-conversao-para="altura" hidden></p>
+        <p class="form-error" id="erro-altura" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="pescoco">Pescoço <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="pescoco" name="pescoco" type="number" inputmode="decimal" step="0.1" placeholder="38" required aria-describedby="erro-pescoco">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir pescoço" aria-controls="pescoco"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar pescoço" aria-controls="pescoco"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="pescoco-conversao" data-conversao="comprimento" data-conversao-para="pescoco" hidden></p>
+        <p class="form-error" id="erro-pescoco" hidden></p>
+      </div>
+          <div class="campo sm:col-span-2">
+        <label class="form-label" for="cintura">Cintura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="cintura" name="cintura" type="number" inputmode="decimal" step="0.1" placeholder="90" required aria-describedby="erro-cintura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="cintura-conversao" data-conversao="comprimento" data-conversao-para="cintura" hidden></p>
+        <p class="form-error" id="erro-cintura" hidden></p>
+      </div>
+          <div id="campo-quadril" class="sm:col-span-2" hidden>
+            <div class="campo ">
+        <label class="form-label" for="quadril">Quadril <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="quadril" name="quadril" type="number" inputmode="decimal" step="0.1" placeholder="100" required aria-describedby="erro-quadril">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir quadril" aria-controls="quadril"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar quadril" aria-controls="quadril"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="quadril-conversao" data-conversao="comprimento" data-conversao-para="quadril" hidden></p>
+        <p class="form-error" id="erro-quadril" hidden></p>
+      </div>
+          </div>
+        </div>
+        <p class="form-hint mt-5">Meça com fita métrica firme, sem comprimir a pele, ao final de uma expiração normal. Pescoço: logo abaixo da laringe. Cintura: na altura do umbigo (homens) ou na menor circunferência do tronco (mulheres). Quadril: na maior circunferência dos glúteos.</p>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular gordura corporal<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi resultado-heroi--duplo">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Gordura corporal</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-percentual">0</span>
+              <span class="resultado-heroi-unidade">%</span>
+            </p>
+          </div>
+          <div id="resultado-classificacao" class="nivel-card min-w-0" data-nivel="">
+            <p class="resultado-rotulo">Categoria (ACE)</p>
+            <p class="mt-2"><span id="resultado-selo" class="nivel-selo"></span></p>
+            <p id="resultado-descricao" class="resultado-lateral-descricao"></p>
+          </div>
+        </div>
+          <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Massa gorda</p>
+            <p class="resultado-tile-valor"><span id="resultado-gordura-kg" data-numero>0</span><span class="resultado-tile-unidade">kg</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Massa magra</p>
+            <p class="resultado-tile-valor"><span id="resultado-magra-kg" data-numero>0</span><span class="resultado-tile-unidade">kg</span></p>
+          </div>
+        </div>
+          <p class="resultado-nota">Estimativa pelo método de circunferências, com erro de alguns pontos percentuais. Não é diagnóstico nem substitui avaliação de composição corporal.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+        </div>
+      </section>
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Método de circunferências da Marinha dos EUA</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">Homens</span>
+            <code class="formula-expressao">D = 1,0324 − 0,19077·log10(cintura − pescoço) + 0,15456·log10(altura)</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Mulheres</span>
+            <code class="formula-expressao">D = 1,29579 − 0,35004·log10(cintura + quadril − pescoço) + 0,22100·log10(altura)</code>
+          </div>
+          <div class="formula-linha">
+            <span class="formula-rotulo">Percentual</span>
+            <code class="formula-expressao">%GC = 495 ÷ D − 450</code>
+          </div>
+        </div>
+        <p class="formula-legenda">D = densidade corporal estimada · %GC = percentual de gordura corporal · circunferências e altura em cm · log10 = logaritmo na base 10.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> Hodgdon JA, Beckett MB. Prediction of Percent Body Fat for U.S. Navy Men/Women from Body Circumferences and Height. Naval Health Research Center, 1984. Categorias: American Council on Exercise (ACE Personal Trainer Manual, 5. ed., 2014).</div>
+      </figure>
+          <p>Categorias de referência da ACE:</p>
+          <div class="tabela-bloco" role="region" aria-label="Categorias de gordura corporal da ACE" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Categoria</th><th scope="col">Homens</th><th scope="col">Mulheres</th></tr>
+            </thead>
+            <tbody>
+              <tr class="faixa-gordura" data-nivel="essencial"><td>Gordura essencial</td><td>2% a 5%</td><td>10% a 13%</td></tr>
+              <tr class="faixa-gordura" data-nivel="atleta"><td>Atletas</td><td>6% a 13%</td><td>14% a 20%</td></tr>
+              <tr class="faixa-gordura" data-nivel="boa-forma"><td>Boa forma (fitness)</td><td>14% a 17%</td><td>21% a 24%</td></tr>
+              <tr class="faixa-gordura" data-nivel="media"><td>Média (average)</td><td>18% a 24%</td><td>25% a 31%</td></tr>
+              <tr class="faixa-gordura" data-nivel="obesidade"><td>Obesidade</td><td>25% ou mais</td><td>32% ou mais</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>O método foi desenvolvido para militares adultos e tem erro de alguns pontos percentuais. Medidas mal feitas alteram bastante o resultado.</li>
+            <li>Não diferencia distribuição regional de gordura e pode ser menos preciso em pessoas muito musculosas, muito magras ou com obesidade importante.</li>
+            <li>As categorias da ACE são referências populacionais, não metas de saúde individual. Atletas e gestantes precisam de avaliação específica.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>Como medir as circunferências?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Use fita métrica flexível, firme mas sem comprimir a pele, ao final de uma expiração normal. Pescoço: logo abaixo da laringe. Cintura: nos homens, na altura do umbigo; nas mulheres, na menor circunferência do tronco. Quadril: na maior circunferência dos glúteos. Altura: sem sapatos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>Qual é a precisão do método da Marinha?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">É uma estimativa com erro de alguns pontos percentuais em relação a métodos de referência. Serve para acompanhar tendências e comparar medidas ao longo do tempo, não para diagnóstico.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>O que é gordura essencial?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">É a quantidade mínima de gordura necessária para funções como proteção de órgãos, absorção de vitaminas e produção de hormônios. Ficar abaixo dessa faixa pode ser prejudicial à saúde e não é uma meta recomendada.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>A calculadora serve para atletas e gestantes?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Atletas muito musculosos podem ter o percentual superestimado ou subestimado, e gestantes não devem usar as categorias padrão. Nesses casos, procure avaliação profissional específica.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-imc.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de IMC</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-relacao-cintura-quadril.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>
+            <span class="min-w-0 flex-1">Relação Cintura-Quadril (RCQ)</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-peso-ideal.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Peso Ideal</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de Gordura Corporal — validação, cálculo e classificação (ACE) */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var DESCRICOES = {
+        "muito-baixo": "Abaixo da faixa essencial. Valores muito baixos podem prejudicar funções hormonais e a saúde; procure orientação profissional.",
+        "essencial": "Faixa de gordura essencial: necessária para funções fisiológicas. Não é uma meta para a maioria das pessoas.",
+        "atleta": "Faixa atlética, observada em atletas competitivos. Compare com sua realidade e contexto de saúde.",
+        "boa-forma": "Faixa de boa forma, associada a bons níveis de aptidão física em adultos.",
+        "media": "Faixa média para adultos. Converse com um profissional se quiser avaliar seus hábitos.",
+        "obesidade": "Faixa de obesidade. Procure um profissional de saúde para uma avaliação completa."
+      };
+
+      var form = document.getElementById("form-gordura");
+      var radiosSexo = form.querySelectorAll('input[name="sexo"]');
+      var campoPeso = document.getElementById("peso");
+      var campoAltura = document.getElementById("altura");
+      var campoPescoco = document.getElementById("pescoco");
+      var campoCintura = document.getElementById("cintura");
+      var campoQuadril = document.getElementById("quadril");
+      var blocoQuadril = document.getElementById("campo-quadril");
+
+      var resultado = document.getElementById("resultado");
+      var saidaPercentual = document.getElementById("resultado-percentual");
+      var classificacao = document.getElementById("resultado-classificacao");
+      var selo = document.getElementById("resultado-selo");
+      var descricao = document.getElementById("resultado-descricao");
+      var saidaGordura = document.getElementById("resultado-gordura-kg");
+      var saidaMagra = document.getElementById("resultado-magra-kg");
+      var resumo = document.getElementById("resumo-resultado");
+      var linhasTabela = document.querySelectorAll(".faixa-gordura");
+
+      /* Reaproveita sexo, peso e altura do perfil salvo neste navegador, se existirem */
+      UI.restaurarPerfil({ sexo: form, peso: campoPeso, altura: campoAltura });
+
+      function sexoSelecionado() {
+        var marcado = form.querySelector('input[name="sexo"]:checked');
+        return marcado ? marcado.value : "";
+      }
+
+      /* O quadril só é necessário para o cálculo em mulheres */
+      function atualizarQuadril() {
+        var feminino = sexoSelecionado() === "feminino";
+        blocoQuadril.hidden = !feminino;
+        if (!feminino) {
+          UI.limparCampo(campoQuadril, "erro-quadril");
+        }
+      }
+      atualizarQuadril();
+
+      Array.prototype.forEach.call(radiosSexo, function (radio) {
+        radio.addEventListener("change", function () {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+          atualizarQuadril();
+        });
+      });
+      [
+        [campoPeso, "erro-peso"],
+        [campoAltura, "erro-altura"],
+        [campoPescoco, "erro-pescoco"],
+        [campoCintura, "erro-cintura"],
+        [campoQuadril, "erro-quadril"]
+      ].forEach(function (par) {
+        par[0].addEventListener("input", function () { UI.limparCampo(par[0], par[1]); });
+      });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var sexo = sexoSelecionado();
+        if (!sexo) {
+          UI.definirInvalidos(radiosSexo, true);
+          UI.mostrarErro("erro-sexo", "Selecione o sexo.");
+          primeiroInvalido = primeiroInvalido || radiosSexo[0];
+        } else {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        }
+
+        var peso = UI.validarCampoNumerico(campoPeso, "erro-peso", {
+          nome: "o peso", maiorQue: 0, max: 400, unidade: "kg"
+        });
+        if (!peso.ok) primeiroInvalido = primeiroInvalido || campoPeso;
+
+        var altura = UI.validarCampoNumerico(campoAltura, "erro-altura", {
+          nome: "a altura", maiorQue: 0, max: 250, unidade: "cm", inteiro: true
+        });
+        if (!altura.ok) primeiroInvalido = primeiroInvalido || campoAltura;
+
+        var pescoco = UI.validarCampoNumerico(campoPescoco, "erro-pescoco", {
+          nome: "o pescoço", maiorQue: 0, max: 300, unidade: "cm"
+        });
+        if (!pescoco.ok) primeiroInvalido = primeiroInvalido || campoPescoco;
+
+        var cintura = UI.validarCampoNumerico(campoCintura, "erro-cintura", {
+          nome: "a cintura", maiorQue: 0, max: 300, unidade: "cm"
+        });
+        if (!cintura.ok) primeiroInvalido = primeiroInvalido || campoCintura;
+
+        var quadrilOk = { ok: true, valor: 0 };
+        if (sexo === "feminino") {
+          quadrilOk = UI.validarCampoNumerico(campoQuadril, "erro-quadril", {
+            nome: "o quadril", maiorQue: 0, max: 300, unidade: "cm"
+          });
+          if (!quadrilOk.ok) primeiroInvalido = primeiroInvalido || campoQuadril;
+        }
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        /* Coerência das medidas para o logaritmo da fórmula */
+        if (sexo === "masculino" && cintura.valor <= pescoco.valor) {
+          campoCintura.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-cintura", "A cintura deve ser maior que a circunferência do pescoço.");
+          campoCintura.focus();
+          return;
+        }
+        if (sexo === "feminino" && cintura.valor + quadrilOk.valor <= pescoco.valor) {
+          campoPescoco.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-pescoco", "O pescoço deve ser menor que a soma da cintura e do quadril.");
+          campoPescoco.focus();
+          return;
+        }
+
+        var percentual = NC.estimarGorduraCorporal(sexo, altura.valor, pescoco.valor, cintura.valor, quadrilOk.valor);
+        if (!isFinite(percentual) || percentual <= 0 || percentual >= 100) {
+          campoCintura.setAttribute("aria-invalid", "true");
+          UI.mostrarErro("erro-cintura", "Confira as medidas: os valores resultam em uma estimativa fora da faixa possível.");
+          campoCintura.focus();
+          return;
+        }
+
+        var classe = NC.classificarGorduraCorporal(sexo, percentual);
+        var composicao = NC.composicaoCorporal(peso.valor, percentual);
+
+        saidaPercentual.textContent = UI.formatarNumero(percentual, 1);
+        classificacao.setAttribute("data-nivel", classe.nivel);
+        selo.textContent = classe.rotulo;
+        descricao.textContent = DESCRICOES[classe.chave];
+        saidaGordura.textContent = UI.formatarNumero(composicao.massaGordaKg, 1);
+        saidaMagra.textContent = UI.formatarNumero(composicao.massaMagraKg, 1);
+        resumo.textContent = "Nutri Calc — Gordura corporal\nGordura corporal: " + saidaPercentual.textContent + "%\nCategoria (ACE): " +
+          classe.rotulo + "\nMassa gorda: " + saidaGordura.textContent + " kg · Massa magra: " + saidaMagra.textContent +
+          " kg\nEstimativa educativa; não substitui avaliação profissional.";
+
+        /* Destaca a faixa correspondente na tabela da ACE (abaixo do essencial não destaca nenhuma) */
+        Array.prototype.forEach.call(linhasTabela, function (linha) {
+          if (linha.getAttribute("data-nivel") === classe.chave) {
+            linha.classList.add("faixa-atual");
+          } else {
+            linha.classList.remove("faixa-atual");
+          }
+        });
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

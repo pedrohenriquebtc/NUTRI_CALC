@@ -1,0 +1,17 @@
+{
+  "name": "nutri-calc",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Calculadoras gratuitas de nutrição e metabolismo (site estático).",
+  "scripts": {
+    "build:pages": "node tools/build-pages.mjs",
+    "build:css": "tailwindcss -i ./css/input.css -o ./css/styles.css --minify",
+    "build": "npm run build:pages && npm run build:css",
+    "watch:css": "tailwindcss -i ./css/input.css -o ./css/styles.css --watch",
+    "check": "node tools/check-site.mjs",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5"
+  }
+}

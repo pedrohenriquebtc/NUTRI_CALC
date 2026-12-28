@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Meu painel | Nutri Calc</title>
+  <meta name="description" content="Veja e apague os dados que você salvou no Nutri Calc: perfil, TMB, TDEE e metas de macronutrientes guardados apenas neste navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/painel.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Meu painel | Nutri Calc">
+  <meta property="og:description" content="Veja e apague os dados que você salvou no Nutri Calc: perfil, TMB, TDEE e metas de macronutrientes guardados apenas neste navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/painel.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meu painel | Nutri Calc">
+  <meta name="twitter:description" content="Veja e apague os dados que você salvou no Nutri Calc: perfil, TMB, TDEE e metas de macronutrientes guardados apenas neste navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" aria-current="page" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Meu painel</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Seus dados</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Meu painel</h1>
+          <p class="topo-lead">Tudo o que você salva nas calculadoras fica guardado somente neste navegador. Nada é enviado a servidores. Aqui você vê o que está salvo e pode apagar quando quiser.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <div id="painel-vazio" class="card text-center" hidden>
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-line bg-brand-soft text-brand-text">
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+        </div>
+        <h2 class="mt-5 text-2xl font-extrabold tracking-tight text-ink-strong" id="painel-vazio-titulo" tabindex="-1">Nenhum dado salvo ainda</h2>
+        <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-ink-2">Use uma calculadora e clique em "Usar estes valores na Calculadora de Macros" ou "Salvar metas neste navegador". Os valores ficam guardados apenas neste navegador e aparecem aqui para consulta.</p>
+        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="calculadora-metabolismo.html" class="btn btn-primary">Calcular metabolismo<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+          <a href="index.html#ferramentas" class="btn btn-secondary">Ver todas as calculadoras</a>
+        </div>
+        <p class="mt-4 text-sm text-muted">Seus cálculos também ficam disponíveis no modo offline depois do primeiro acesso.</p>
+      </div>
+
+      <div id="painel-dados" hidden>
+        <div class="grid gap-6 md:grid-cols-2">
+          <section id="cartao-perfil" class="card" aria-labelledby="titulo-perfil" hidden>
+            <div class="flex items-center gap-3">
+              <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+              <h2 class="text-lg font-bold text-ink-strong" id="titulo-perfil">Perfil salvo</h2>
+            </div>
+            <dl id="lista-perfil" class="mt-5 grid grid-cols-2 gap-x-4 gap-y-4"></dl>
+            <a href="calculadora-metabolismo.html" class="link mt-6 inline-flex">Atualizar na calculadora de metabolismo</a>
+          </section>
+
+          <section id="cartao-metabolismo" class="card" aria-labelledby="titulo-metabolismo" hidden>
+            <div class="flex items-center gap-3">
+              <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+              <h2 class="text-lg font-bold text-ink-strong" id="titulo-metabolismo">Metabolismo</h2>
+            </div>
+            <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div class="resultado-tile">
+                <dt class="painel-rotulo">TMB · Taxa Metabólica Basal</dt>
+                <dd class="painel-valor mt-2" id="painel-tmb">—</dd>
+              </div>
+              <div class="resultado-tile">
+                <dt class="painel-rotulo">TDEE · Gasto Energético Diário Total</dt>
+                <dd class="painel-valor mt-2" id="painel-tdee">—</dd>
+              </div>
+            </dl>
+            <div class="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+              <a href="calculadora-metabolismo.html" class="link">Abrir calculadora de metabolismo</a>
+              <a href="calculadora-deficit-calorico.html" class="link">Calcular déficit calórico</a>
+            </div>
+          </section>
+
+          <section id="cartao-metas" class="card md:col-span-2" aria-labelledby="titulo-metas" hidden>
+            <div class="flex items-center gap-3">
+              <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+              <h2 class="text-lg font-bold text-ink-strong" id="titulo-metas">Metas de macronutrientes</h2>
+            </div>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="resultado-tile">
+                <p class="painel-rotulo">Calorias-alvo</p>
+                <p class="painel-valor mt-2" id="painel-calorias">—</p>
+              </div>
+              <div class="resultado-tile">
+                <p class="painel-rotulo">Proteína</p>
+                <p class="painel-valor mt-2" id="painel-proteina">—</p>
+              </div>
+              <div class="resultado-tile">
+                <p class="painel-rotulo">Carboidratos</p>
+                <p class="painel-valor mt-2" id="painel-carbo">—</p>
+              </div>
+              <div class="resultado-tile">
+                <p class="painel-rotulo">Gordura</p>
+                <p class="painel-valor mt-2" id="painel-gordura">—</p>
+              </div>
+            </div>
+            <a href="calculadora-macros.html" class="link mt-6 inline-flex">Abrir calculadora de macros</a>
+          </section>
+        </div>
+
+        <div class="mt-8">
+          <button type="button" id="btn-apagar" class="btn btn-secondary">Apagar dados salvos</button>
+          <div id="confirmar-apagar" class="flex flex-wrap items-center gap-3" hidden>
+            <span class="text-sm font-medium text-ink-2">Apagar todos os dados salvos? O tema escolhido é mantido.</span>
+            <button type="button" id="btn-confirmar-apagar" class="btn btn-primary">Sim, apagar</button>
+            <button type="button" id="btn-cancelar-apagar" class="btn btn-secondary">Cancelar</button>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-muted">"Meu painel" lê apenas o armazenamento local deste navegador. Limpar os dados do site nas configurações do navegador também apaga tudo.</p>
+        </div>
+      </div>
+      <p id="status-painel" class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/ui.js" defer></script>
+  <script>
+    /* Meu painel — lê e mostra os dados salvos no localStorage; permite apagá-los */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var UI = window.NutriUI;
+
+      var CHAVES = ["tmb", "tdee", "perfil", "calorias_alvo", "proteina_g", "carbo_g", "gordura_g"];
+      var ATIVIDADES = {
+        sedentario: "Sedentário (pouco ou nenhum exercício)",
+        leve: "Levemente ativo (1-3 dias/semana)",
+        moderado: "Moderadamente ativo (3-5 dias/semana)",
+        muito: "Muito ativo (6-7 dias/semana)",
+        extremo: "Extremamente ativo (trabalho físico + treino)"
+      };
+
+      var vazio = document.getElementById("painel-vazio");
+      var tituloVazio = document.getElementById("painel-vazio-titulo");
+      var dados = document.getElementById("painel-dados");
+      var cartaoPerfil = document.getElementById("cartao-perfil");
+      var cartaoMetabolismo = document.getElementById("cartao-metabolismo");
+      var cartaoMetas = document.getElementById("cartao-metas");
+      var listaPerfil = document.getElementById("lista-perfil");
+      var btnApagar = document.getElementById("btn-apagar");
+      var confirmarApagar = document.getElementById("confirmar-apagar");
+      var btnConfirmar = document.getElementById("btn-confirmar-apagar");
+      var btnCancelar = document.getElementById("btn-cancelar-apagar");
+      var status = document.getElementById("status-painel");
+
+      function numero(valor) {
+        return typeof valor === "number" && isFinite(valor) ? valor : NaN;
+      }
+
+      function lerConfiguracao() {
+        var perfil = UI.carregarJSON("perfil");
+        if (!perfil || typeof perfil !== "object") perfil = null;
+        return {
+          tmb: numero(parseFloat(UI.carregar("tmb"))),
+          tdee: numero(parseFloat(UI.carregar("tdee"))),
+          perfil: perfil,
+          calorias: numero(parseFloat(UI.carregar("calorias_alvo"))),
+          proteina: numero(parseFloat(UI.carregar("proteina_g"))),
+          carbo: numero(parseFloat(UI.carregar("carbo_g"))),
+          gordura: numero(parseFloat(UI.carregar("gordura_g")))
+        };
+      }
+
+      function criar(tag, classe, texto) {
+        var el = document.createElement(tag);
+        if (classe) el.className = classe;
+        if (texto !== undefined && texto !== null) el.textContent = texto;
+        return el;
+      }
+
+      function itemPerfil(rotulo, valor, id) {
+        var div = criar("div");
+        div.appendChild(criar("dt", "painel-rotulo", rotulo));
+        var dd = criar("dd", "painel-valor mt-1", valor);
+        if (id) dd.id = id;
+        div.appendChild(dd);
+        return div;
+      }
+
+      function tileMeta(id, rotulo, valor) {
+        var div = criar("div", "resultado-tile");
+        div.appendChild(criar("p", "resultado-rotulo", rotulo));
+        var p = criar("p", "mt-2 text-xl font-bold tabular-nums text-ink-strong");
+        var span = criar("span", "", valor);
+        span.id = id;
+        p.appendChild(span);
+        div.appendChild(p);
+        return div;
+      }
+
+      function renderizar() {
+        var cfg = lerConfiguracao();
+        var temPerfil = false;
+        listaPerfil.textContent = "";
+
+        if (cfg.perfil) {
+          var p = cfg.perfil;
+          if (p.sexo === "masculino" || p.sexo === "feminino") {
+            listaPerfil.appendChild(itemPerfil("Sexo", p.sexo === "masculino" ? "Masculino" : "Feminino", "painel-perfil-sexo"));
+            temPerfil = true;
+          }
+          if (isFinite(numero(p.idade))) {
+            listaPerfil.appendChild(itemPerfil("Idade", UI.formatarNumero(p.idade) + " anos", "painel-perfil-idade"));
+            temPerfil = true;
+          }
+          if (isFinite(numero(p.peso))) {
+            listaPerfil.appendChild(itemPerfil("Peso", UI.formatarNumero(p.peso, 1).replace(",0", "") + " kg", "painel-perfil-peso"));
+            temPerfil = true;
+          }
+          if (isFinite(numero(p.altura))) {
+            listaPerfil.appendChild(itemPerfil("Altura", UI.formatarNumero(p.altura) + " cm", "painel-perfil-altura"));
+            temPerfil = true;
+          }
+          if (typeof p.atividade === "string" && ATIVIDADES[p.atividade]) {
+            listaPerfil.appendChild(itemPerfil("Nível de atividade", ATIVIDADES[p.atividade], "painel-perfil-atividade"));
+            temPerfil = true;
+          }
+        }
+        cartaoPerfil.hidden = !temPerfil;
+
+        var temMetabolismo = isFinite(cfg.tmb) || isFinite(cfg.tdee);
+        cartaoMetabolismo.hidden = !temMetabolismo;
+        if (temMetabolismo) {
+          var tmbEl = document.getElementById("painel-tmb");
+          var tdeeEl = document.getElementById("painel-tdee");
+          if (tmbEl) tmbEl.textContent = isFinite(cfg.tmb) ? UI.formatarNumero(Math.round(cfg.tmb)) + " kcal/dia" : "—";
+          if (tdeeEl) tdeeEl.textContent = isFinite(cfg.tdee) ? UI.formatarNumero(Math.round(cfg.tdee)) + " kcal/dia" : "—";
+        }
+
+        var temMetas = isFinite(cfg.calorias) || isFinite(cfg.proteina) || isFinite(cfg.carbo) || isFinite(cfg.gordura);
+        cartaoMetas.hidden = !temMetas;
+        if (temMetas) {
+          document.getElementById("painel-calorias").textContent = isFinite(cfg.calorias) ? UI.formatarNumero(Math.round(cfg.calorias)) + " kcal" : "—";
+          document.getElementById("painel-proteina").textContent = isFinite(cfg.proteina) ? UI.formatarNumero(Math.round(cfg.proteina)) + " g" : "—";
+          document.getElementById("painel-carbo").textContent = isFinite(cfg.carbo) ? UI.formatarNumero(Math.round(cfg.carbo)) + " g" : "—";
+          document.getElementById("painel-gordura").textContent = isFinite(cfg.gordura) ? UI.formatarNumero(Math.round(cfg.gordura)) + " g" : "—";
+        }
+
+        var temAlgo = temPerfil || temMetabolismo || temMetas;
+        vazio.hidden = temAlgo;
+        dados.hidden = !temAlgo;
+        if (!temAlgo) {
+          confirmarApagar.hidden = true;
+          btnApagar.hidden = false;
+        }
+      }
+
+      function mostrarStatus(mensagem) {
+        status.textContent = "";
+        if (mensagem) {
+          window.requestAnimationFrame(function () { status.textContent = mensagem; });
+        }
+      }
+
+      btnApagar.addEventListener("click", function () {
+        btnApagar.hidden = true;
+        confirmarApagar.hidden = false;
+        btnConfirmar.focus();
+      });
+
+      btnCancelar.addEventListener("click", function () {
+        confirmarApagar.hidden = true;
+        btnApagar.hidden = false;
+        btnApagar.focus();
+      });
+
+      btnConfirmar.addEventListener("click", function () {
+        try {
+          CHAVES.forEach(function (chave) { localStorage.removeItem(chave); });
+          mostrarStatus("Dados locais apagados. O tema escolhido foi mantido.");
+        } catch (erro) {
+          mostrarStatus("Não foi possível apagar os dados neste navegador.");
+        }
+        confirmarApagar.hidden = true;
+        btnApagar.hidden = false;
+        renderizar();
+        /* Se os dados sumiram, os botões somem junto: leva o foco ao estado vazio */
+        if (!vazio.hidden && tituloVazio) {
+          tituloVazio.focus();
+        } else {
+          btnApagar.focus();
+        }
+      });
+
+      window.addEventListener("storage", renderizar);
+      renderizar();
+    });
+  </script>
+</body>
+</html>

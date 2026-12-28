@@ -1,0 +1,548 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de Relação Cintura-Quadril (RCQ) | Nutri Calc</title>
+  <meta name="description" content="Calcule a relação cintura-quadril e veja o ponto de corte da OMS para risco metabólico em homens e mulheres. Gratuito, sem cadastro e no navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/calculadora-relacao-cintura-quadril.html">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Relação Cintura-Quadril (RCQ) | Nutri Calc">
+  <meta property="og:description" content="Calcule a relação cintura-quadril e veja o ponto de corte da OMS para risco metabólico em homens e mulheres. Gratuito, sem cadastro e no navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/calculadora-relacao-cintura-quadril.html">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Relação Cintura-Quadril (RCQ) | Nutri Calc">
+  <meta name="twitter:description" content="Calcule a relação cintura-quadril e veja o ponto de corte da OMS para risco metabólico em homens e mulheres. Gratuito, sem cadastro e no navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como calcular a RCQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divida a medida da cintura pela medida do quadril, nas mesmas unidades. Exemplo: cintura de 81 cm e quadril de 96 cm → 81 ÷ 96 = 0,84."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é o ponto de corte da OMS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A OMS (2008) considera risco substancialmente aumentado de complicações metabólicas a partir de RCQ ≥ 0,90 em homens e ≥ 0,85 em mulheres. Abaixo disso, a OMS não define uma categoria de risco."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde medir a cintura e o quadril?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cintura: ponto médio entre a borda inferior das costelas e o topo do osso do quadril. Quadril: maior circunferência dos glúteos. Use fita firme, sem comprimir a pele, ao final de uma expiração natural."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "RCQ acima do corte significa que tenho uma doença?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. É um indicador de distribuição de gordura e de risco, não um diagnóstico. Procure um profissional de saúde para interpretar o resultado junto com IMC, circunferência da cintura, pressão arterial e exames."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nutricalc.phb.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cintura-quadril",
+          "item": "https://nutricalc.phb.br/calculadora-relacao-cintura-quadril.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Relação Cintura-Quadril (RCQ)",
+      "url": "https://nutricalc.phb.br/calculadora-relacao-cintura-quadril.html",
+      "description": "Calcule a relação cintura-quadril e veja o ponto de corte da OMS para risco metabólico em homens e mulheres. Gratuito, sem cadastro e no navegador.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Nutri Calc",
+        "url": "https://nutricalc.phb.br/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" aria-current="true" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="topo-pagina">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-narrow relative py-6 sm:py-7">
+        <div class="topo-grade">
+          <div class="min-w-0">
+          <nav aria-label="Trilha de navegação" class="trilha mb-3 text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="index.html" class="link">Home</a></li>
+          <li aria-hidden="true" class="text-muted">/</li>
+          <li aria-current="page" class="text-ink-2">Cintura-quadril</li>
+        </ol>
+      </nav>
+          <p class="eyebrow">Composição corporal</p>
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink-strong sm:text-3xl">Calculadora de Relação Cintura-Quadril (RCQ)</h1>
+          <p class="topo-lead">A relação cintura-quadril (RCQ) divide a circunferência da cintura pela do quadril e ajuda a avaliar como a gordura está distribuída. A Organização Mundial da Saúde (OMS) usa um ponto de corte por sexo para sinalizar risco substancialmente aumentado de complicações metabólicas.</p>
+          </div>
+          <div class="topo-orb" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow py-8 sm:py-10">
+      <!--
+        Valores de referência para conferência rápida:
+        • Homem, cintura 81 cm, quadril 96 cm → RCQ 0,84 (abaixo do corte 0,90)
+        • Mulher, cintura 82 cm, quadril 94 cm → RCQ 0,87 (acima do corte 0,85)
+      -->
+      <form id="form-rcq" class="card" novalidate>
+        <div class="form-cabecalho">
+          <span class="form-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>
+          <div>
+            <h2 class="text-lg font-bold text-ink-strong">Seus dados</h2>
+            <p class="mt-0.5 text-sm text-muted">Todos os campos são obrigatórios.</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-6">
+          <fieldset class="campo sm:col-span-6" aria-describedby="erro-sexo">
+        <legend class="form-label">Sexo</legend>
+        <div class="segment-group max-w-xs">
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-masculino" value="masculino" required>
+            <span>Masculino</span>
+          </label>
+          <label class="segment">
+            <input type="radio" name="sexo" id="sexo-feminino" value="feminino" required>
+            <span>Feminino</span>
+          </label>
+        </div>
+        <p class="form-error" id="erro-sexo" hidden></p>
+      </fieldset>
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="cintura">Cintura <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="cintura" name="cintura" type="number" inputmode="decimal" step="0.1" placeholder="81" required aria-describedby="erro-cintura">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar cintura" aria-controls="cintura"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="cintura-conversao" data-conversao="comprimento" data-conversao-para="cintura" hidden></p>
+        <p class="form-error" id="erro-cintura" hidden></p>
+      </div>
+          <div class="campo sm:col-span-3">
+        <label class="form-label" for="quadril">Quadril <span class="form-unidade">(cm)</span></label>
+        <div class="campo-controle" data-stepper data-passo="0.1">
+          <input class="campo-entrada" id="quadril" name="quadril" type="number" inputmode="decimal" step="0.1" placeholder="96" required aria-describedby="erro-quadril">
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-stepper-acao="-1" aria-label="Diminuir quadril" aria-controls="quadril"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="stepper-btn" data-stepper-acao="1" aria-label="Aumentar quadril" aria-controls="quadril"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
+          </span>
+        </div>
+        <p class="form-hint campo-conversao" id="quadril-conversao" data-conversao="comprimento" data-conversao-para="quadril" hidden></p>
+        <p class="form-error" id="erro-quadril" hidden></p>
+      </div>
+        </div>
+        <p class="form-hint mt-5">Meça a cintura no ponto médio entre a última costela e o topo do osso do quadril; o quadril, na maior circunferência dos glúteos. Use fita firme, sem comprimir a pele.</p>
+        <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Calcular RCQ<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-line bg-surface p-3 text-sm text-ink-2">Ative o JavaScript no seu navegador para usar a calculadora. Nenhum dado é enviado a servidores.</p>
+        </noscript>
+      </form>
+
+      <section id="resultado" class="resultado" aria-live="polite" hidden>
+        <p class="resultado-selo">Resultado</p>
+        <h2 class="resultado-titulo" data-resultado-titulo tabindex="-1">Seu resultado</h2>
+        <div id="resultado-conteudo" class="resultado-corpo">
+          <div class="resultado-heroi">
+          <div class="resultado-heroi-principal">
+            <p class="resultado-rotulo">Sua RCQ</p>
+            <p class="resultado-heroi-numero">
+              <span class="resultado-numero" id="resultado-rcq">0</span>
+            </p>
+          </div>
+        </div>
+        <div class="resultado-grade">
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Cintura</p>
+            <p class="resultado-tile-valor"><span id="resultado-cintura" data-numero>—</span><span class="resultado-tile-unidade">cm</span></p>
+          </div>
+          <div class="resultado-tile">
+            <p class="resultado-rotulo">Quadril</p>
+            <p class="resultado-tile-valor"><span id="resultado-quadril" data-numero>—</span><span class="resultado-tile-unidade">cm</span></p>
+          </div>
+          <p class="resultado-tile"><p class="resultado-rotulo">Ponto de corte (OMS)</p><p class="mt-2 text-xl font-bold tabular-nums text-ink-strong">0,90 (homens)</p></p>
+        </div>
+          <p class="resultado-nota">Estimativa educativa; não substitui avaliação profissional.</p>
+          <p class="sr-only" id="resumo-resultado" data-resumo-resultado></p>
+          <div class="mt-7">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            
+            <button type="button" id="btn-copiar-resultado" class="btn btn-secondary btn-copiar" data-copiar-resultado data-copiado="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icone-copy h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icone-check h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Copiar resultado
+            </button>
+            <button type="button" class="btn btn-secondary" data-compartilhar-resultado hidden>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <p class="status-vivo mt-3 min-h-6 text-sm font-semibold text-brand-text" role="status" aria-live="polite" data-status-copia></p>
+        </div>
+        </div>
+      </section>")
+
+      <div class="conteudo mt-12">
+        <section aria-labelledby="formula-utilizada">
+          <h2 id="formula-utilizada">Fórmula utilizada</h2>
+          <figure class="formula-bloco">
+        <div class="formula-topo">
+          <span class="formula-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></span>
+          <span class="min-w-0">
+            <span class="block formula-kicker">Fórmula utilizada</span>
+            <span class="block formula-nome">Relação cintura-quadril (RCQ)</span>
+          </span>
+        </div>
+        <div class="formula-corpo">
+          <div class="formula-linha">
+            <span class="formula-rotulo">RCQ</span>
+            <code class="formula-expressao">RCQ = cintura (cm) ÷ quadril (cm)</code>
+          </div>
+        </div>
+        <p class="formula-legenda">As duas circunferências devem estar na mesma unidade. O resultado é adimensional.</p>
+        <div class="referencias"><span class="referencias-titulo">Referências</span> World Health Organization. <em>Waist Circumference and Waist–Hip Ratio: Report of a WHO Expert Consultation</em> (Genebra, 2008; publicado em 2011), Tabela A1, p. 27.</div>
+      </figure>
+          <p>Pontos de corte da OMS para adultos:</p>
+          <div class="tabela-bloco" role="region" aria-label="Pontos de corte da OMS para adultos" tabindex="0">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Sexo</th><th scope="col">Abaixo do corte</th><th scope="col">Corte ou acima</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Homens</td><td>Menor que 0,90</td><td>0,90 ou mais · risco substancialmente aumentado</td></tr>
+              <tr><td>Mulheres</td><td>Menor que 0,85</td><td>0,85 ou mais · risco substancialmente aumentado</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <p class="referencias">A OMS define um único limiar por sexo. Valores abaixo do corte não recebem classificação de risco; faixas de "baixo, moderado e alto" para RCQ são adaptações de calculadoras, não categorias oficiais da OMS.</p>
+        </section>
+
+        <section aria-labelledby="limitacoes">
+          <h2 id="limitacoes">Limitações</h2>
+          <ul>
+            <li>A OMS define apenas um ponto de corte por sexo; não existem faixas oficiais de baixo, moderado e alto risco para RCQ.</li>
+            <li>Depende de medidas corretas e não distingue gordura visceral de subcutânea nem massa muscular.</li>
+            <li>Deve ser interpretada junto com IMC, circunferência da cintura, pressão arterial e exames laboratoriais.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <div class="faq">
+          <div class="acc-item" data-open="true">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-1" aria-expanded="true" aria-controls="faq-painel-1">
+                <span>Como calcular a RCQ?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Divida a medida da cintura pela medida do quadril, nas mesmas unidades. Exemplo: cintura de 81 cm e quadril de 96 cm → 81 ÷ 96 = 0,84.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-2" aria-expanded="false" aria-controls="faq-painel-2">
+                <span>Qual é o ponto de corte da OMS?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-2" role="region" aria-labelledby="faq-btn-2" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">A OMS (2008) considera risco substancialmente aumentado de complicações metabólicas a partir de RCQ ≥ 0,90 em homens e ≥ 0,85 em mulheres. Abaixo disso, a OMS não define uma categoria de risco.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-3" aria-expanded="false" aria-controls="faq-painel-3">
+                <span>Onde medir a cintura e o quadril?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-3" role="region" aria-labelledby="faq-btn-3" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Cintura: ponto médio entre a borda inferior das costelas e o topo do osso do quadril. Quadril: maior circunferência dos glúteos. Use fita firme, sem comprimir a pele, ao final de uma expiração natural.</p>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item" data-open="false">
+            <h3>
+              <button type="button" class="acc-head" id="faq-btn-4" aria-expanded="false" aria-controls="faq-painel-4">
+                <span>RCQ acima do corte significa que tenho uma doença?</span>
+                <span class="acc-chevron" aria-hidden="true"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="faq-painel-4" role="region" aria-labelledby="faq-btn-4" inert>
+              <div class="acc-panel-inner">
+                <p class="acc-resposta">Não. É um indicador de distribuição de gordura e de risco, não um diagnóstico. Procure um profissional de saúde para interpretar o resultado junto com IMC, circunferência da cintura, pressão arterial e exames.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="relacionadas-titulo">
+          <h2 id="relacionadas-titulo">Ferramentas relacionadas</h2>
+          <div class="relacionadas-grade">
+          <a class="relacionada" href="calculadora-relacao-cintura-altura.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span>
+            <span class="min-w-0 flex-1">Relação Cintura-Altura (RCA)</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-gordura-corporal.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de Gordura Corporal</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="relacionada" href="calculadora-imc.html" data-reveal>
+            <span class="relacionada-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="min-w-0 flex-1">Calculadora de IMC</span>
+            <svg class="relacionada-seta h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aviso-legal" aria-label="Aviso legal">
+        <svg class="mt-0.5 h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong class="font-semibold text-ink-strong">Aviso importante:</strong> Esta ferramenta fornece estimativas baseadas em fórmulas científicas e não substitui a avaliação individualizada de um nutricionista ou médico. Consulte sempre um profissional de saúde antes de iniciar qualquer dieta ou programa alimentar.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Calculadora de RCQ — validação, cálculo e ponto de corte da OMS */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+
+      var DESCRICOES = {
+        "abaixo": "Seu valor fica abaixo do ponto de corte da OMS (0,90 para homens e 0,85 para mulheres). A OMS não classifica essa faixa como baixo risco; interprete junto com IMC, cintura e outros indicadores de saúde.",
+        "acima": "Valor igual ou acima do ponto de corte da OMS (0,90 para homens e 0,85 para mulheres), associado a risco substancialmente aumentado de complicações metabólicas. Procure orientação profissional para uma avaliação completa."
+      };
+
+      var form = document.getElementById("form-rcq");
+      var radiosSexo = form.querySelectorAll('input[name="sexo"]');
+      var campoCintura = document.getElementById("cintura");
+      var campoQuadril = document.getElementById("quadril");
+      var resultado = document.getElementById("resultado");
+      var saidaRcq = document.getElementById("resultado-rcq");
+      var classificacao = document.getElementById("resultado-classificacao");
+      var selo = document.getElementById("resultado-selo");
+      var descricao = document.getElementById("resultado-descricao");
+      var saidaCintura = document.getElementById("resultado-cintura");
+      var saidaQuadril = document.getElementById("resultado-quadril");
+      var saidaCorte = document.getElementById("resultado-corte");
+      var resumo = document.getElementById("resumo-resultado");
+
+      /* Reaproveita o sexo do perfil salvo neste navegador, se existir */
+      UI.restaurarPerfil({ sexo: form });
+
+      function sexoSelecionado() {
+        var marcado = form.querySelector('input[name="sexo"]:checked');
+        return marcado ? marcado.value : "";
+      }
+
+      Array.prototype.forEach.call(radiosSexo, function (radio) {
+        radio.addEventListener("change", function () {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        });
+      });
+      campoCintura.addEventListener("input", function () { UI.limparCampo(campoCintura, "erro-cintura"); });
+      campoQuadril.addEventListener("input", function () { UI.limparCampo(campoQuadril, "erro-quadril"); });
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var primeiroInvalido = null;
+
+        var sexo = sexoSelecionado();
+        if (!sexo) {
+          UI.definirInvalidos(radiosSexo, true);
+          UI.mostrarErro("erro-sexo", "Selecione o sexo.");
+          primeiroInvalido = primeiroInvalido || radiosSexo[0];
+        } else {
+          UI.definirInvalidos(radiosSexo, false);
+          UI.limparErro("erro-sexo");
+        }
+
+        var cintura = UI.validarCampoNumerico(campoCintura, "erro-cintura", {
+          nome: "a cintura", maiorQue: 0, max: 300, unidade: "cm"
+        });
+        if (!cintura.ok) primeiroInvalido = primeiroInvalido || campoCintura;
+
+        var quadril = UI.validarCampoNumerico(campoQuadril, "erro-quadril", {
+          nome: "o quadril", maiorQue: 0, max: 300, unidade: "cm"
+        });
+        if (!quadril.ok) primeiroInvalido = primeiroInvalido || campoQuadril;
+
+        if (primeiroInvalido) {
+          primeiroInvalido.focus();
+          return;
+        }
+
+        var rcq = NC.calcularRelacaoCinturaQuadril(cintura.valor, quadril.valor);
+        var classe = NC.classificarRCQ(sexo, rcq);
+
+        saidaRcq.textContent = UI.formatarNumero(rcq, 2);
+        classificacao.setAttribute("data-nivel", classe.nivel);
+        selo.textContent = classe.rotulo;
+        descricao.textContent = DESCRICOES[classe.chave];
+        saidaCintura.textContent = UI.formatarNumero(cintura.valor, 1) + " cm";
+        saidaQuadril.textContent = UI.formatarNumero(quadril.valor, 1) + " cm";
+        saidaCorte.textContent = sexo === "masculino" ? "0,90" : "0,85";
+        resumo.textContent = "Nutri Calc — Relação cintura-quadril (RCQ)\nRCQ: " + saidaRcq.textContent + "\nPonto de corte da OMS para o sexo: " +
+          saidaCorte.textContent + "\nResultado: " + classe.rotulo + "\nCintura: " + saidaCintura.textContent + " · Quadril: " +
+          saidaQuadril.textContent + "\nEstimativa educativa; não substitui avaliação profissional.";
+
+        UI.revelarResultado(resultado);
+      });
+    });
+  </script>
+</body>
+</html>

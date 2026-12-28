@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadoras de Nutrição e Metabolismo | Nutri Calc</title>
+  <meta name="description" content="Calculadoras gratuitas de nutrição: TMB, TDEE, macronutrientes, IMC, gordura corporal, peso ideal e hidratação. Sem cadastro e com cálculo no navegador.">
+  <link rel="canonical" href="https://nutricalc.phb.br/">
+  <meta name="theme-color" content="#e8f2f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutri Calc">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadoras de Nutrição e Metabolismo | Nutri Calc">
+  <meta property="og:description" content="Calculadoras gratuitas de nutrição: TMB, TDEE, macronutrientes, IMC, gordura corporal, peso ideal e hidratação. Sem cadastro e com cálculo no navegador.">
+  <meta property="og:url" content="https://nutricalc.phb.br/">
+  <meta property="og:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nutri Calc — calculadoras gratuitas de nutrição e metabolismo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadoras de Nutrição e Metabolismo | Nutri Calc">
+  <meta name="twitter:description" content="Calculadoras gratuitas de nutrição: TMB, TDEE, macronutrientes, IMC, gordura corporal, peso ideal e hidratação. Sem cadastro e com cálculo no navegador.">
+  <meta name="twitter:image" content="https://nutricalc.phb.br/icons/og-image.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <script>
+    (function () {
+      var t = "claro";
+      try {
+        t = localStorage.getItem("tema");
+      } catch (e) {
+        /* armazenamento indisponível: segue o sistema abaixo */
+      }
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", t === "escuro" ? "#0b1220" : "#e8f2f4");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Sem JavaScript: menu em fluxo, botões mortos e recursos dependentes de script ocultos */
+      .site-header .menu-btn, .site-header [data-tema-toggle], .nav-indicador, [data-busca-ferramentas], #busca-status, .hero-visual { display: none !important; }
+      .menu-movel { position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .menu-movel a { opacity: 1; translate: none; }
+      @media (max-width: 767px) {
+        .site-header > .container-page { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+        .site-header > .container-page > div { flex: 1 1 100%; }
+        .menu-movel { flex: 1 1 auto; }
+        .site-header .nav-lista { padding-left: 0; padding-right: 0; }
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Nutri Calc",
+  "url": "https://nutricalc.phb.br/",
+  "description": "Calculadoras gratuitas de nutrição e metabolismo: TMB, TDEE, macronutrientes, IMC, gordura corporal, peso ideal, fibras, déficit calórico, hidratação e mais.",
+  "inLanguage": "pt-BR"
+}
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+    <div class="container-page flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="brand-link" aria-label="Nutri Calc — página inicial">
+        <span class="brand-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+        <span class="text-lg font-extrabold tracking-tight text-ink-strong sm:text-xl">Nutri <span class="text-brand-text">Calc</span></span>
+      </a>
+      <div class="flex items-center gap-1">
+        <nav id="menu-principal" class="menu-movel" data-aberto="false" aria-label="Navegação principal">
+          <ul class="nav-lista flex flex-col gap-1 px-4 py-4 sm:px-6 md:flex-row md:items-center md:gap-1 md:p-0" data-nav-lista>
+            <li class="nav-item"><a href="index.html" class="nav-link" aria-current="page" style="--i:0">Home</a></li>
+            <li class="nav-item"><a href="index.html#ferramentas" class="nav-link" style="--i:1">Ferramentas</a></li>
+            <li class="nav-item"><a href="painel.html" class="nav-link" style="--i:2">Meu painel</a></li>
+            <li class="nav-item"><a href="sobre.html" class="nav-link" style="--i:3">Sobre</a></li>
+            <li class="nav-indicador" aria-hidden="true"></li>
+          </ul>
+        </nav>
+        <button type="button" class="icon-btn" data-tema-toggle aria-pressed="false" aria-label="Modo escuro" title="Ativar modo escuro">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-lua h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icone-sol h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn menu-btn md:hidden" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icone-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icone-fechar h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ADSENSE_SLOT: topo -->
+  <main id="conteudo" class="flex-1" tabindex="-1">
+    <section class="hero">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <span class="bolha bolha-1" aria-hidden="true"></span><span class="bolha bolha-2" aria-hidden="true"></span><span class="bolha bolha-3" aria-hidden="true"></span><span class="bolha bolha-4" aria-hidden="true"></span><span class="bolha bolha-5" aria-hidden="true"></span><span class="aero-flutuante aero-1" aria-hidden="true"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="aero-flutuante aero-2" aria-hidden="true"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-page relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-20">
+        <div>
+          <p class="eyebrow">Calculadoras de nutrição</p>
+          <h1 class="mt-5 text-4xl font-extrabold leading-[1.06] tracking-tight text-ink-strong sm:text-5xl lg:text-6xl">Ferramentas gratuitas para entender seu <span class="texto-gradiente">metabolismo</span></h1>
+          <p class="lead mt-5 max-w-xl">Estime TMB, TDEE, macronutrientes, IMC, gordura corporal, hidratação e mais com fórmulas reconhecidas — direto no navegador, sem cadastro.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#ferramentas" class="btn btn-primary">Ver ferramentas<svg class="icone-seta h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+            <span class="text-sm text-muted">13 calculadoras · 100% gratuitas</span>
+          </div>
+          <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
+            <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-brand-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Cálculo no seu navegador</li>
+            <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-brand-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Sem cadastro</li>
+            <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-brand-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Nada enviado a servidores</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <span class="hero-flutuante"><span class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-soft text-brand-text"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span> TMB · <span id="sim-tmb">1.618</span> kcal</span>
+          <div class="hero-cartao" id="hero-simulador" role="group" aria-label="Simulador ilustrativo de metabolismo, macros, IMC e hidratação">
+            <div class="flex items-center justify-between gap-3">
+              <span class="hero-selo"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg> Simulador rápido</span>
+              <span class="text-xs font-medium text-muted">Nutri Calc</span>
+            </div>
+            <p class="mt-5 resultado-rotulo">Gasto energético diário <span class="font-medium normal-case tracking-normal text-muted">· atividade leve</span></p>
+            <p class="mt-2 flex items-baseline gap-2">
+              <span class="text-4xl font-extrabold tracking-tight text-ink-strong tabular-nums sm:text-5xl" id="sim-tdee">2.224</span>
+              <span class="text-sm font-semibold text-muted">kcal/dia</span>
+            </p>
+            <div class="mt-5 space-y-3">
+              <div>
+                <div class="flex items-baseline justify-between text-xs font-medium text-ink-2"><span>Proteína</span><span class="tabular-nums" id="sim-pct-proteina">23%</span></div>
+                <div class="hero-barra mt-1.5"><span id="sim-barra-proteina" style="width: 22.7%; background: var(--chart-1)"></span></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between text-xs font-medium text-ink-2"><span>Carboidratos</span><span class="tabular-nums" id="sim-pct-carbo">55%</span></div>
+                <div class="hero-barra mt-1.5"><span id="sim-barra-carbo" style="width: 54.7%; background: var(--chart-2)"></span></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between text-xs font-medium text-ink-2"><span>Gordura</span><span class="tabular-nums" id="sim-pct-gordura">22%</span></div>
+                <div class="hero-barra mt-1.5"><span id="sim-barra-gordura" style="width: 22.7%; background: var(--chart-3)"></span></div>
+              </div>
+            </div>
+
+            <div class="hero-sim">
+              <div class="hero-sim-cabecalho">
+                <span class="resultado-rotulo">Ajuste os valores</span>
+                <div class="hero-sexo" role="group" aria-label="Sexo">
+                  <button type="button" class="hero-sexo-btn" data-sexo="masculino" aria-pressed="true">Masculino</button>
+                  <button type="button" class="hero-sexo-btn" data-sexo="feminino" aria-pressed="false">Feminino</button>
+                </div>
+              </div>
+              <div class="hero-controle">
+                <div class="hero-controle-topo"><label for="sim-peso">Peso</label><output id="sim-peso-valor" for="sim-peso">70 kg</output></div>
+                <input class="hero-range" type="range" id="sim-peso" min="40" max="160" step="1" value="70" aria-label="Peso em quilogramas">
+              </div>
+              <div class="hero-controle">
+                <div class="hero-controle-topo"><label for="sim-altura">Altura</label><output id="sim-altura-valor" for="sim-altura">170 cm</output></div>
+                <input class="hero-range" type="range" id="sim-altura" min="140" max="215" step="1" value="170" aria-label="Altura em centímetros">
+              </div>
+              <div class="hero-controle">
+                <div class="hero-controle-topo"><label for="sim-idade">Idade</label><output id="sim-idade-valor" for="sim-idade">30 anos</output></div>
+                <input class="hero-range" type="range" id="sim-idade" min="14" max="90" step="1" value="30" aria-label="Idade em anos">
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="hero-mini">
+                <p class="resultado-rotulo">IMC</p>
+                <p class="mt-1.5 text-xl font-bold text-ink-strong tabular-nums" id="sim-imc">24,2</p>
+                <p class="mt-0.5 text-xs text-muted" id="sim-imc-selo">Peso normal</p>
+              </div>
+              <div class="hero-mini">
+                <p class="resultado-rotulo">Hidratação</p>
+                <p class="mt-1.5 text-xl font-bold text-ink-strong tabular-nums" id="sim-agua">2.450 ml</p>
+                <p class="mt-0.5 text-xs text-muted" id="sim-copos">≈ 10 copos</p>
+              </div>
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-muted">Arraste os controles e veja o gasto diário, os macros, o IMC e a hidratação mudarem em tempo real.</p>
+            <a id="sim-usar-valores" class="hero-sim-usar" href="calculadora-metabolismo.html">Usar estes valores na calculadora de metabolismo<svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ferramentas" class="container-page py-16 sm:py-20" aria-labelledby="ferramentas-titulo">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Ferramentas</p>
+        <h2 id="ferramentas-titulo" class="mt-3 text-3xl font-extrabold tracking-tight text-ink-strong sm:text-4xl">Calculadoras disponíveis</h2>
+        <p class="mt-3 text-lg leading-relaxed text-ink-2">Escolha uma ferramenta para começar. Todas são gratuitas, funcionam sem cadastro e fazem o cálculo no seu dispositivo.</p>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" data-busca-ferramentas>
+        <div class="busca-caixa w-full lg:max-w-sm">
+          <label class="sr-only" for="busca-calculadora">Buscar calculadora</label>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="busca-calculadora" name="busca-calculadora" placeholder="Buscar calculadora (ex.: IMC, fibras, água)" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+          <button type="button" class="chip-filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="chip-filtro" data-filtro="energia" aria-pressed="false">Energia</button>
+          <button type="button" class="chip-filtro" data-filtro="nutrientes" aria-pressed="false">Nutrientes</button>
+          <button type="button" class="chip-filtro" data-filtro="composicao" aria-pressed="false">Composição</button>
+          <button type="button" class="chip-filtro" data-filtro="hidratacao" aria-pressed="false">Hidratação</button>
+          <button type="button" class="chip-filtro" data-filtro="exercicio" aria-pressed="false">Exercício</button>
+        </div>
+      </div>
+      <p id="busca-status" class="mt-4 text-sm text-muted" role="status" aria-live="polite">Mostrando todas as 13 calculadoras.</p>
+
+      <div id="lista-ferramentas" class="mx-auto mt-6 flex max-w-6xl flex-wrap justify-center gap-6">
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-metabolismo.html" data-categoria="energia" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Energia<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Metabolismo</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Estime sua taxa metabólica basal (TMB) e o gasto calórico diário (TDEE).</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-macros.html" data-categoria="energia" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Energia<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Macronutrientes</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Calcule calorias-alvo e os gramas diários de proteínas, carboidratos e gorduras.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-imc.html" data-categoria="composicao" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Composição<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de IMC</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Veja seu índice de massa corporal, a classificação da OMS e a faixa de peso saudável.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-hidratacao.html" data-categoria="hidratacao" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Hidratação<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Hidratação</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Estime quanta água você precisa por dia, com ajustes opcionais de exercício e clima.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-peso-ideal.html" data-categoria="composicao" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Composição<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Peso Ideal</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Compare as fórmulas de Devine, Robinson, Miller e Hamwi com a faixa saudável de IMC.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-gordura-corporal.html" data-categoria="composicao" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Composição<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Gordura Corporal</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Estime o percentual de gordura corporal pelo método de circunferências da Marinha dos EUA.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-proteina.html" data-categoria="nutrientes" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Nutrientes<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Proteína</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Veja sua faixa diária de proteína em gramas conforme o peso e o perfil de atividade.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-meta-de-peso.html" data-categoria="energia" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Energia<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Meta de Peso</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Descubra em quanto tempo você pode perder ou ganhar o peso que deseja.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-relacao-cintura-quadril.html" data-categoria="composicao" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Composição<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Relação Cintura-Quadril</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Calcule a RCQ e veja o ponto de corte da OMS para risco substancialmente aumentado.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-relacao-cintura-altura.html" data-categoria="composicao" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Composição<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Relação Cintura-Altura</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Verifique se sua cintura está dentro da referência de menos da metade da altura.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-gasto-calorico-exercicio.html" data-categoria="exercicio" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Exercício<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Calorias Queimadas</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Estime as calorias queimadas em atividades físicas a partir dos valores de MET.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-deficit-calorico.html" data-categoria="energia" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Energia<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Déficit Calórico</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Veja quantas calorias comer para emagrecer e a perda de peso semanal estimada.</p>
+          </a>
+          <a class="tool-card sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" href="calculadora-fibras.html" data-categoria="nutrientes" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class="tool-icone"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+              <span class="tool-categoria flex items-center gap-1.5">Nutrientes<svg class="icone-seta-card h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug text-ink-strong">Calculadora de Fibras Diárias</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">Estime sua meta diária de fibras por sexo, idade e calorias, com referência do IOM.</p>
+          </a>
+      </div>
+      <div id="busca-vazio" class="mx-auto mt-10 max-w-md rounded-2xl border border-line bg-card p-6 text-center" hidden>
+        <p class="text-lg font-bold text-ink-strong">Nenhuma calculadora encontrada</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-2">Tente outro termo ou volte para todas as categorias.</p>
+        <button type="button" id="busca-limpar" class="btn btn-secondary mt-5">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="secao-como relative overflow-hidden border-t border-line" aria-labelledby="como-funciona">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <svg class="ondas-aero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda onda-3" d="M0,62 C240,108 480,20 720,54 C960,88 1200,40 1440,68 L1440,120 L0,120 Z"/><path class="onda onda-2" d="M0,78 C220,42 460,102 700,78 C940,54 1180,96 1440,62 L1440,120 L0,120 Z"/><path class="onda onda-1" d="M0,92 C260,120 520,66 760,88 C1000,110 1220,74 1440,92 L1440,120 L0,120 Z"/></svg>
+      <div class="container-page relative py-10 sm:py-12">
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div>
+            <p class="eyebrow">Sem complicação</p>
+            <h2 id="como-funciona" class="mt-2 text-2xl font-extrabold tracking-tight text-ink-strong sm:text-3xl">Como funciona</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">Três coisas para saber antes de usar qualquer calculadora.</p>
+        </div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="flex gap-3 rounded-2xl border border-line bg-card p-4 shadow-sm" data-reveal>
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-line bg-brand-soft text-brand-text">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold leading-snug text-ink-strong">Cálculos no seu navegador</h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink-2">Nenhum dado é enviado ou armazenado em servidores. O que você digita fica no seu dispositivo.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 rounded-2xl border border-line bg-card p-4 shadow-sm" data-reveal>
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-line bg-brand-soft text-brand-text">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold leading-snug text-ink-strong">Sem cadastro</h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink-2">Use quantas vezes quiser, sem criar conta e sem informar e-mail.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 rounded-2xl border border-line bg-card p-4 shadow-sm" data-reveal>
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-line bg-brand-soft text-brand-text">
+              <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold leading-snug text-ink-strong">Baseado em fórmulas científicas</h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink-2">Cada calculadora mostra a equação, as referências e as limitações — sem promessas de resultado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ADSENSE_SLOT: rodape -->
+<footer class="site-footer">
+    <div class="container-page flex flex-col gap-2 py-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>© <span data-ano-atual>2026</span> Nutri Calc · Conteúdo educativo: os resultados não substituem a avaliação de um nutricionista ou médico.</p>
+      <nav aria-label="Links institucionais" class="shrink-0">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <li><a href="sobre.html" class="footer-link">Sobre</a></li>
+          <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html" class="footer-link">Termos de Uso</a></li>
+          <li><a href="aviso-legal.html" class="footer-link">Aviso Legal</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/calculo.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/ads.js" defer></script>
+  <script>
+    /* Simulador ilustrativo do hero — atualização em tempo real */
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+      var NC = window.NutriCalc;
+      var UI = window.NutriUI;
+      var painel = document.getElementById("hero-simulador");
+      if (!NC || !UI || !painel) return;
+
+      var campoPeso = document.getElementById("sim-peso");
+      var campoAltura = document.getElementById("sim-altura");
+      var campoIdade = document.getElementById("sim-idade");
+      var botoesSexo = painel.querySelectorAll("[data-sexo]");
+      var outPeso = document.getElementById("sim-peso-valor");
+      var outAltura = document.getElementById("sim-altura-valor");
+      var outIdade = document.getElementById("sim-idade-valor");
+      var outTmb = document.getElementById("sim-tmb");
+      var outTdee = document.getElementById("sim-tdee");
+      var outPctP = document.getElementById("sim-pct-proteina");
+      var outPctC = document.getElementById("sim-pct-carbo");
+      var outPctG = document.getElementById("sim-pct-gordura");
+      var barraP = document.getElementById("sim-barra-proteina");
+      var barraC = document.getElementById("sim-barra-carbo");
+      var barraG = document.getElementById("sim-barra-gordura");
+      var outImc = document.getElementById("sim-imc");
+      var outImcSelo = document.getElementById("sim-imc-selo");
+      var outAgua = document.getElementById("sim-agua");
+      var outCopos = document.getElementById("sim-copos");
+      var sexo = "masculino";
+
+      function preencherControle(input) {
+        var min = Number(input.min);
+        var max = Number(input.max);
+        var valor = Number(input.value);
+        input.style.setProperty("--preenchido", (((valor - min) / (max - min)) * 100).toFixed(1) + "%");
+      }
+
+      function percentuaisInteiros(valores) {
+        var bases = valores.map(function (v) { return Math.floor(v); });
+        var soma = bases.reduce(function (a, b) { return a + b; }, 0);
+        var ordem = valores.map(function (v, i) { return { i: i, resto: v - Math.floor(v) }; });
+        ordem.sort(function (a, b) { return (b.resto - a.resto) || (a.i - b.i); });
+        var k = 0;
+        while (soma < 100 && ordem.length) {
+          bases[ordem[k % ordem.length].i] += 1;
+          soma += 1;
+          k += 1;
+        }
+        return bases;
+      }
+
+      function atualizar() {
+        var peso = Number(campoPeso.value);
+        var altura = Number(campoAltura.value);
+        var idade = Number(campoIdade.value);
+        [campoPeso, campoAltura, campoIdade].forEach(preencherControle);
+
+        outPeso.textContent = peso + " kg";
+        outAltura.textContent = altura + " cm";
+        outIdade.textContent = idade + " anos";
+        Array.prototype.forEach.call(botoesSexo, function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-sexo") === sexo));
+        });
+
+        var tmb = NC.calcularTMB(sexo, peso, altura, idade);
+        var tdee = NC.calcularTDEE(tmb, NC.FATORES_ATIVIDADE.leve);
+        var macros = NC.calcularMacros(tdee, 1.0, peso, 1.8);
+        var pcts = percentuaisInteiros([macros.percentualProteina, macros.percentualCarboidrato, macros.percentualGordura]);
+
+        outTmb.textContent = UI.formatarNumero(Math.round(tmb));
+        outTdee.textContent = UI.formatarNumero(Math.round(tdee));
+        outPctP.textContent = pcts[0] + "%";
+        outPctC.textContent = pcts[1] + "%";
+        outPctG.textContent = pcts[2] + "%";
+        barraP.style.width = macros.percentualProteina.toFixed(1) + "%";
+        barraC.style.width = macros.percentualCarboidrato.toFixed(1) + "%";
+        barraG.style.width = macros.percentualGordura.toFixed(1) + "%";
+
+        var imc = NC.calcularIMC(peso, altura);
+        outImc.textContent = UI.formatarNumero(imc, 1);
+        outImcSelo.textContent = NC.classificarIMC(imc).rotulo;
+
+        var agua = NC.calcularHidratacao(peso);
+        outAgua.textContent = UI.formatarNumero(Math.round(agua.ml)) + " ml";
+        outCopos.textContent = "≈ " + UI.formatarNumero(agua.copos) + (agua.copos === 1 ? " copo" : " copos");
+      }
+
+      [campoPeso, campoAltura, campoIdade].forEach(function (campo) {
+        campo.addEventListener("input", atualizar);
+      });
+      Array.prototype.forEach.call(botoesSexo, function (botao) {
+        botao.addEventListener("click", function () {
+          sexo = botao.getAttribute("data-sexo") === "feminino" ? "feminino" : "masculino";
+          atualizar();
+        });
+      });
+
+      /* Entrega os valores à calculadora de metabolismo (sessionStorage temporário, apagado ao ler) */
+      var linkUsar = document.getElementById("sim-usar-valores");
+      if (linkUsar) {
+        linkUsar.addEventListener("click", function () {
+          try {
+            sessionStorage.setItem("sim_perfil", JSON.stringify({
+              sexo: sexo,
+              peso: Number(campoPeso.value),
+              altura: Number(campoAltura.value),
+              idade: Number(campoIdade.value)
+            }));
+          } catch (erro) {
+            /* armazenamento indisponível: a calculadora abre vazia */
+          }
+        });
+      }
+      atualizar();
+    });
+  </script>
+</body>
+</html>

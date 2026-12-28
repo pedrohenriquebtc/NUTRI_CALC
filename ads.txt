@@ -1,0 +1,5 @@
+# ads.txt — Nutri Calc
+# Vazio de propósito: nenhuma rede de anúncios está ativa.
+# Quando o Google AdSense for aprovado, apague o "#" da linha abaixo e
+# troque pub-XXXXXXXXXXXXXXXX pelo seu ID de editor.
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
